@@ -143,13 +143,13 @@ class HeliumWalk:
         R = np.sqrt(dx**2 + dy**2 + dz**2 + eps**2)
         V = 1.0 / np.maximum(R, eps)
         # Apply: psi (4, 4, N, N, N, N, N, N) * dt * V (N, N, N, N, N, N)
-        psi -= dt * V[None, None, :, :, :, :, :, :] * psi
+        psi *= np.exp(-dt * V[None, None, :, :, :, :, :, :])
         return psi
 
     def _apply_potentials(self, psi, dt):
         """One potential factor: psi <- psi - dt*(V_nuc + V_ee)*psi."""
         Vnuc = self._nuc_grid()
-        psi = psi - dt * (psi * Vnuc[:, :, :, None, None, None] + psi * Vnuc[None, None, None, :, :, :])
+        psi = psi * np.exp(-dt * Vnuc[:, :, :, None, None, None]) * np.exp(-dt * Vnuc[None, None, None, :, :, :])
         psi = self._apply_vee(psi, dt)
         return psi
 
@@ -169,6 +169,39 @@ class HeliumWalk:
             else:
                 raise ValueError(op)
         return psi
+
+    def _kinetic_block_rk2(self, psi, dt, ordering):
+        """RK2 midpoint per operator. Ordering between operators UNCHANGED."""
+        def K_axis(q, d, axis, A):
+            g1 = (np.roll(q, -1, axis=2 + axis) - np.roll(q, 1, axis=2 + axis)) / (2 * self.a)
+            out = q - d * self._coin_axis(g1, -1j * A, axis_idx=0)
+            g2 = (np.roll(out, -1, axis=5 + axis) - np.roll(out, 1, axis=5 + axis)) / (2 * self.a)
+            return out - d * self._coin_axis(g2, -1j * A, axis_idx=1)
+
+        def K_T(q, d):
+            out = q - d * self._coin_axis(q, BETA * self.mass, axis_idx=0)
+            return out - d * self._coin_axis(out, BETA * self.mass, axis_idx=1)
+
+        for op in ordering:
+            if op in ("X", "Y", "Z"):
+                axis = "XYZ".index(op)
+                A = ALPHA[axis]
+                mid = K_axis(psi, dt / 2.0, axis, A)
+                psi = K_axis(mid, dt, axis, A)
+            elif op == "T":
+                mid = K_T(psi, dt / 2.0)
+                psi = K_T(mid, dt)
+            else:
+                raise ValueError(op)
+        return psi
+
+    def _itp_step_strang_rk2(self, psi, dt, ordering):
+        """v0.6: half-V, RK2 kinetic(ordering), half-V."""
+        psi = self._apply_potentials(psi, dt / 2.0)
+        psi = self._kinetic_block_rk2(psi, dt, ordering)
+        psi = self._apply_potentials(psi, dt / 2.0)
+        n = np.linalg.norm(psi)
+        return psi / n if n > 0 else psi
 
     def _itp_step_strang(self, psi, dt, ordering):
         """v0.3 Strang: half-V, kinetic(ordering), half-V."""
@@ -222,7 +255,12 @@ class HeliumWalk:
     def run_itp(self, ordering, steps=2000, dt=None, Zeff=2.0, method="first"):
         """Run imaginary-time projection. method: 'first' (v0.2) or 'strang' (v0.3)."""
         dt = self.dt if dt is None else dt
-        step = self._itp_step_strang if method == "strang" else self._itp_step
+        if method == "strang_rk2":
+            step = self._itp_step_strang_rk2
+        elif method == "strang":
+            step = self._itp_step_strang
+        else:
+            step = self._itp_step
         psi = self.initial_state(Zeff=Zeff)
         hist = []
         for s in range(steps):

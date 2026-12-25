@@ -172,6 +172,38 @@ def test_T18_strang_palindrome_preserved():
     assert np.linalg.norm(out - out_rev) < 1e-10
 
 
+
+
+
+
+def test_rk2_reduces_dt_error():
+    """T20: RK2 kinetic reduces dt-error vs Euler kinetic (same T=10)."""
+    w = ph.HeliumWalk(N=4, a=0.5, dt=0.05)
+    _, h1 = w.run_itp(ph.ORDERINGS["P1"], steps=200, dt=0.05, method="strang")
+    _, h2 = w.run_itp(ph.ORDERINGS["P1"], steps=400, dt=0.025, method="strang")
+    rel_euler = abs(h1[-1][1] - h2[-1][1]) / abs(h1[-1][1])
+    _, g1 = w.run_itp(ph.ORDERINGS["P1"], steps=200, dt=0.05, method="strang_rk2")
+    _, g2 = w.run_itp(ph.ORDERINGS["P1"], steps=400, dt=0.025, method="strang_rk2")
+    rel_rk2 = abs(g1[-1][1] - g2[-1][1]) / abs(g1[-1][1])
+    print(f"  T20: euler={rel_euler:.2%} rk2={rel_rk2:.2%}")
+    assert rel_rk2 < rel_euler, f"RK2 did not reduce: euler={rel_euler:.2%} rk2={rel_rk2:.2%}"
+
+
+def test_potential_exponential():
+    """T19: _apply_vee must use exp(-dt*V), NOT (1-dt*V)."""
+    w = ph.HeliumWalk(N=4, a=0.5, dt=0.05)
+    psi = np.ones(w.shape, dtype=complex) / np.linalg.norm(np.ones(w.shape))
+    out = w._apply_vee(psi.copy(), 0.05)
+    # At electron-1 == electron-2 (chunk centre), V = 1/eps, factor = exp(-dt/eps)
+    eps = 0.25
+    expect = np.exp(-0.05 / eps)
+    got = (out[0, 0, 1, 1, 1, 1, 1, 1] / psi[0, 0, 1, 1, 1, 1, 1, 1]).real
+    assert abs(got - expect) < 1e-10, f"V_ee factor {got} != exp(-dt/eps) {expect} — still Euler?"
+    # Euler would give 1 - dt/eps = 0.8; exp gives 0.8187 — distinguishable
+    assert abs(got - (1 - 0.05 / eps)) > 1e-3
+    print(f"  T19: factor={got:.6f} exp={expect:.6f} (Euler would be {1-0.05/eps:.6f})")
+
+
 def test_T11_vee_in_itp_chain():
     """T11: V_ee is applied in _itp_step (guard against silent regression)."""
     w = HeliumWalk(N=4, a=0.5)
