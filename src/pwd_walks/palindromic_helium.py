@@ -1,5 +1,5 @@
 """
-Palindromic Dirac Walks — Helium test (Draft v0.2, Protocol Section 5)
+Palindromic Dirac Walks — Helium test (Draft v0.6, Protocol Section 5)
 6 orderings (P1,P2,P3,N1,N2,N3), imaginary-time projection,
 singlet projection, V_nuc + V_ee in the ITP chain.
 
