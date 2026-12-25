@@ -2,7 +2,7 @@
 
 **DOI:** [10.5281/zenodo.25630199](https://doi.org/10.5281/zenodo.25630199)
 
-**Status:** Draft v0.3 — computation stage. No Section 6 results.
+**Status:** Draft v0.6 — Termux done. N=16 on workstation. No Section 6 results.
 
 **Research question:** Does the palindromic ordering condition remain necessary and sufficient for Dirac structure and bound states once electron–electron interaction is present as a genuine two-body term?
 
@@ -60,11 +60,11 @@ Helium (two electrons, fixed nucleus Z=2).
 ## Tests
 
 ```bash
-pytest tests/test_palindromic_helium.py -v   # 18/18 PASS
-pytest tests/test_convergence.py -v         # 3/3 PASS + 1 SKIPPED
+pytest tests/test_palindromic_helium.py -v   # 20/20 PASS
+pytest tests/test_convergence.py -v         # 3/3 (mechanism)
 ```
 
-v0.3 changes
+v0.6 changes
 
 · Strang splitting added (_itp_step_strang).
 · V_ee in ITP (_apply_vee).

@@ -115,3 +115,37 @@ Versioning: Semantic Versioning (0.x.y during draft stage).
 
 - `git init -b main`
 - Initial commit.
+
+## [v0.6] — 2026-12-25 — RK2 kinetic (archived)
+
+**Status:** Draft v0.6 — archived, not used in N=16. Termux done.
+
+### Added
+
+- `_kinetic_block_rk2` — RK2 midpoint per operator (X, Y, Z, T).
+- `_itp_step_strang_rk2` — Strang + RK2.
+- `run_itp(..., method="strang_rk2")`.
+- `test_rk2_reduces_dt_error` (T20) — mechanism test.
+- `records/amendment_A1.md` — protocol amendment before N=16.
+
+### Test results
+
+- `test_palindromic_helium.py`: 20/20 PASS.
+- v0.6 dt-scaling ratio: 1.34 (v0.5: 1.74) — approaches 1 (spatial floor).
+- RK2 improved first interval (1.15% → 0.98%), not second (0.66% → 0.73%).
+
+### Decision
+
+- RK2 archived — **not used in N=16**.
+- N=16 uses `method="strang"` (v0.5: exp(-dt·V), Euler kinetic).
+- dt=0.05 primary, dt=0.025 fallback (pre-recorded in Amendment A1).
+- Spatial floor (a=0.5) dominates on Termux — N=16 (a=0.25) on workstation.
+
+### Not claimed
+
+- No Section 6 results.
+- No H₁ verdict.
+- No N=16 results.
+
+---
+
