@@ -1,0 +1,130 @@
+{
+  "name": "pwd",
+  "title": "Palindromic Dirac Walks under Electron–Electron Interaction",
+  "subtitle": "Does the palindromic condition remain necessary and sufficient for Dirac structure and bound states when electron–electron interaction is present?",
+  "version": "0.6",
+  "date": "2026-12-26",
+  "status": "DESIGN STAGE — v0.6 frozen reference; no Section 6 results; N=16 pending workstation/Colab Pro",
+  "ids": {
+    "zenodo_doi": "10.5281/zenodo.25630199",
+    "zenodo_url": "https://doi.org/10.5281/zenodo.25630199"
+  },
+  "repositories": {
+    "github": "https://github.com/gitdeeper17/pwd",
+    "gitlab": "https://gitlab.com/gitdeeper17/pwd",
+    "gitea": "https://gitea.com/gitdeeper17/pwd",
+    "codeberg": "https://codeberg.org/gitdeeper17/pwd",
+    "bitbucket": "https://bitbucket.org/gitdeeper-17/pwd"
+  },
+  "website": {
+    "primary": "https://gitdeeper17.github.io/pwd/"
+  },
+  "author": {
+    "name": "Samir Baladi",
+    "affiliation": "Ronin Institute / Rite of Renaissance",
+    "orcid": "0009-0003-8903-0029",
+    "email": "riteofrenaissance@proton.me",
+    "github": "gitdeeper17"
+  },
+  "license": "MIT OR CC-BY-4.0",
+  "hypotheses": {
+    "H1": "The palindromic condition remains necessary and sufficient for Dirac structure and bound states in the interacting case (within the frozen tolerance).",
+    "H0": "At least one direction fails: necessity or sufficiency."
+  },
+  "regimes": {
+    "palindromic": "P1, P2, P3 — sufficiency test set",
+    "non_palindromic": "N1, N2, N3 — necessity test set"
+  },
+  "protocol": {
+    "status": "FROZEN",
+    "version": "v0.6",
+    "file": "records/preregistration.md",
+    "n_seeds": "deterministic",
+    "n_regimes": 6,
+    "n_figures": 10,
+    "lattice": {
+      "N": 16,
+      "a": 0.25,
+      "boundary": "open"
+    },
+    "qubits": 28,
+    "tolerance": 0.03,
+    "E_ref": -2.9037,
+    "dt": 0.05,
+    "T": 2000,
+    "singlet_projection": true,
+    "method": "strang",
+    "box_confinement": 0.001
+  },
+  "amendments": {
+    "A1": "method=strang (v0.5); RK2 archived; dt=0.05 primary, 0.025 fallback",
+    "A2": "box-confinement 1e-6 -> 1e-3 (before N=16)"
+  },
+  "metrics": {
+    "primary": "P_viol_env (not yet measured)",
+    "secondary": [
+      "S1: mass gap at k=0 (with/without m)",
+      "S2: bound state (density decays; energy below threshold)",
+      "F-nec: non-palindromic ordering passes (S1 AND S2) and within tolerance",
+      "F-suf: palindromic ordering fails (S1 AND S2) or exceeds tolerance"
+    ]
+  },
+  "figures": [
+    "Figure_01_Scope.png",
+    "Figure_02_HamiltonianRoles.png",
+    "Figure_03_Orderings.png",
+    "Figure_04_Outcomes.png",
+    "Figure_05_DispersionSchematic.png",
+    "Figure_06_BoxCheck.png",
+    "Figure_07_ProtocolFlow.png",
+    "Figure_08_Combinatorics.png",
+    "Figure_09_LatticeSlice.png",
+    "Figure_10_Memory.png"
+  ],
+  "key_documents": {
+    "readme": "README.md",
+    "paper": "paper/v0.1/PDW_Dirac_Walks_Paper_v0.1.pdf",
+    "paper_review": "records/paper_review_v0.1.md",
+    "amendment_A1": "records/amendment_A1.md",
+    "amendment_A2": "records/amendment_A2.md",
+    "preregistration": "records/preregistration.md",
+    "freeze": "records/v0.6_freeze.md",
+    "changelog": "CHANGELOG.md",
+    "citation": "CITATION.cff"
+  },
+  "key_findings": [
+    "v0.6 is a frozen reference — design stage, no Section 6 results.",
+    "Termux and Colab free exhausted: N=16 memory > 12.7 GB (complex64).",
+    "dt (v0.5, strang): 0.66% at T=10 — O(dt^2) confirmed.",
+    "dt (v0.6, strang_rk2): ratio 1.34 — spatial floor (a=0.5).",
+    "Tests: 20/20 (test_palindromic_helium.py), 3/3 (test_convergence.py)."
+  ],
+  "non_commitments": [
+    "No claim that the 6 orderings are representative (3/6 palindromes, 3/624 non-palindromes).",
+    "No claim that 3% tolerance is tight enough for energy-based discrimination.",
+    "No claim of H1 verdict.",
+    "No claim of N=16 results.",
+    "No claim of hardware implementation.",
+    "No claim of noise resilience."
+  ],
+  "related_projects": [
+    {
+      "name": "OGP",
+      "title": "Operational Geometry Preservation — Pilot v1.3-minimal",
+      "doi": "10.5281/zenodo.25594479",
+      "url": "https://doi.org/10.5281/zenodo.25594479"
+    },
+    {
+      "name": "Q-EPISTEMIC",
+      "title": "Q-EPISTEMIC: Epistemic Limits of Large Language Models under Quantum Measurement Uncertainty",
+      "doi": "10.17605/OSF.IO/7SC5V",
+      "url": "https://doi.org/10.17605/OSF.IO/7SC5V"
+    },
+    {
+      "name": "Q-CAUSE",
+      "title": "Q-CAUSE: Quantum Causal Attribution Under Shifting Environments",
+      "doi": "10.5281/zenodo.25445391",
+      "url": "https://doi.org/10.5281/zenodo.25445391"
+    }
+  ]
+}
