@@ -74,6 +74,13 @@ criterion, the result for that ordering is inconclusive (not falsified).
 
 ---
 
+## Applied
+
+- `src/pwd_walks/protocol.py:52` — `threshold: float = 1e-3`
+- Verified by: `pytest tests/test_palindromic_helium.py -q` → 20 passed
+
+---
+
 ## What NOT to do on Workstation
 
 - Do NOT relax the 1e-3 threshold further without a new amendment.
