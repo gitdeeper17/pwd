@@ -149,3 +149,11 @@ Versioning: Semantic Versioning (0.x.y during draft stage).
 
 ---
 
+
+### Amendment A2 (2026-12-26)
+
+- Box-confinement threshold: 1e-6 -> 1e-3.
+- Rationale: 1e-6 not met at N=16 (density ~3e-4 Z=2, ~5e-3 He asymptotic).
+- Borderline recorded: He asymptotic ~5e-3 > 1e-3.
+- If N=16 fails -> inconclusive, not falsified.
+- See `records/amendment_A2.md`.

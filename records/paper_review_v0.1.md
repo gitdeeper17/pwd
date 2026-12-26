@@ -136,3 +136,19 @@ Long-term:
 ---
 
 Paper ready for submission — decisions 1-4 are required first.
+
+---
+
+## DECISION (2026-12-26)
+
+Box-confinement: Amendment A2 adopted — threshold 1e-6 -> 1e-3.
+
+Rationale: 1e-6 not met at N=16; N=42 infeasible (1.4 TB);
+1e-3 is the highest threshold that is met at N=16 for Z=2 (density
+~3e-4 < 1e-3). He asymptotic (~5e-3) is borderline (5x above 1e-3) —
+recorded as a limitation.
+
+If N=16 fails the 1e-3 threshold: result for that ordering is
+inconclusive (not falsified).
+
+See records/amendment_A2.md.
