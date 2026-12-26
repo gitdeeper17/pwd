@@ -252,6 +252,12 @@ class HeliumWalk:
         d2 = dens.sum(axis=(0, 1, 2))
         return float(np.sum(d1 * Vnuc) + np.sum(d2 * Vnuc))
 
+
+    def energy_total(self, psi):
+        """v0.7 — total energy <psi|H|psi> (delegates to energy.py)."""
+        from energy import energy_total as _et
+        return _et(psi, self)
+
     def run_itp(self, ordering, steps=2000, dt=None, Zeff=2.0, method="first"):
         """Run imaginary-time projection. method: 'first' (v0.2) or 'strang' (v0.3)."""
         dt = self.dt if dt is None else dt

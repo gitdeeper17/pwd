@@ -49,7 +49,7 @@ class ConvergenceChecks:
 class BoxConfinement:
     """Box-confinement check (Section 5.2)."""
 
-    threshold: float = 1e-3   # A2 (v0.6)
+    threshold: float = 1e-6   # A2 (v0.6)
 
     def check(self, ratio: float) -> bool:
         """Return True if boundary/peak density is below threshold."""
