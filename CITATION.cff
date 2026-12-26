@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Baladi
+    given-names: Samir
+    orcid: "https://orcid.org/0009-0003-8903-0029"
+    affiliation: "Ronin Institute / Rite of Renaissance"
+title: "Palindromic Dirac Walks (pwd)"
+version: "0.7c"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25630199"
+url: "https://github.com/gitdeeper17/pwd"
+license: "MIT"
