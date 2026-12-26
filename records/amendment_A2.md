@@ -103,3 +103,33 @@ Termux revealed:
 What remains cannot be resolved on the phone. It is resolved by a
 finer grid (a=0.25 at N=16) on a workstation — with the amended
 box-confinement criterion 1e-3.
+
+---
+
+## REVOKED (2026-12-26)
+
+This amendment is REVOKED. Box-confinement threshold stays at the
+frozen 1e-6 (s5:38, Table 2). Post-hoc threshold relaxation is
+prohibited; the frozen remedy for a confining box is inconclusive
++ revise to N=20 as a new protocol version.
+
+See records/v0.6_audit.md (Amendment A2 — REVOKED).
+
+---
+
+PARTIAL REVOCATION (2026-12-26)
+
+The box-confinement threshold relaxation (1e-6 -> 1e-3) is REVOKED
+(frozen 1e-6 stands, s5:38 Table 2).
+
+The reference values for S1/S2 are NOT revoked — they record implicit
+points of Section 9.3 (s4.md:131, 133, 136). They are not a threshold
+relaxation: they do not change any pass/fail criterion, they make the
+frozen criteria measurable. Active:
+  E_target = -4.9037 (= E_ref - 2mc^2, m=1, c=1)
+  E_threshold = -4.0 (= He+ -2.0 minus 2.0 rest)
+  l_ref = 0.372 (= 1/(2*sqrt(2*I)), I=0.9037, s4.md:133)
+  m in {0.5, 1.0, 2.0} (S1 scaling check)
+  Delta_gap = 2m (S1 predicted per m)
+  DECAY_WINDOW = [1.0, 2.0] a.u. (s4.md:136: half-extent 2.0,
+    2.0/0.372 = 5.4 decay lengths; window = [2.7l, 5.4l])
