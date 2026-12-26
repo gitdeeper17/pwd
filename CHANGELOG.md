@@ -5,155 +5,134 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning: Semantic Versioning (0.x.y during draft stage).
 
 ---
+## [v0.7c] — 2026-12-26 — Verification closed
 
-## [v0.3] — 2026-12-25 — Strang splitting + V_ee
-
-**Status:** Draft v0.3 — computation stage (N=4 tests). No Section 6 results.
+**Status:** Verification branch CLOSED. P1 full run DEFERRED.
 
 ### Added
 
-- `_itp_step_strang()` — Strang splitting: half-V, kinetic(ordering), half-V.
-  Second-order error O(dt²) vs O(dt) in v0.2 first-order.
-  Palindrome preserved by construction (half-V + kinetic + half-V symmetric).
-- `_apply_potentials()` — shared potential factor (V_nuc + V_ee), half-dt.
-- `_kinetic_block()` — shared kinetic/mass block (ordering varies here only).
-- `run_itp(..., method="strang")` — new parameter; default `"first"` (v0.2 kept).
-- `test_T17_strang_reduces_dt_error()` — Strang reduces dt-error vs first-order.
-- `test_T18_strang_palindrome_preserved()` — Strang symmetric + palindrome preserved.
-- `tests/test_convergence.py` — 3/3 mechanism tests (Strang), 1 SKIPPED (grid).
+- `tests/oracle_n16.py` — independent memory-bounded oracle (chunk=2, mass explicit, no imports from v0.7b).
+- `tests/test_oracle_n16.py` — 32/32 Gate 0-5 tests at N=4,6 vs original_impl.
+- `tests/test_oracle_n16_gate67.py` — Gate 6-7 at N=16 (oracle chunk=2 vs v0.7b chunk=1).
+- `records/n16_equivalence_gate.md` — detailed Gate 0-7 record.
+- `records/v0.7c_freeze.md` — official closure record.
 
-### Changed
+### Gate results
 
-- `palindromic_helium.py` header: "Draft v0.2" → "Draft v0.3".
-- `run_itp` — `method` parameter added.
+| Gate | Test | N | Result |
+|---|---|---|---|
+| 0 | constants match | — | PASS |
+| 1 | initial_state | 4, 6 | PASS |
+| 2 | V_ee, potentials | 4, 6 | PASS |
+| 3 | X, Y, Z, T | 4, 6 | PASS |
+| 4 | 6 orderings | 4, 6 | PASS |
+| 5 | Strang P1, N3 | 4, 6 | PASS |
+| 6 | oracle vs v0.7b — 7 ops | 16 | PASS (max_abs=0.0, rel_l2=0.0) |
+| 7 | oracle vs v0.7b — Strang P1 | 16 | PASS (max_abs=0.0, rel_l2=0.0) |
 
-### Test results
+**Gate 0-5:** 32/32 tests passed.
 
-- `test_palindromic_helium.py`: 18/18 PASS.
-- `test_convergence.py`: 3/3 PASS + 1 SKIPPED (grid — needs N=16).
-- T17: first=8.89%, strang=4.61% — Strang reduces dt-error by ~2×.
-- Strang vs first-order (small-scale, T=10):
-  - projection: 0.332 → 8.53e-4 (390× better).
-  - initial-state: 2.54% → 0.0053% (480× better).
+**Gate 6-7:** N=16 comparisons completed. Seeds 600 and 700.
+Oracle chunk=2, v0.7b chunk=1. `max_abs=0.0`, `rel_l2=0.0`.
 
-### Not changed (v0.2 preserved)
+### Scope of the result
 
-- `_itp_step()` — first-order (kept for comparison).
-- `V_ee` — in ITP (v0.2, T11–T16).
-- All frozen protocol values (N=16, a=0.25, ε=0.03, E_ref=-2.9037).
+Numerical agreement for the explicitly tested operations and the tested N=16 P1 Strang step. Does NOT establish:
+- Completion or correctness of a 2000-step P1 run.
+- Numerical equivalence of all six orderings at N=16.
+- Long-run stability or convergence.
+- Any physical or scientific conclusion from a full production run.
 
-### Not claimed
+### Closure decision
 
-- Section 6 results — not filled (needs N=16, workstation).
-- No H₁ verdict.
-- No analytic proof.
-- No Strang optimality claim — only "reduces dt-error" (mechanism).
+- `v0.7c` CLOSED at commit `8d232b5`.
+- No further changes authorized on `v0.7c`.
+- `v0.7` and `v0.7b` remain unchanged.
+
+### Deferred work
+
+**P1 full run: DEFERRED — NOT STARTED.** Requires a separate execution plan:
+- Checkpoint and restart integrity.
+- Runtime and memory feasibility.
+- Recovery after interrupted sessions.
+- Verification of uninterrupted vs resumed execution.
+- Explicit authorization before production execution.
+
+Any checkpoint implementation or full-run infrastructure must be developed on a new branch, not retrofitted into v0.7c.
+
+### Final status
+
+- `v0.7`: CLOSED
+- `v0.7b`: CLOSED
+- `v0.7c`: CLOSED
+- `P1 full run`: DEFERRED
+
+**Verification closure is not production-run completion.**
 
 ---
 
-## [v0.2] — 2026-12-25 — V_ee in ITP chain
+## [v0.7b] — 2026-12-26 — Chunked ops + N=16 execution gate
 
-**Status:** Draft v0.2 — V_ee fixed.
+**Status:** Implementation branch CLOSED.
 
 ### Added
 
-- `_apply_vee()` — ITP factor for V_ee = 1/√(|r₁-r₂|² + ε²), cutoff ε = 0.5a.
-  Chunked over electron-1 positions (memory O(N³) per chunk).
-- `test_T11_vee_in_itp_chain()` — V_ee in ITP (guard against regression).
-- `test_T13_vee_shape()` — V_ee = 1/√(r² + ε²), finite at r=0.
-- `test_T14_vee_symmetric()` — V_ee(r₁,r₂) = V_ee(r₂,r₁).
-- `test_T15_vee_decay()` — V_ee decays as 1/r.
-- `test_T16_vee_contributes()` — V_ee affects energy (repulsion raises energy).
+- `_apply_vee_chunked(psi, dt, chunk=1)` — chunked V_ee (broadcast fixed).
+- `_apply_potentials_chunked(psi, dt, chunk=1)` — in-place V_nuc + chunked V_ee.
+- `_kinetic_block_chunked(psi, dt, ordering, chunk=1)` — per-op chunk axis, no halo.
+- `_itp_step_strang_chunked(psi, dt, ordering, chunk=1)` — Strang step with chunked ops.
+- `tests/original_impl.py` — frozen v0.7 snapshot for equivalence testing.
+- `tests/test_chunked_equivalence.py` — 80/80 equivalence tests at N=4,6.
+- `records/v0.7b_execution_gate.md` — N=16 execution gate + chunk=2 comparison.
 
-### Changed
+### Results
 
-- `_apply_vee()` — vectorized (N⁶ memory, fast for N ≤ 6).
-- `_apply_vee()` — `ellipsis` broadcasting (`X1[..., None, None, None]`).
+- 80/80 equivalence tests (N=4,6) — max_abs < 1e-12, rel_l2 < 1e-12.
+- N=16 execution gate:
+  - chunk=1: PASS, step_time=177.93s, peak RSS=8.701 GB.
+  - chunk=2: PASS, step_time=177.13s, peak RSS=8.699 GB.
+  - dtype=complex128, norm=0.9999999999995662, all finite.
+- Decision: chunk=1 retained as default. No material advantage for chunk=2.
 
-### Test results
+### Scope
 
-- `test_palindromic_helium.py`: 16/16 PASS.
-- E_pot: -11.17 (v0.1, no V_ee) → -9.92 (v0.2, with V_ee) — repulsion raises energy.
-
-### Not changed
-
-- `test_convergence.py` — not yet written.
-- Strang splitting — not yet.
+Execution feasibility for ONE step at N=16. No claim of:
+- Full P1 feasibility (2000 steps ~ 4+ days at chunk=1).
+- N=16 numerical equivalence vs v0.7 (addressed separately in v0.7c).
+- Absolute peak RSS.
 
 ---
 
-## [v0.1] — 2026-12-25 — Initial structure
+## [v0.7] — 2026-12-26 — Energy, analysis, unitary step
 
-**Status:** Draft v0.1 — structure + 16 tests (V_ee missing).
-
-### Added
-
-- Project structure: `paper/`, `records/`, `src/`, `tests/`, `configs/`, `docs/`, `results/`.
-- `PAPER_v0.1.md` — Sections 1–9 (design stage, no results).
-- `PROJECT.md`, `README.md`, `CITATION.cff`, `LICENSE`.
-- `records/preregistration.md` — frozen protocol.
-- `src/pwd_walks/palindromic_helium.py` — v0.1 (without V_ee).
-- `tests/test_palindromic_helium.py` — 16 tests (T1–T16).
-- `configs/v0.1.yaml` — frozen configuration.
-- `docs/figures/Figure_01..05.png` — placeholder figures.
-- `paper/v0.1/figures/` — copies.
-- `PAPER_v0.1.md` — Figure 1–5 inserted.
-
-### Test results
-
-- `test_palindromic_helium.py`: 12/12 PASS (before v0.2).
-
-### Not claimed
-
-- No Section 6 results.
-- No H₁ verdict.
-- No V_ee (v0.1 limitation).
-
----
-
-## [v0.0] — 2026-12-25 — git init
-
-- `git init -b main`
-- Initial commit.
-
-## [v0.6] — 2026-12-25 — RK2 kinetic (archived)
-
-**Status:** Draft v0.6 — archived, not used in N=16. Termux done.
+**Status:** Frozen reference (main branch). v0.7 closed.
 
 ### Added
 
-- `_kinetic_block_rk2` — RK2 midpoint per operator (X, Y, Z, T).
-- `_itp_step_strang_rk2` — Strang + RK2.
-- `run_itp(..., method="strang_rk2")`.
-- `test_rk2_reduces_dt_error` (T20) — mechanism test.
-- `records/amendment_A1.md` — protocol amendment before N=16.
+- `src/pwd_walks/energy.py` — `energy_total`, `energy_comparison`, `s2_below_threshold`.
+- `HeliumWalk.energy_total()` — method delegation to energy.py.
+- `src/pwd_walks/analysis.py` — S1 scaling, S2 energy+decay, box 1e-6, restart, Table 4/5.
+- `src/pwd_walks/unitary_step.py` — U(Π) for S1, `gap_at_zero`.
+- `scripts/run_n16.py` — workstation-only N=16 runner.
+- `tests/test_energy_analytic.py` — delta-state test, -10.0 verified.
+- `tests/test_analysis_smoke.py` — analysis end-to-end smoke.
 
-### Test results
+### Changes
 
-- `test_palindromic_helium.py`: 20/20 PASS.
-- v0.6 dt-scaling ratio: 1.34 (v0.5: 1.74) — approaches 1 (spatial floor).
-- RK2 improved first interval (1.15% → 0.98%), not second (0.66% → 0.73%).
+- **Amendment A2 revoked.** Box-confinement threshold stays at frozen 1e-6 (s5:38, Table 2). Post-hoc threshold relaxation prohibited.
+- `protocol.py` threshold corrected 1e-3 → 1e-6.
+- `run_itp` accepts `method=` (device copy is reference; sync note recorded).
 
-### Decision
+### Audit records (v0.6)
 
-- RK2 archived — **not used in N=16**.
-- N=16 uses `method="strang"` (v0.5: exp(-dt·V), Euler kinetic).
-- dt=0.05 primary, dt=0.025 fallback (pre-recorded in Amendment A1).
-- Spatial floor (a=0.5) dominates on Termux — N=16 (a=0.25) on workstation.
+- `records/v0.6_audit.md` — A6 (single tree, energy_total missing), A7 (S1/S2), A2 (ref values), A3 (unitary_step, S1 non-discriminating), Correction to A1.
+- A3 derived consequence: S1 cannot discriminate orderings; only S2 can.
+- Correction: v0.6_freeze.md v0.4 claim was aspirational (energy_total not implemented).
 
 ### Not claimed
 
 - No Section 6 results.
 - No H₁ verdict.
-- No N=16 results.
+- No N=16 results (addressed in v0.7b, v0.7c).
 
 ---
-
-
-### Amendment A2 (2026-12-26)
-
-- Box-confinement threshold: 1e-6 -> 1e-3.
-- Rationale: 1e-6 not met at N=16 (density ~3e-4 Z=2, ~5e-3 He asymptotic).
-- Borderline recorded: He asymptotic ~5e-3 > 1e-3.
-- If N=16 fails -> inconclusive, not falsified.
-- See `records/amendment_A2.md`.
