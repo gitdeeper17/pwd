@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Documentation for Palindromic Dirac Walks: project overview, central question, frozen protocol, execution status, figures, artifacts, and repository structure.">
+  <title>Documentation — Palindromic Dirac Walks</title>
+  <style>
+    :root{--ink:#172235;--muted:#637087;--paper:#f7f8f5;--white:#fff;--navy:#101a2b;--navy2:#17263d;--teal:#238b7a;--teal2:#68d5c2;--line:#dfe4e8;--amber:#f4c878;--amber-bg:#fff8e8;--green-bg:#e7f5ef;--shadow:0 18px 45px rgba(20,34,55,.08);--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,monospace;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;min-width:320px;background:var(--paper);line-height:1.65}a{color:#277b70}a:hover{color:#14584f}a:focus-visible,button:focus-visible{outline:3px solid #68d5c2;outline-offset:3px}code,pre{font-family:var(--mono)}code{padding:2px 4px;border-radius:4px;background:#eaf0ed;color:#335c58;font-size:.9em}button{font:inherit}
+    .top{position:relative;z-index:10;background:var(--navy);color:#eef4f8;border-bottom:1px solid rgba(255,255,255,.12)}.top-inner{width:min(1280px,calc(100% - 56px));min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(104,213,194,.55);border-radius:12px;color:var(--teal2);font:22px var(--serif)}.brand strong{display:block;font-size:14px;letter-spacing:-.02em}.brand small{display:block;color:#93a2b6;font:9px var(--mono);letter-spacing:.1em}.top nav{display:flex;align-items:center;gap:23px}.top nav a{color:#b9c5d4;text-decoration:none;font-size:12px}.top nav a:hover,.top nav a.active{color:#fff}.top nav .nav-cta{padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:99px;color:#fff}.menu{display:none;padding:8px 10px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:transparent;color:#fff}
+    .hero{padding:52px max(28px,calc((100vw - 1168px)/2)) 48px;background:radial-gradient(ellipse at 85% 25%,rgba(46,105,119,.3),transparent 36%),linear-gradient(125deg,#101a2b,#17263d);color:#f3f6fa}.hero-line{display:flex;align-items:end;justify-content:space-between;gap:30px}.eyebrow,.section-kicker{color:#288b7b;font:800 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}.hero .eyebrow{color:var(--teal2)}.hero h1{max-width:820px;margin:13px 0 13px;font:400 clamp(38px,5vw,58px)/1.05 var(--serif);letter-spacing:-.045em}.hero p{max-width:760px;margin:0;color:#bcc8d7;font-size:14px}.status-pill{flex:none;padding:9px 12px;border:1px solid rgba(244,200,120,.55);border-radius:999px;background:rgba(244,200,120,.08);color:#f4d79b;font:10px var(--mono);letter-spacing:.05em;text-transform:uppercase}
+    .layout{width:min(1280px,calc(100% - 56px));margin:auto;padding:38px 0 90px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:52px;align-items:start}.toc{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:17px 17px 19px;border-left:2px solid #55aa9a;background:#eef1ed}.toc h2{margin:0 0 12px;color:#496b67;font:800 10px var(--mono);letter-spacing:.12em;text-transform:uppercase}.toc a{display:block;padding:5px 0;color:#63716f;text-decoration:none;font-size:11px;line-height:1.4}.toc a:hover{color:#217a6e}.toc .toc-sub{padding-left:12px;font-size:10px}.content{min-width:0;max-width:940px}.doc-section{padding:0 0 38px;margin:0 0 37px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.doc-section:last-child{border-bottom:0}.section-kicker{display:block;color:#758784;font-size:9px}.doc-section h2{margin:8px 0 13px;color:#1a3340;font:400 clamp(28px,3vw,39px)/1.13 var(--serif);letter-spacing:-.03em}.doc-section h3{margin:21px 0 7px;color:#234755;font:400 22px/1.2 var(--serif)}.doc-section h4{margin:18px 0 7px;color:#2e4b56;font-size:14px}.doc-section p,.doc-section li{color:#58676d;font-size:13px;line-height:1.8}.doc-section p{margin:9px 0}.doc-section ul,.doc-section ol{padding-left:20px}.callout{margin:17px 0;padding:14px 17px;border-left:3px solid #d4a94f;border-radius:0 12px 12px 0;background:var(--amber-bg);color:#67552e;font-size:12px}.callout strong{color:#483b20}.callout.status{border-color:#c58c3b}.callout.green{border-color:#38977d;background:var(--green-bg);color:#45675d}.callout.green strong{color:#205e4d}
+    .data-table{width:100%;margin:17px 0;border-collapse:collapse;background:rgba(255,255,255,.62);font-size:11px}.data-table th{background:#e9eeeb;color:#637671;text-align:left;font:800 9px var(--mono);letter-spacing:.06em;text-transform:uppercase}.data-table th,.data-table td{padding:10px 11px;border-bottom:1px solid #dbe2de;vertical-align:top}.data-table td{color:#56666a}.data-table tr:last-child td{border-bottom:0}.table-wrap{max-width:100%;overflow-x:auto}.pill{display:inline-block;padding:3px 7px;border:1px solid #b2d2c8;border-radius:99px;background:#eef8f4;color:#317663;font:9px var(--mono);white-space:nowrap}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:19px}.figure-card{overflow:hidden;margin:0;border:1px solid #d9dfdc;border-radius:13px;background:#fff;box-shadow:0 8px 25px rgba(20,34,55,.045)}.figure-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f1f3f0}.figure-card figcaption{padding:11px 13px 13px;color:#63716f;font-size:11px;line-height:1.5}.figure-card figcaption strong{display:block;margin-bottom:3px;color:#2b4650;font:15px var(--serif)}.resource-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.resource-links a{padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#315c58;text-decoration:none;font-size:11px}.resource-links a:hover{border-color:#65ac9e;background:#f5fbf8}.repo-tree{overflow:auto;margin:16px 0;padding:17px;border-radius:12px;background:#111d2d;color:#dbe6ee;font:11px/1.8 var(--mono);white-space:pre}.mini-note{color:#83908d!important;font-size:11px!important}.author-card{display:grid;grid-template-columns:148px 1fr;align-items:center;gap:23px;max-width:700px;margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:15px;background:#fff}.author-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px;background:#eef1ed}.author-card h3{margin:0 0 6px;font:24px var(--serif)}.author-card p{margin:4px 0;font-size:12px}.author-image{display:block;width:min(100%,480px);max-width:100%;height:auto;margin-top:18px;border-radius:12px}.footer{background:#0b1422;color:#c2ccda;padding:46px 0 20px}.foot-inner{width:min(1168px,calc(100% - 56px));margin:auto}.footer-grid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:42px;padding-bottom:27px}.footer h3{margin:0 0 15px;color:#f1f5fa;font-size:13px}.footer ul{margin:0;padding:0;list-style:none}.footer li{margin:0 0 8px;font-size:11px}.footer a{color:#9facbf;text-decoration:none}.footer a:hover{color:var(--teal2)}.copyright{padding-top:17px;border-top:1px solid rgba(255,255,255,.12);color:#7f8da2;font-size:10px}
+    @media(max-width:900px){.top nav{gap:13px}.layout{grid-template-columns:190px minmax(0,1fr);gap:30px}.hero-line{align-items:flex-start;flex-direction:column}.status-pill{margin-top:10px}}
+    @media(max-width:700px){.top-inner{width:calc(100% - 36px);min-height:68px}.menu{display:block}.top nav{display:none;position:absolute;top:67px;left:0;right:0;padding:12px 20px 18px;background:#111d2d;flex-direction:column;align-items:stretch;gap:0}.top nav.open{display:flex}.top nav a{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}.top nav .nav-cta{margin-top:10px;text-align:center}.hero{padding:39px 19px 35px}.hero h1{font-size:clamp(38px,11vw,52px)}.layout{display:block;width:calc(100% - 36px);padding:22px 0 60px}.toc{position:relative;top:auto;max-height:230px;margin-bottom:29px}.doc-section{padding-bottom:28px;margin-bottom:28px}.doc-section h2{font-size:31px}.figure-grid{grid-template-columns:1fr}.resource-links{grid-template-columns:1fr}.data-table{min-width:600px}.author-card{grid-template-columns:88px 1fr;gap:15px;padding:13px}.author-card h3{font-size:20px}.footer{padding:34px 0 18px}.foot-inner{width:calc(100% - 36px)}.footer-grid{grid-template-columns:1fr 1fr;gap:20px 18px}.footer-grid>div:last-child{grid-column:1/-1}.repo-tree{font-size:9px;padding:13px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html" aria-label="Palindromic Dirac Walks home"><span class="brand-mark" aria-hidden="true">ψ</span><span><strong>Palindromic Dirac Walks</strong><small>PROJECT DOCUMENTATION · v0.6</small></span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+      <nav id="mainnav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="documentation.html">Documentation</a><a href="dashboard.html">Dashboard</a><a href="reports.html">Reports</a><a class="nav-cta" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-line">
+      <div><span class="eyebrow">DOCUMENTATION / PALINDROMIC DIRAC WALKS</span><h1>A design study with a frozen protocol.</h1><p>Project scope, central question, preregistered numerical design, current execution status, figures, and source structure for the interacting Dirac quantum-walk study.</p></div>
+      <span class="status-pill">Design stage · no H₁ verdict</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Documentation contents">
+      <h2>On this page</h2>
+      <a href="#overview">01 · Overview</a>
+      <a href="#question">02 · Central question</a>
+      <a href="#release">03 · Release history</a>
+      <a href="#protocol">04 · Frozen protocol</a>
+      <a href="#execution">05 · Execution status</a>
+      <a href="#decision">06 · Decision &amp; closure</a>
+      <a href="#evidence">07 · Evidentiary discipline</a>
+      <a href="#scope">08 · Scope</a>
+      <a href="#claims">09 · Measured vs. claimed</a>
+      <a href="#figures">10 · Figures</a>
+      <a href="#artifacts">11 · Artifacts</a>
+      <a href="#methods">12 · Methodological choices</a>
+      <a href="#open-questions">13 · Open questions</a>
+      <a href="#reproduction">14 · Installation &amp; reproduction</a>
+      <a href="#running-code">15 · Running the code</a>
+      <a href="#repository">16 · Repository structure</a>
+      <a href="#limitations">17 · Limitations</a>
+      <a href="#citation">18 · Citation &amp; license</a>
+      <a href="#author">19 · Author</a>
+    </aside>
+
+    <main class="content">
+      <section class="doc-section" id="overview">
+        <span class="section-kicker">01 / PROJECT OVERVIEW</span>
+        <h2>Palindromic Dirac Walks (pwd)</h2>
+        <p><strong>Palindromic Dirac Walks</strong> tests whether the palindromic ordering condition—known for a single mass operator—remains necessary and sufficient for Dirac structure and bound states when electron–electron interaction is included as a genuine two-body term.</p>
+        <div class="callout status"><strong>Current state:</strong> design paper and frozen reference protocol (v0.6). N=16 has not been run. Section 6 tables are intentionally empty; there is no H₁ verdict.</div>
+        <p>The study is bounded to helium with a fixed nucleus (Z=2). Its preregistered protocol separates the necessity and sufficiency questions and fixes the model, numerical settings, and decision rules before the planned N=16 execution.</p>
+        <div class="resource-links"><a href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noopener">Zenodo · frozen v0.6 release ↗</a><a href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noopener">Source repository ↗</a></div>
+      </section>
+
+      <section class="doc-section" id="question">
+        <span class="section-kicker">02 / CENTRAL QUESTION</span>
+        <h2>Does palindromic ordering survive interaction?</h2>
+        <p>In a Dirac quantum walk with electron–electron interaction, is the palindromic ordering of one time step still necessary and sufficient for the walk to possess Dirac structure and support bound states?</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Direction</th><th>Question</th><th>What would count as failure?</th></tr></thead><tbody>
+          <tr><td><strong>Q-nec · necessity</strong></td><td>Does every interacting walk that exhibits Dirac structure and bound states have a palindromic step?</td><td>A qualifying non-palindromic walk would falsify necessity.</td></tr>
+          <tr><td><strong>Q-suf · sufficiency</strong></td><td>Does every palindromic walk in the interacting case exhibit Dirac structure and bound states?</td><td>A palindromic walk without the required structure or bound states would falsify sufficiency.</td></tr>
+        </tbody></table></div>
+        <div class="callout"><strong>Joint claim:</strong> a positive answer to both directions is required to sustain an “if and only if” statement. A negative answer to either is a result.</div>
+      </section>
+
+      <section class="doc-section" id="release">
+        <span class="section-kicker">03 / VERSION HISTORY</span>
+        <h2>Release and design record</h2>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Version</th><th>Date</th><th>Record</th><th>DOI</th></tr></thead><tbody>
+          <tr><td><strong>v0.6</strong></td><td>2026-12-25</td><td><span class="pill">Frozen reference · design stage</span></td><td><a href="https://doi.org/10.5281/zenodo.25630199">10.5281/zenodo.25630199</a></td></tr>
+          <tr><td>v0.5</td><td>2026-12-25</td><td><code>exp(-dt·V)</code> potentials; dt 0.66%</td><td>—</td></tr>
+          <tr><td>v0.4</td><td>2026-12-25</td><td>Total energy (<code>energy_total</code>)</td><td>—</td></tr>
+          <tr><td>v0.3</td><td>2026-12-25</td><td>Strang (Euler factors)</td><td>—</td></tr>
+          <tr><td>v0.2</td><td>2026-12-25</td><td><code>V_ee</code> in ITP</td><td>—</td></tr>
+          <tr><td>v0.1</td><td>2026-12-25</td><td>Initial structure + 16 tests</td><td>—</td></tr>
+        </tbody></table></div>
+        <p class="mini-note">Frozen configuration: <a href="https://github.com/gitdeeper17/pwd/blob/main/configs/v0.1.yaml" target="_blank" rel="noopener"><code>configs/v0.1.yaml</code> ↗</a>. The v0.6 freeze record and amendments are kept in the repository’s <code>records/</code> directory.</p>
+      </section>
+
+      <section class="doc-section" id="protocol">
+        <span class="section-kicker">04 / FROZEN PROTOCOL</span>
+        <h2>Constants fixed before the planned run</h2>
+        <p><strong>Status: FROZEN — no post-hoc amendment.</strong> The preregistration is recorded at <code>records/preregistration.md</code>. The decision thresholds are not to be changed after observing results.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Parameter</th><th>Frozen value</th><th>Notes</th></tr></thead><tbody>
+          <tr><td>Lattice</td><td>3D cubic; N=16 per dimension per electron</td><td>Helium, fixed nucleus</td></tr>
+          <tr><td>Spacing</td><td>a = 0.25 a.u.</td><td>Atomic units</td></tr>
+          <tr><td>Boundary</td><td>Open (hard-wall)</td><td>Box-confinement check applies</td></tr>
+          <tr><td>Register</td><td>28 qubits</td><td>24 position + 4 spinor</td></tr>
+          <tr><td>Tolerance</td><td>ε = 0.03</td><td>Frozen decision parameter</td></tr>
+          <tr><td>Reference energy</td><td>E<sub>ref</sub> = −2.9037 a.u.</td><td>Helium reference</td></tr>
+          <tr><td>Time step</td><td>Δt = 0.05 a.u.</td><td>dt = 0.025 is preregistered fallback</td></tr>
+          <tr><td>Projection</td><td>T = 2000 imaginary-time steps</td><td>Singlet projection mandatory</td></tr>
+          <tr><td>Seeds</td><td>Deterministic</td><td>No stochastic sampling</td></tr>
+          <tr><td>Orderings</td><td>Six total</td><td>P1–P3 palindromic; N1–N3 non-palindromic</td></tr>
+        </tbody></table></div>
+        <h3>Recorded amendments</h3>
+        <ul><li><strong>A1 (2026-12-25):</strong> <code>method="strang"</code> for N=16. v0.5 uses <code>exp(-dt·V)</code> with Euler kinetic; RK2 (v0.6) is archived, not used in N=16. Primary dt=0.05; fallback dt=0.025 was preregistered.</li><li><strong>A2 (2026-12-26):</strong> box-confinement threshold changed from 10⁻⁶ to 10⁻³ before N=16. If N=16 does not meet 10⁻³, the result is inconclusive, not falsified.</li></ul>
+      </section>
+
+      <section class="doc-section" id="execution">
+        <span class="section-kicker">05 / EXECUTION STATUS</span>
+        <h2>N=16 is pending; no protocol results yet</h2>
+        <div class="callout status"><strong>Not run for N=16.</strong> The project record states that the N=16 execution is pending workstation/Colab Pro availability. No retries, resumes, or threshold adjustments are authorized; the run is planned once.</div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Measure</th><th>Current record</th></tr></thead><tbody>
+          <tr><td>Seeds / orderings</td><td>Deterministic seeds; six orderings</td></tr>
+          <tr><td>Primary metric</td><td><code>P_viol_env</code> — not yet measured</td></tr>
+          <tr><td>Out-of-envelope observations</td><td>Not yet available for N=16</td></tr>
+          <tr><td>Wilcoxon / TOST</td><td>Not yet computed for N=16</td></tr>
+          <tr><td>Section 6 tables</td><td>Intentionally empty in the design paper</td></tr>
+        </tbody></table></div>
+        <h3>Small-scale diagnostics (not protocol results)</h3>
+        <p>The README lists exploratory N=4, a=0.5 diagnostics from Termux. These values do <strong>not</strong> constitute the frozen N=16 protocol results.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Diagnostic</th><th>Recorded value</th><th>Context</th></tr></thead><tbody>
+          <tr><td>dt (v0.5, Strang)</td><td>0.66% at T=10</td><td>Small-scale check</td></tr>
+          <tr><td>dt (v0.6, strang_rk2)</td><td>Ratio 1.34</td><td>Spatial floor</td></tr>
+          <tr><td>Projection</td><td>8.53e−4</td><td>N=4 diagnostic</td></tr>
+          <tr><td>Initial</td><td>0.0053%</td><td>N=4 diagnostic</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="doc-section" id="decision">
+        <span class="section-kicker">06 / DECISION &amp; CLOSURE</span>
+        <h2>Design stage — no H₁ verdict</h2>
+        <p>Decision dated 2026-12-26: the project remains at design stage. The protocol is frozen, N=16 has not been executed, and no Section 6 results have been produced.</p>
+        <div class="callout green"><strong>Interpretation:</strong> absence of results is not evidence for or against the hypothesis. The question remains open until the preregistered execution and analysis are completed.</div>
+        <p>Related records include the paper review and amendments A1 and A2 in the project’s <a href="https://github.com/gitdeeper17/pwd/tree/main/records" target="_blank" rel="noopener">research records ↗</a>.</p>
+      </section>
+
+      <section class="doc-section" id="evidence">
+        <span class="section-kicker">07 / EVIDENTIARY DISCIPLINE</span>
+        <h2>Keep observations and claims distinct</h2>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Verdict class</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td><code>SUPPORTED</code></td><td>Directly observed in the frozen data.</td></tr>
+          <tr><td><code>PRELIMINARY</code></td><td>Single-comparison observation; a larger sample is needed.</td></tr>
+          <tr><td><code>NOT_INFERABLE</code></td><td>Insufficient data for statistical inference.</td></tr>
+          <tr><td><code>FUTURE_DATA_NEEDED</code></td><td>Requires new protocol or data; not authorized within this closed pilot.</td></tr>
+        </tbody></table></div>
+        <ul><li>Descriptive observations are not universal-preservation claims.</li><li>N=4 diagnostics are not protocol results.</li><li>A degenerate TOST output, if any, is not interpretable as equivalence.</li><li>The protocol remained frozen; no post-hoc threshold changes are authorized.</li></ul>
+      </section>
+
+      <section class="doc-section" id="scope">
+        <span class="section-kicker">08 / SCOPE</span>
+        <h2>Bounded to two interacting electrons in helium</h2>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>In scope</th><th>Out of scope</th></tr></thead><tbody><tr>
+          <td><ul><li>Helium with fixed nucleus (Z=2).</li><li>Dirac walk with electron–electron interaction.</li><li>Six orderings (P1–P3, N1–N3).</li><li>28-qubit representation: 24 position + 4 spinor.</li></ul></td>
+          <td><ul><li>Moving nuclei; lithium, beryllium, or molecules.</li><li>Noise, error correction, or fault tolerance.</li><li>Hardware implementation.</li><li>Chemical accuracy claims.</li></ul></td>
+        </tr></tbody></table></div>
+      </section>
+
+      <section class="doc-section" id="claims">
+        <span class="section-kicker">09 / WHAT IS MEASURED VS. CLAIMED</span>
+        <h2>What the project does—and does not—establish</h2>
+        <p><strong>Measured for the planned protocol:</strong> not yet; N=16 is pending.</p>
+        <p><strong>Analytically computed:</strong> none yet for the current design stage.</p>
+        <p><strong>Not claimed:</strong> universal preservation of CPTP contraction by learned representations; absence of failure outside a conditioning envelope; a quantum-specific mechanism; or a new quantum principle.</p>
+      </section>
+
+      <section class="doc-section" id="figures">
+        <span class="section-kicker">10 / PROJECT FIGURES</span>
+        <h2>Figures from the design record</h2>
+        <p>Each image below uses the corresponding filename under <code>docs/figures/</code> in the PWD repository.</p>
+        <div class="figure-grid">
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_01_Scope.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_01_Scope.png" alt="Figure 01: Scope of the design paper"></a><figcaption><strong>Figure 01 · Scope</strong>Single-particle theorem versus the interacting extension.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_02_HamiltonianRoles.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_02_HamiltonianRoles.png" alt="Figure 02: Hamiltonian roles"></a><figcaption><strong>Figure 02 · Hamiltonian roles</strong>Kinetic term, nuclear attraction, and electron–electron repulsion.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_03_Orderings.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_03_Orderings.png" alt="Figure 03: The six walk-step orderings"></a><figcaption><strong>Figure 03 · Orderings</strong>Three palindromic and three non-palindromic orderings.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_04_Outcomes.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_04_Outcomes.png" alt="Figure 04: Possible outcomes"></a><figcaption><strong>Figure 04 · Possible outcomes</strong>Four possible logical outcomes for necessity and sufficiency.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_05_DispersionSchematic.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_05_DispersionSchematic.png" alt="Figure 05: Dispersion schematic"></a><figcaption><strong>Figure 05 · Dispersion</strong>Schematic mass gap at k=0, with and without m.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_06_BoxCheck.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_06_BoxCheck.png" alt="Figure 06: Box confinement check"></a><figcaption><strong>Figure 06 · Box check</strong>Boundary density relative to peak density.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_07_ProtocolFlow.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_07_ProtocolFlow.png" alt="Figure 07: Frozen protocol flow"></a><figcaption><strong>Figure 07 · Protocol flow</strong>Model setup, orderings, convergence checks, signature, and verdict.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_08_Combinatorics.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_08_Combinatorics.png" alt="Figure 08: Ordering combinatorics"></a><figcaption><strong>Figure 08 · Combinatorics</strong>630 multiset orderings, six palindromes, and test coverage.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_09_LatticeSlice.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_09_LatticeSlice.png" alt="Figure 09: N=16 lattice slice"></a><figcaption><strong>Figure 09 · Lattice slice</strong>Slice through the N=16, a=0.25 a.u. lattice.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_10_Memory.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_10_Memory.png" alt="Figure 10: Memory budget"></a><figcaption><strong>Figure 10 · Memory</strong>Memory budget for N=16 using complex64 and complex128.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="doc-section" id="artifacts">
+        <span class="section-kicker">11 / ARTIFACTS</span>
+        <h2>Release, source, and research records</h2>
+        <div class="resource-links">
+          <a href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noopener">Zenodo release · v0.6 ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/tree/main/records" target="_blank" rel="noopener">Research records ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/tree/main/paper/v0.1" target="_blank" rel="noopener">Paper source and PDF ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/tree/main/docs/figures" target="_blank" rel="noopener">Figures directory ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/blob/main/configs/v0.1.yaml" target="_blank" rel="noopener">Frozen configuration ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/blob/main/records/seed_log.csv" target="_blank" rel="noopener">Frozen seed log ↗</a>
+        </div>
+      </section>
+
+      <section class="doc-section" id="methods">
+        <span class="section-kicker">12 / METHODOLOGICAL CHOICES</span>
+        <h2>Analysis rules are specified in advance</h2>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Choice</th><th>Frozen setting</th></tr></thead><tbody>
+          <tr><td>Unit of analysis</td><td>One ordering at a time</td></tr>
+          <tr><td>Primary endpoint</td><td><code>P_viol_env</code> (not yet measured)</td></tr>
+          <tr><td>Primary test</td><td>One-sided Wilcoxon signed-rank, α = 0.05</td></tr>
+          <tr><td>Classical control</td><td>TOST on Θ; 10,000-resample bootstrap; 90% CI</td></tr>
+          <tr><td>Retries / resumes / post-hoc thresholds</td><td>None authorized</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="doc-section" id="open-questions">
+        <span class="section-kicker">13 / OPEN QUESTIONS</span>
+        <h2>Recorded, not pursued in this design paper</h2>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Question</th><th>Status</th></tr></thead><tbody>
+          <tr><td>OQ-01</td><td>Reopen Pilot v1.3-minimal</td><td>Not authorized</td></tr>
+          <tr><td>OQ-02</td><td>Change τ<sub>m</sub> or ε post hoc</td><td>Not authorized</td></tr>
+          <tr><td>OQ-03</td><td>Dephasing / amplitude damping</td><td>Requires fresh preregistration</td></tr>
+          <tr><td>OQ-04</td><td>Multi-qubit systems</td><td>Requires fresh preregistration</td></tr>
+          <tr><td>OQ-05</td><td>Additional monotone metrics</td><td>Requires fresh preregistration</td></tr>
+          <tr><td>OQ-06</td><td>Inherited vs. learned contraction</td><td>Closed until a fresh protocol (see Part 2)</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="doc-section" id="reproduction">
+        <span class="section-kicker">14 / INSTALLATION &amp; REPRODUCTION</span>
+        <h2>Install the package and run the tests</h2>
+        <p>Clone the repository and install the package with its test dependencies:</p>
+        <pre class="repo-tree">git clone https://github.com/gitdeeper17/pwd.git
+cd pwd
+pip install -e '.[test]'
+pytest -v tests/test_palindromic_helium.py   # expected: 20/20 pass
+pytest -v tests/test_convergence.py          # expected: 3/3 + 1 skipped</pre>
+        <p>Analysis uses NumPy and SciPy; training was run in Google Colab. Re-running the N=16 pilot is not authorized with the current frozen record; the planned execution is pending workstation/Colab Pro availability.</p>
+      </section>
+
+      <section class="doc-section" id="running-code">
+        <span class="section-kicker">15 / RUNNING THE CODE</span>
+        <h2>Set up the environment and run the project tests</h2>
+        <p>Use Python 3.10 or newer. Run these commands from a terminal, starting in the directory where you want the source checkout:</p>
+        <h3>1. Download the source and install dependencies</h3>
+        <pre class="repo-tree">git clone https://github.com/gitdeeper17/pwd.git
+cd pwd
+python -m pip install -e '.[test]'</pre>
+        <p>The editable install makes the package available from the checkout and installs the optional test dependencies.</p>
+        <h3>2. Run the helium walk tests</h3>
+        <pre class="repo-tree">pytest -v tests/test_palindromic_helium.py</pre>
+        <p>The README records <strong>20/20 tests passing</strong> for this test file at the frozen v0.6 reference.</p>
+        <h3>3. Run the convergence tests</h3>
+        <pre class="repo-tree">pytest -v tests/test_convergence.py</pre>
+        <p>The README records <strong>3 passed and 1 skipped</strong> for this test file.</p>
+        <div class="callout status"><strong>Important distinction:</strong> these commands install the package and run its tests; they do not launch the full N=16 numerical protocol. The README says N=16 has not been run and is pending workstation/Colab Pro availability. It does not provide an authorized command to start that full run.</div>
+      </section>
+
+      <section class="doc-section" id="repository">
+        <span class="section-kicker">16 / REPOSITORY STRUCTURE</span>
+        <h2>Project organization</h2>
+        <p>Compact map of the files relevant to the design paper, source package, figures, protocol, and tests.</p>
+        <pre class="repo-tree">pwd/
+├── AUTHORS.md · CHANGELOG.md · CITATION.cff · CONTRIBUTING.md
+├── DEPLOY.md · ENVIRONMENT.md · INSTALL.md · INVENTORY.md
+├── LICENSE · OSF_REGISTRATION.md · PROJECT.md · README.md · SECURITY.md
+├── configs/
+│   └── v0.1.yaml
+├── docs/
+│   ├── dashboard.html · documentation.html · index.html · reports.html
+│   ├── project.json · robots.txt · sitemap.xml
+│   └── figures/
+│       ├── Figure_01_Scope.png
+│       ├── Figure_02_HamiltonianRoles.png
+│       ├── Figure_03_Orderings.png
+│       ├── Figure_04_Outcomes.png
+│       ├── Figure_05_DispersionSchematic.png
+│       ├── Figure_06_BoxCheck.png
+│       ├── Figure_07_ProtocolFlow.png
+│       ├── Figure_08_Combinatorics.png
+│       ├── Figure_09_LatticeSlice.png
+│       └── Figure_10_Memory.png
+├── paper/v0.1/
+│   ├── PDW_Dirac_Walks_Paper_v0.1.pdf
+│   └── PDW_sources.zip
+├── records/
+│   ├── amendment_A1.md · amendment_A2.md
+│   ├── paper_review_v0.1.md · preregistration.md
+│   └── seed_log.csv
+├── src/pwd_walks/
+│   ├── __init__.py · palindromic_helium.py
+│   └── analysis.py · data.py · model.py · protocol.py
+│       energy.py · walk.py · verdict.py
+├── scripts/
+│   ├── generate_figures.py
+│   └── check_*.py
+└── tests/
+    ├── test_palindromic_helium.py
+    └── test_convergence.py</pre>
+        <p class="mini-note">The repository contains additional project, environment, citation, and contribution records beyond this compact map.</p>
+      </section>
+
+      <section class="doc-section" id="limitations">
+        <span class="section-kicker">17 / LIMITATIONS &amp; NON-CLAIMS</span>
+        <h2>Bounded claims; no premature conclusion</h2>
+        <ul><li>The question is limited to helium with a fixed nucleus and the frozen lattice protocol.</li><li>N=16 has not been run; the primary metric and statistical tests are not yet available.</li><li>Small-scale diagnostics do not substitute for protocol results.</li><li>No universal quantum, chemistry, or hardware claim is made.</li><li>Noise, error correction, fault tolerance, moving nuclei, and other atoms or molecules are outside scope.</li><li>Thresholds are frozen; post-hoc changes are not authorized.</li></ul>
+      </section>
+
+      <section class="doc-section" id="citation">
+        <span class="section-kicker">18 / CITATION &amp; LICENSE</span>
+        <h2>Archive and reuse</h2>
+        <p>For the frozen v0.6 project record, use the archived release:</p>
+        <div class="callout green"><strong>Palindromic Dirac Walks (pwd), v0.6 frozen reference.</strong><br>Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noopener">10.5281/zenodo.25630199</a></div>
+        <ul><li>Documentation and manuscript: CC BY 4.0.</li><li>Code, analysis modules, and tests: MIT.</li></ul>
+        <p>See the repository’s LICENSE file for exact terms.</p>
+      </section>
+
+      <section class="doc-section" id="author">
+        <span class="section-kicker">19 / AUTHOR</span>
+        <h2>Project author</h2>
+        <img class="author-image" loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/author.png" alt="Author profile image containing Samir Baladi’s author information">
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <div class="footer-grid">
+        <div><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="reports.html">Reports</a></li></ul></div>
+        <div><h3>Repositories</h3><ul><li><a href="https://github.com/gitdeeper17/pwd">GitHub</a></li><li><a href="https://gitlab.com/gitdeeper17/pwd">GitLab</a></li><li><a href="https://gitea.com/gitdeeper17/pwd">Gitea</a></li><li><a href="https://codeberg.org/gitdeeper17/pwd">Codeberg</a></li><li><a href="https://bitbucket.org/gitdeeper-17/pwd">Bitbucket</a></li></ul></div>
+        <div><h3>Resources</h3><ul><li><a href="https://pypi.org/project/pwd-walks/">PyPI Package</a></li><li><a href="https://doi.org/10.6084/m9.figshare.35488978">Figshare</a></li><li><a href="https://doi.org/10.5281/zenodo.25630199">Zenodo</a></li><li><a href="https://doi.org/10.17605/OSF.IO/C36PU">OSF Preregistration</a></li><li><a href="https://aspredicted.org/kz2xv2.pdf">AsPredicted</a></li><li><a href="https://gitdeeper17.github.io/pwd/">Website (primary)</a></li><li><a href="https://pwd-pilot.netlify.app/">Website (backup)</a></li><li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li></ul></div>
+      </div>
+      <div class="copyright">© 2026 pwd — Palindromic Dirac Walks | Samir Baladi | CC BY 4.0 · MIT</div>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const button = document.querySelector('.menu');
+      const nav = document.querySelector('#mainnav');
+      button.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
+      }));
+    })();
+  </script>
+</body>
+</html>

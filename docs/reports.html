@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Current reports for Palindromic Dirac Walks: frozen protocol status, N=16 execution readiness, preliminary diagnostics, software tests, and project records.">
+  <title>Reports — Palindromic Dirac Walks</title>
+  <style>
+    :root{--ink:#172235;--muted:#637087;--paper:#f7f8f5;--white:#fff;--navy:#101a2b;--navy2:#17263d;--teal:#238b7a;--teal2:#68d5c2;--line:#dfe4e8;--amber:#f4c878;--amber-bg:#fff8e8;--green-bg:#e7f5ef;--red:#a65345;--red-bg:#f8ece8;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,monospace;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;min-width:320px;background:var(--paper);line-height:1.65}a{color:#277b70}a:hover{color:#14584f}a:focus-visible,button:focus-visible{outline:3px solid #68d5c2;outline-offset:3px}
+    .top{position:relative;z-index:10;background:var(--navy);color:#eef4f8;border-bottom:1px solid rgba(255,255,255,.12)}.top-inner{width:min(1280px,calc(100% - 56px));min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(104,213,194,.55);border-radius:12px;color:var(--teal2);font:22px var(--serif)}.brand strong{display:block;font-size:14px;letter-spacing:-.02em}.brand small{display:block;color:#93a2b6;font:9px var(--mono);letter-spacing:.1em}.top nav{display:flex;align-items:center;gap:23px}.top nav a{color:#b9c5d4;text-decoration:none;font-size:12px}.top nav a:hover,.top nav a.active{color:#fff}.top nav .nav-cta{padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:99px;color:#fff}.menu{display:none;padding:8px 10px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:transparent;color:#fff}
+    .hero{padding:52px max(28px,calc((100vw - 1168px)/2)) 48px;background:radial-gradient(ellipse at 86% 25%,rgba(46,105,119,.3),transparent 36%),linear-gradient(125deg,#101a2b,#17263d);color:#f3f6fa}.hero-line{display:flex;align-items:end;justify-content:space-between;gap:30px}.eyebrow,.section-kicker{color:#288b7b;font:800 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}.hero .eyebrow{color:var(--teal2)}.hero h1{max-width:820px;margin:13px 0 13px;font:400 clamp(38px,5vw,58px)/1.05 var(--serif);letter-spacing:-.045em}.hero p{max-width:760px;margin:0;color:#bcc8d7;font-size:14px}.status-pill{flex:none;padding:9px 12px;border:1px solid rgba(244,200,120,.55);border-radius:999px;background:rgba(244,200,120,.08);color:#f4d79b;font:10px var(--mono);letter-spacing:.05em;text-transform:uppercase}
+    .layout{width:min(1280px,calc(100% - 56px));margin:auto;padding:38px 0 90px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:52px;align-items:start}.toc{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:17px 17px 19px;border-left:2px solid #55aa9a;background:#eef1ed}.toc h2{margin:0 0 12px;color:#496b67;font:800 10px var(--mono);letter-spacing:.12em;text-transform:uppercase}.toc a{display:block;padding:5px 0;color:#63716f;text-decoration:none;font-size:11px;line-height:1.4}.toc a:hover{color:#217a6e}.content{min-width:0;max-width:940px}.section{padding:0 0 37px;margin:0 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.section:last-child{border-bottom:0}.section-kicker{display:block;color:#758784;font-size:9px}.section h2{margin:8px 0 13px;color:#1a3340;font:400 clamp(28px,3vw,39px)/1.13 var(--serif);letter-spacing:-.03em}.section h3{margin:21px 0 7px;color:#234755;font:400 22px/1.2 var(--serif)}.section p,.section li{color:#58676d;font-size:13px;line-height:1.8}.section p{margin:9px 0}.section ul,.section ol{padding-left:20px}
+    .snapshot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:19px 0}.snapshot{min-height:120px;padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff}.snapshot-label{color:#7a8985;font:800 9px var(--mono);letter-spacing:.09em;text-transform:uppercase}.snapshot-value{margin-top:12px;color:#1c3740;font-size:20px;line-height:1.2;font-weight:750;letter-spacing:-.035em}.snapshot-note{margin-top:7px;color:#74817f;font-size:10px;line-height:1.5}.snapshot.warn{border-color:#ecdcb8;background:var(--amber-bg)}.snapshot.warn .snapshot-value{color:#765a24}.snapshot.ok{border-color:#cce6dc;background:var(--green-bg)}.snapshot.ok .snapshot-value{color:#21694f}
+    .callout{margin:17px 0;padding:14px 17px;border-left:3px solid #d4a94f;border-radius:0 12px 12px 0;background:var(--amber-bg);color:#67552e;font-size:12px}.callout strong{color:#483b20}.callout.green{border-color:#38977d;background:var(--green-bg);color:#45675d}.callout.red{border-color:#c77b69;background:var(--red-bg);color:#70483f}.callout.green strong{color:#205e4d}.callout.red strong{color:#794739}
+    .data-table{width:100%;margin:17px 0;border-collapse:collapse;background:rgba(255,255,255,.62);font-size:11px}.data-table th{background:#e9eeeb;color:#637671;text-align:left;font:800 9px var(--mono);letter-spacing:.06em;text-transform:uppercase}.data-table th,.data-table td{padding:10px 11px;border-bottom:1px solid #dbe2de;vertical-align:top}.data-table td{color:#56666a}.data-table tr:last-child td{border-bottom:0}.table-wrap{max-width:100%;overflow-x:auto}.pill{display:inline-block;padding:3px 7px;border:1px solid #b2d2c8;border-radius:99px;background:#eef8f4;color:#317663;font:9px var(--mono);white-space:nowrap}.pill.pending{border-color:#ead7ad;background:#fff8e8;color:#826626}.pill.na{border-color:#e2c5bd;background:#fbf0ed;color:#945a4c}.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:18px}.timeline-item{padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}.timeline-date{color:#7b8985;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}.timeline-item h3{margin:7px 0 5px;font:17px var(--serif);color:#244451}.timeline-item p{margin:0;color:#63716f;font-size:11px}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:19px}.figure-card{overflow:hidden;margin:0;border:1px solid #d9dfdc;border-radius:13px;background:#fff;box-shadow:0 8px 25px rgba(20,34,55,.045)}.figure-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f1f3f0}.figure-card figcaption{padding:11px 13px 13px;color:#63716f;font-size:11px;line-height:1.5}.figure-card figcaption strong{display:block;margin-bottom:3px;color:#2b4650;font:15px var(--serif)}.resource-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.resource-links a{padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#315c58;text-decoration:none;font-size:11px}.resource-links a:hover{border-color:#65ac9e;background:#f5fbf8}.footer{background:#0b1422;color:#c2ccda;padding:46px 0 20px}.foot-inner{width:min(1168px,calc(100% - 56px));margin:auto}.footer-grid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:42px;padding-bottom:27px}.footer h3{margin:0 0 15px;color:#f1f5fa;font-size:13px}.footer ul{margin:0;padding:0;list-style:none}.footer li{margin:0 0 8px;font-size:11px}.footer a{color:#9facbf;text-decoration:none}.footer a:hover{color:var(--teal2)}.copyright{padding-top:17px;border-top:1px solid rgba(255,255,255,.12);color:#7f8da2;font-size:10px}.mini-note{color:#83908d!important;font-size:11px!important}
+    @media(max-width:900px){.top nav{gap:13px}.layout{grid-template-columns:190px minmax(0,1fr);gap:30px}.hero-line{align-items:flex-start;flex-direction:column}.status-pill{margin-top:10px}.snapshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.top-inner{width:calc(100% - 36px);min-height:68px}.menu{display:block}.top nav{display:none;position:absolute;top:67px;left:0;right:0;padding:12px 20px 18px;background:#111d2d;flex-direction:column;align-items:stretch;gap:0}.top nav.open{display:flex}.top nav a{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}.top nav .nav-cta{margin-top:10px;text-align:center}.hero{padding:39px 19px 35px}.hero h1{font-size:clamp(38px,11vw,52px)}.layout{display:block;width:calc(100% - 36px);padding:22px 0 60px}.toc{position:relative;top:auto;max-height:220px;margin-bottom:29px}.section{padding-bottom:28px;margin-bottom:28px}.section h2{font-size:31px}.snapshot-grid{gap:8px}.snapshot{min-height:108px;padding:12px}.snapshot-value{font-size:17px}.timeline,.figure-grid,.resource-links{grid-template-columns:1fr}.data-table{min-width:570px}.footer{padding:34px 0 18px}.foot-inner{width:calc(100% - 36px)}.footer-grid{grid-template-columns:1fr 1fr;gap:20px 18px}.footer-grid>div:last-child{grid-column:1/-1}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html" aria-label="Palindromic Dirac Walks home"><span class="brand-mark" aria-hidden="true">ψ</span><span><strong>Palindromic Dirac Walks</strong><small>PROJECT REPORTS · v0.6</small></span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+      <nav id="mainnav" aria-label="Main navigation"><a href="index.html">Home</a><a href="documentation.html">Documentation</a><a href="dashboard.html">Dashboard</a><a class="active" href="reports.html">Reports</a><a class="nav-cta" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-line"><div><span class="eyebrow">REPORTING / PALINDROMIC DIRAC WALKS</span><h1>Project status and evidence.</h1><p>A transparent reporting page for the frozen design, pending N=16 execution, preliminary diagnostics, software checks, and recorded amendments.</p></div><span class="status-pill">As of 2026-12-26 · no H₁ verdict</span></div>
+  </section>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Reports contents">
+      <h2>Report index</h2>
+      <a href="#snapshot">01 · Executive snapshot</a>
+      <a href="#results">02 · Results ledger</a>
+      <a href="#diagnostics">03 · N=4 diagnostics</a>
+      <a href="#tests">04 · Software checks</a>
+      <a href="#amendments">05 · Amendment log</a>
+      <a href="#readiness">06 · Execution readiness</a>
+      <a href="#evidence">07 · Evidence and verdicts</a>
+      <a href="#visual-record">08 · Visual record</a>
+      <a href="#records">09 · Source records</a>
+    </aside>
+
+    <main class="content">
+      <section class="section" id="snapshot">
+        <span class="section-kicker">01 / EXECUTIVE SNAPSHOT</span>
+        <h2>Where the project stands</h2>
+        <p>These reports reflect the frozen v0.6 project record. They distinguish protocol status from small-scale diagnostics and software tests.</p>
+        <div class="snapshot-grid">
+          <article class="snapshot warn"><div class="snapshot-label">Project phase</div><div class="snapshot-value">Design stage</div><div class="snapshot-note">Frozen reference · v0.6</div></article>
+          <article class="snapshot warn"><div class="snapshot-label">N=16 run</div><div class="snapshot-value">Not run</div><div class="snapshot-note">Pending workstation / Colab Pro</div></article>
+          <article class="snapshot"><div class="snapshot-label">Primary metric</div><div class="snapshot-value">Not measured</div><div class="snapshot-note">P_viol_env pending N=16</div></article>
+          <article class="snapshot"><div class="snapshot-label">H₁ verdict</div><div class="snapshot-value">No verdict</div><div class="snapshot-note">No Section 6 results produced</div></article>
+        </div>
+        <div class="callout red"><strong>Do not interpret “no results” as a negative or positive finding.</strong> The central necessity-and-sufficiency question remains open because the preregistered N=16 execution has not taken place.</div>
+      </section>
+
+      <section class="section" id="results">
+        <span class="section-kicker">02 / RESULTS LEDGER</span>
+        <h2>Protocol outcomes remain pending</h2>
+        <p>The paper’s Section 6 tables are deliberately empty. This ledger records what has and has not been produced for the frozen protocol.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Report item</th><th>Status</th><th>Interpretation</th></tr></thead><tbody>
+          <tr><td>N=16 execution</td><td><span class="pill pending">Not run</span></td><td>Planned once when workstation/Colab Pro is available.</td></tr>
+          <tr><td>Primary endpoint · <code>P_viol_env</code></td><td><span class="pill pending">Not measured</span></td><td>No protocol data are available.</td></tr>
+          <tr><td>Out-of-envelope observations</td><td><span class="pill pending">Not available</span></td><td>Must not be inferred from N=4 diagnostics.</td></tr>
+          <tr><td>Wilcoxon analysis</td><td><span class="pill na">Not computed</span></td><td>No N=16 paired data.</td></tr>
+          <tr><td>TOST / CI90 analysis</td><td><span class="pill na">Not computed</span></td><td>No N=16 paired data.</td></tr>
+          <tr><td>H₁ decision</td><td><span class="pill pending">No verdict</span></td><td>Necessity and sufficiency remain open.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="section" id="diagnostics">
+        <span class="section-kicker">03 / SMALL-SCALE DIAGNOSTICS</span>
+        <h2>N=4 checks are diagnostic only</h2>
+        <p>The README reports small-scale N=4, a=0.5 checks run in Termux. They are not N=16 protocol results and do not determine the project’s hypothesis verdict.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Diagnostic</th><th>Reported value</th><th>Version / context</th></tr></thead><tbody>
+          <tr><td>dt check</td><td>0.66% at T=10</td><td>v0.5, Strang</td></tr>
+          <tr><td>dt check</td><td>Ratio 1.34</td><td>v0.6, strang_rk2; spatial floor</td></tr>
+          <tr><td>Projection</td><td>8.53e−4</td><td>N=4 diagnostic</td></tr>
+          <tr><td>Initial condition</td><td>0.0053%</td><td>N=4 diagnostic</td></tr>
+        </tbody></table></div>
+        <div class="callout"><strong>Reporting boundary:</strong> these checks help describe implementation behavior at small scale. They cannot be promoted to results from the frozen N=16 design.</div>
+      </section>
+
+      <section class="section" id="tests">
+        <span class="section-kicker">04 / SOFTWARE CHECKS</span>
+        <h2>Test status is separate from scientific outcomes</h2>
+        <p>The latest release summary in the README reports successful software tests. Passing tests validate code behavior for their test cases; they are not evidence that the N=16 scientific protocol has been run.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Test suite</th><th>README status</th><th>Command</th></tr></thead><tbody>
+          <tr><td>Palindromic helium</td><td><span class="pill">20 / 20</span></td><td><code>pytest -v tests/test_palindromic_helium.py</code></td></tr>
+          <tr><td>Convergence / mechanism</td><td><span class="pill">3 / 3 mechanism</span></td><td><code>pytest -v tests/test_convergence.py</code></td></tr>
+        </tbody></table></div>
+        <p class="mini-note">The README’s reproduction snippet lists the convergence command as “3/3 + 1 skipped,” while the release summary states “3/3 mechanism.” Preserve that distinction when reporting test counts.</p>
+      </section>
+
+      <section class="section" id="amendments">
+        <span class="section-kicker">05 / AMENDMENT LOG</span>
+        <h2>Changes recorded before N=16</h2>
+        <p>The protocol reference is frozen. The two listed amendments were recorded before the planned N=16 execution; the README prohibits post-hoc threshold changes.</p>
+        <div class="timeline">
+          <article class="timeline-item"><div class="timeline-date">A1 · 2026-12-25</div><h3>Strang method selected</h3><p><code>method="strang"</code> is the planned N=16 method. Primary dt=0.05; preregistered fallback dt=0.025. RK2 is archived, not used in N=16.</p></article>
+          <article class="timeline-item"><div class="timeline-date">A2 · 2026-12-26</div><h3>Box-confinement threshold</h3><p>Threshold changed from 10⁻⁶ to 10⁻³ before N=16. If 10⁻³ is not met, the result is inconclusive, not falsified.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="readiness">
+        <span class="section-kicker">06 / EXECUTION READINESS</span>
+        <h2>Conditions and controls for the planned run</h2>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Readiness item</th><th>Recorded status</th></tr></thead><tbody>
+          <tr><td>Protocol</td><td>Frozen; preregistration recorded.</td></tr>
+          <tr><td>Execution environment</td><td>N=16 pending workstation/Colab Pro availability.</td></tr>
+          <tr><td>Run policy</td><td>One planned run; no retry or resume.</td></tr>
+          <tr><td>Threshold policy</td><td>No post-hoc threshold adjustment.</td></tr>
+          <tr><td>Decision policy</td><td>Failure to meet amended box threshold 10⁻³ is inconclusive, not falsified.</td></tr>
+        </tbody></table></div>
+        <div class="callout green"><strong>Next reporting milestone:</strong> publish the frozen N=16 measurements and analysis only after the preregistered execution is completed; then update the verdict using the recorded decision rules.</div>
+      </section>
+
+      <section class="section" id="evidence">
+        <span class="section-kicker">07 / EVIDENCE &amp; VERDICT CLASSES</span>
+        <h2>Report the strength of evidence explicitly</h2>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Class</th><th>Meaning</th><th>Current application</th></tr></thead><tbody>
+          <tr><td><code>SUPPORTED</code></td><td>Directly observed in frozen data.</td><td>No N=16 observations yet.</td></tr>
+          <tr><td><code>PRELIMINARY</code></td><td>Single-comparison observation; larger sample needed.</td><td>Small-scale diagnostics must remain labeled preliminary/diagnostic.</td></tr>
+          <tr><td><code>NOT_INFERABLE</code></td><td>Insufficient data for statistical inference.</td><td>Current N=16 hypothesis verdict.</td></tr>
+          <tr><td><code>FUTURE_DATA_NEEDED</code></td><td>Requires new protocol or data.</td><td>Extensions outside the frozen design.</td></tr>
+        </tbody></table></div>
+        <p>Descriptive diagnostics are not universal-preservation claims. A degenerate TOST output, if encountered, is not interpretable as equivalence.</p>
+      </section>
+
+      <section class="section" id="visual-record">
+        <span class="section-kicker">08 / VISUAL RECORD</span>
+        <h2>Figures most relevant to reporting</h2>
+        <p>These are design and protocol illustrations, not plots of completed N=16 results.</p>
+        <div class="figure-grid">
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_04_Outcomes.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_04_Outcomes.png" alt="Possible logical outcomes for necessity and sufficiency"></a><figcaption><strong>Possible outcomes</strong>Decision map for the two independent directions of the central question.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_06_BoxCheck.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_06_BoxCheck.png" alt="Box confinement check"></a><figcaption><strong>Box-confinement check</strong>Boundary density relative to peak density; threshold is recorded in amendment A2.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_07_ProtocolFlow.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_07_ProtocolFlow.png" alt="Frozen numerical protocol flow"></a><figcaption><strong>Protocol flow</strong>Sequence from model setup and ordering through checks and decision.</figcaption></figure>
+          <figure class="figure-card"><a href="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_10_Memory.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/Figure_10_Memory.png" alt="N=16 memory budget"></a><figcaption><strong>Memory budget</strong>Design-stage memory estimate for N=16 in complex64 and complex128.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section" id="records">
+        <span class="section-kicker">09 / SOURCE RECORDS</span>
+        <h2>Trace reports back to the project record</h2>
+        <div class="resource-links">
+          <a href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noopener">Frozen v0.6 Zenodo release ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/tree/main/records" target="_blank" rel="noopener">Research records and amendments ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/blob/main/records/preregistration.md" target="_blank" rel="noopener">Frozen preregistration ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/blob/main/records/seed_log.csv" target="_blank" rel="noopener">Seed log ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/tree/main/paper/v0.1" target="_blank" rel="noopener">Design paper materials ↗</a>
+          <a href="https://github.com/gitdeeper17/pwd/tree/main/docs/figures" target="_blank" rel="noopener">Figures directory ↗</a>
+        </div>
+        <p class="mini-note">This reports page intentionally does not fill the empty Section 6 tables or infer outcomes that are absent from the frozen record.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <div class="footer-grid">
+        <div><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="reports.html">Reports</a></li></ul></div>
+        <div><h3>Repositories</h3><ul><li><a href="https://github.com/gitdeeper17/pwd">GitHub</a></li><li><a href="https://gitlab.com/gitdeeper17/pwd">GitLab</a></li><li><a href="https://gitea.com/gitdeeper17/pwd">Gitea</a></li><li><a href="https://codeberg.org/gitdeeper17/pwd">Codeberg</a></li><li><a href="https://bitbucket.org/gitdeeper-17/pwd">Bitbucket</a></li></ul></div>
+        <div><h3>Resources</h3><ul><li><a href="https://pypi.org/project/pwd-walks/">PyPI Package</a></li><li><a href="https://doi.org/10.6084/m9.figshare.35488978">Figshare</a></li><li><a href="https://doi.org/10.5281/zenodo.25630199">Zenodo</a></li><li><a href="https://doi.org/10.17605/OSF.IO/C36PU">OSF Preregistration</a></li><li><a href="https://aspredicted.org/kz2xv2.pdf">AsPredicted</a></li><li><a href="https://gitdeeper17.github.io/pwd/">Website (primary)</a></li><li><a href="https://pwd-pilot.netlify.app/">Website (backup)</a></li><li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li></ul></div>
+      </div>
+      <div class="copyright">© 2026 pwd — Palindromic Dirac Walks | Samir Baladi | CC BY 4.0 · MIT</div>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const button = document.querySelector('.menu');
+      const nav = document.querySelector('#mainnav');
+      button.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
+      }));
+    })();
+  </script>
+</body>
+</html>

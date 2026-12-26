@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Palindromic Dirac Walks: a preregistered design study asking whether palindromic ordering remains necessary and sufficient for Dirac structure and bound states with electron–electron interaction.">
+  <title>Palindromic Dirac Walks — A frozen protocol for an open question</title>
+  <style>
+    :root {
+      --ink: #172235;
+      --muted: #637087;
+      --paper: #f7f8f5;
+      --white: #fff;
+      --navy: #101a2b;
+      --navy-2: #17263d;
+      --line: #dfe4e8;
+      --teal: #68d5c2;
+      --blue: #88b8ff;
+      --amber: #f4c878;
+      --coral: #ff947d;
+      --green-bg: #e7f5ef;
+      --green: #166b50;
+      --shadow: 0 24px 70px rgba(20, 34, 55, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: absolute; inset: 0 0 auto; z-index: 5; color: #eef5ff; }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; letter-spacing: -.025em; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(104,213,194,.65); border-radius: 12px; color: var(--teal); font-family: Georgia, serif; font-size: 23px; }
+    .navlinks { display: flex; align-items: center; gap: 27px; font-size: 13px; color: #c0cada; }
+    .navlinks a { text-decoration: none; transition: color .2s ease; }
+    .navlinks a:hover { color: white; }
+    .nav-cta { padding: 10px 15px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; color: white !important; }
+    .menu-toggle { display: none; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; color: white; padding: 8px 11px; font: inherit; }
+    .hero { position: relative; overflow: hidden; min-height: 720px; padding: 152px 0 96px; color: #f4f7fb; background: radial-gradient(ellipse at 76% 42%, rgba(39,82,106,.4), transparent 36%), linear-gradient(125deg, #101a2b 0%, #14223a 55%, #111c2f 100%); }
+    .hero::before { content: ""; position: absolute; inset: 0; opacity: .16; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 54px 54px; mask-image: linear-gradient(to right, transparent 28%, #000 100%); }
+    .hero::after { content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(104,213,194,.08); right: -200px; top: 170px; box-shadow: 0 0 0 58px rgba(104,213,194,.025), 0 0 0 116px rgba(104,213,194,.02); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    h1 { max-width: 670px; margin: 23px 0 20px; font-size: clamp(43px, 6vw, 74px); line-height: 1.03; letter-spacing: -.065em; font-weight: 720; }
+    h1 span { color: var(--teal); }
+    .hero-copy { max-width: 600px; margin: 0; color: #bdc8d8; font-size: 17px; line-height: 1.8; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 48px; padding: 0 19px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 750; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--teal); color: #09251f; }
+    .button-secondary { color: #edf4fc; border-color: rgba(255,255,255,.24); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 25px; color: #a8b5c7; font-size: 12px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(244,200,120,.12); }
+    .visual { position: relative; min-height: 410px; display: grid; place-items: center; }
+    .visual-orbit { position: absolute; width: min(100%, 430px); aspect-ratio: 1; border: 1px solid rgba(104,213,194,.22); border-radius: 50%; transform: rotate(-17deg) scaleY(.78); }
+    .visual-orbit::before, .visual-orbit::after { content: ""; position: absolute; border: 1px solid rgba(136,184,255,.17); border-radius: 50%; inset: 34px -23px; transform: rotate(52deg); }
+    .visual-orbit::after { inset: 72px -10px; transform: rotate(-43deg); border-color: rgba(244,200,120,.15); }
+    .walk-card { position: relative; width: min(100%, 400px); padding: 24px; border: 1px solid rgba(255,255,255,.15); border-radius: 20px; background: linear-gradient(145deg, rgba(29,45,68,.92), rgba(17,30,49,.95)); box-shadow: 0 30px 80px rgba(0,0,0,.28); backdrop-filter: blur(14px); }
+    .walk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .walk-label { color: #aab7c8; font-size: 10px; text-transform: uppercase; letter-spacing: .13em; }
+    .walk-badge { padding: 5px 9px; border-radius: 99px; color: var(--teal); background: rgba(104,213,194,.10); font-size: 10px; font-weight: 750; }
+    .operator-row { display: flex; align-items: center; justify-content: center; gap: 9px; }
+    .operator { display: grid; place-items: center; min-width: 75px; height: 65px; padding: 4px; border: 1px solid rgba(255,255,255,.15); border-radius: 13px; font-family: Georgia, serif; font-size: 25px; color: white; }
+    .operator small { display: block; margin-top: -8px; color: #b9c6d8; font: 9px ui-sans-serif, system-ui; letter-spacing: .07em; }
+    .operator.k { border-color: rgba(136,184,255,.4); background: rgba(136,184,255,.10); }
+    .operator.m { border-color: rgba(104,213,194,.4); background: rgba(104,213,194,.10); }
+    .operator.v { border-color: rgba(244,200,120,.4); background: rgba(244,200,120,.10); }
+    .multiply { color: #75869d; font-size: 15px; }
+    .mirror { display: flex; align-items: center; gap: 12px; margin: 20px 0 15px; color: #8391a6; font-size: 10px; }
+    .mirror::before, .mirror::after { content: ""; height: 1px; flex: 1; background: rgba(255,255,255,.12); }
+    .walk-caption { display: flex; justify-content: space-between; gap: 15px; color: #8f9db1; font-size: 10px; }
+    .walk-caption strong { color: #d9e2ed; font-weight: 600; }
+    .floating-label { position: absolute; padding: 9px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; color: #c5d0df; background: rgba(15,27,45,.8); font-size: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+    .label-a { left: -3%; top: 19%; }.label-b { right: -2%; bottom: 17%; }
+    .floating-label b { color: var(--teal); font-weight: 700; }
+    .section { padding: 100px 0; }
+    .section-kicker { margin: 0 0 12px; color: #238b7a; font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 0; max-width: 750px; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; letter-spacing: -.05em; }
+    .section-intro { max-width: 650px; margin: 19px 0 0; color: var(--muted); font-size: 16px; }
+    .question-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 58px; align-items: start; }
+    .question-quote { margin: 0; padding: 28px 30px; border-left: 3px solid #37a995; border-radius: 0 16px 16px 0; background: #eef3f0; color: #253a42; font-family: Georgia, "Times New Roman", serif; font-size: clamp(21px, 2.5vw, 29px); line-height: 1.45; }
+    .directions { display: grid; gap: 14px; }
+    .direction { display: grid; grid-template-columns: 46px 1fr; gap: 15px; padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.72); }
+    .direction-num { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #e8f4f1; color: #207f70; font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .direction h3 { margin: 0 0 5px; font-size: 15px; letter-spacing: -.02em; }
+    .direction p { margin: 0; color: var(--muted); font-size: 13px; }
+    .callout { margin-top: 22px; padding: 15px 17px; border: 1px solid #eeddb7; border-radius: 14px; color: #70572b; background: #fff8e8; font-size: 12px; }
+    .dark-section { color: #edf3fa; background: var(--navy); }
+    .dark-section .section-kicker { color: var(--teal); }
+    .dark-section .section-intro { color: #acb9ca; }
+    .protocol-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; align-items: start; }
+    .protocol-copy { position: sticky; top: 30px; }
+    .protocol-copy h2 { max-width: 450px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .spec { min-height: 126px; padding: 20px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: rgba(255,255,255,.045); }
+    .spec-label { color: #98a9be; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+    .spec-value { margin-top: 13px; color: white; font-size: 23px; line-height: 1.1; letter-spacing: -.04em; font-weight: 700; }
+    .spec-note { margin-top: 7px; color: #aab8c9; font-size: 11px; }
+    .status-section { padding: 80px 0; }
+    .status-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding: 32px 35px; border: 1px solid #cce6dc; border-radius: var(--radius); background: var(--green-bg); }
+    .status-panel .section-kicker { color: var(--green); }
+    .status-panel h2 { max-width: 720px; font-size: clamp(27px, 3.5vw, 38px); }
+    .status-panel p { max-width: 670px; margin: 11px 0 0; color: #47685d; font-size: 14px; }
+    .status-stamp { display: grid; place-items: center; width: 118px; height: 118px; padding: 12px; border: 1px solid #8fc7b1; border-radius: 50%; color: #277a5d; text-align: center; font-size: 10px; line-height: 1.3; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transform: rotate(8deg); }
+    .resources { padding: 55px 0 92px; }
+    .resource-row { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .resource-row h2 { font-size: 34px; }
+    .resource-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .resource-link { display: inline-flex; align-items: center; gap: 8px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 999px; background: white; text-decoration: none; font-size: 12px; font-weight: 700; transition: border-color .2s, transform .2s; }
+    .resource-link:hover { border-color: #6ab9aa; transform: translateY(-2px); }
+    .resource-link span { color: #288c7b; font-size: 15px; }
+    .footer { color: #c2ccda; background: #0b1422; }
+    .foot-inner { width: min(1160px, calc(100% - 48px)); margin-inline: auto; padding: 58px 0 25px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 42px; }
+    .footer h3 { margin: 0 0 16px; color: #f1f5fa; font-size: 13px; letter-spacing: .02em; }
+    .footer ul { margin: 0; padding: 0; list-style: none; }
+    .footer li { margin: 0 0 9px; font-size: 12px; }
+    .footer a { color: #9facbf; text-decoration: none; }
+    .footer a:hover { color: var(--teal); }
+    .copyright { margin-top: 38px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); color: #7f8da2; font-size: 11px; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+      .hero { padding-top: 135px; }
+      .visual { min-height: 370px; }
+      .question-grid, .protocol-grid { grid-template-columns: 1fr; gap: 32px; }
+      .protocol-copy { position: static; }
+      .status-panel { grid-template-columns: 1fr; }
+      .status-stamp { width: 92px; height: 92px; }
+    }
+    @media (max-width: 640px) {
+      .wrap, .foot-inner { width: min(100% - 34px, 1160px); }
+      .nav { min-height: 70px; }
+      .menu-toggle { display: inline-flex; }
+      .navlinks { display: none; position: absolute; top: 62px; left: 17px; right: 17px; padding: 18px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: #17263d; flex-direction: column; align-items: stretch; gap: 17px; box-shadow: var(--shadow); }
+      .navlinks.open { display: flex; }
+      .nav-cta { text-align: center; }
+      .hero { min-height: auto; padding: 122px 0 65px; }
+      .hero-grid { gap: 14px; }
+      h1 { font-size: clamp(42px, 13vw, 60px); }
+      .hero-copy { font-size: 15px; }
+      .visual { min-height: 340px; margin-inline: -8px; }
+      .walk-card { width: 100%; max-width: 400px; padding: 18px 10px; }
+      .operator-row { width: 100%; gap: 3px; }
+      .operator { flex: 1 1 0; min-width: 0; height: 58px; padding: 3px 1px; font-size: 20px; }
+      .operator small { font-size: 7px; letter-spacing: .035em; white-space: nowrap; }
+      .multiply { flex: 0 0 auto; font-size: 12px; }
+      .walk-caption { font-size: 9px; }
+      .walk-caption span:last-child { display: none; }
+      .label-a { left: -1%; top: 10%; }.label-b { right: -1%; bottom: 7%; }
+      .section { padding: 72px 0; }
+      .spec-grid { gap: 9px; }
+      .spec { min-height: 112px; padding: 15px; }
+      .spec-value { font-size: 20px; }
+      .status-section { padding: 55px 0; }
+      .status-panel { padding: 25px 22px; }
+      .resources { padding: 35px 0 65px; }
+      .resource-row { align-items: start; flex-direction: column; }
+      .resource-row h2 { font-size: 30px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+      .footer-grid > div:last-child { grid-column: 1 / -1; }
+      .copyright { line-height: 1.7; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Palindromic Dirac Walks home">
+        <span class="brand-mark" aria-hidden="true">ψ</span><span>Palindromic Dirac Walks</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#question">The question</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#status">Status</a>
+        <a class="nav-cta" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noopener">Explore the project ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A frozen design study · v0.6</div>
+          <h1>When does a walk become <span>Dirac?</span></h1>
+          <p class="hero-copy">Palindromic Dirac Walks asks whether a symmetric ordering rule that works for one particle still holds when two electrons interact. A tightly scoped helium study. A preregistered protocol. An open question.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#question">Explore the question <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noopener">View frozen release ↗</a>
+          </div>
+          <div class="hero-note"><span class="status-dot" aria-hidden="true"></span><span>Design stage — N=16 has not been run; no H₁ verdict.</span></div>
+        </div>
+        <div class="visual" aria-label="Illustration of a palindromic operator sequence">
+          <div class="visual-orbit" aria-hidden="true"></div>
+          <div class="floating-label label-a"><b>3D lattice</b> · fixed nucleus</div>
+          <div class="floating-label label-b"><b>28 qubits</b> · two-electron helium</div>
+          <div class="walk-card">
+            <div class="walk-head"><span class="walk-label">One walk step · palindrome</span><span class="walk-badge">P1–P3</span></div>
+            <div class="operator-row" aria-label="Kinetic, mass, potential, mass, kinetic operator sequence">
+              <div class="operator k">K<small>KINETIC</small></div><span class="multiply">×</span>
+              <div class="operator m">M<small>MASS</small></div><span class="multiply">×</span>
+              <div class="operator v">V<small>INTERACTION</small></div><span class="multiply">×</span>
+              <div class="operator m">M<small>MASS</small></div><span class="multiply">×</span>
+              <div class="operator k">K<small>KINETIC</small></div>
+            </div>
+            <div class="mirror">mirror symmetry</div>
+            <div class="walk-caption"><span><strong>Forward</strong> → interaction → <strong>reverse</strong></span><span>schematic</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="question">
+      <div class="wrap question-grid">
+        <div class="reveal">
+          <p class="section-kicker">The central question</p>
+          <h2>A one-particle theorem meets a genuine two-body interaction.</h2>
+          <p class="section-intro">Kerstan and Hegemann (2026) established a palindromic condition for a single mass operator. This study asks whether that condition survives electron–electron interaction.</p>
+          <blockquote class="question-quote">In an interacting Dirac quantum walk, is palindromic ordering still necessary and sufficient for Dirac structure and bound states?</blockquote>
+          <div class="callout"><strong>Why two directions?</strong> Necessity and sufficiency can fail independently. Both must hold to sustain an “if and only if” claim.</div>
+        </div>
+        <div class="directions reveal">
+          <article class="direction">
+            <div class="direction-num">Q-nec</div>
+            <div><h3>Is the palindrome necessary?</h3><p>Does every interacting walk with Dirac structure and bound states require a palindromic step?</p></div>
+          </article>
+          <article class="direction">
+            <div class="direction-num">Q-suf</div>
+            <div><h3>Is the palindrome sufficient?</h3><p>Does every palindromic walk in the interacting case retain Dirac structure and support bound states?</p></div>
+          </article>
+          <article class="direction">
+            <div class="direction-num">H₁</div>
+            <div><h3>The joint claim</h3><p>A positive answer to both directions is needed. A negative answer to either is informative.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="protocol">
+      <div class="wrap protocol-grid">
+        <div class="protocol-copy reveal">
+          <p class="section-kicker">Designed before analysis</p>
+          <h2>A bounded system. A frozen protocol.</h2>
+          <p class="section-intro">The preregistered design fixes the model, numerical settings, and decision rules in advance. No post-hoc threshold changes are authorized.</p>
+          <div class="hero-actions"><a class="button button-secondary" href="https://github.com/gitdeeper17/pwd/blob/main/records/preregistration.md" target="_blank" rel="noopener">Read preregistration ↗</a></div>
+        </div>
+        <div class="spec-grid reveal">
+          <div class="spec"><div class="spec-label">System</div><div class="spec-value">Helium · Z=2</div><div class="spec-note">Fixed nucleus; electron–electron interaction</div></div>
+          <div class="spec"><div class="spec-label">Lattice</div><div class="spec-value">16³ / electron</div><div class="spec-note">3D cubic · a = 0.25 a.u.</div></div>
+          <div class="spec"><div class="spec-label">Register</div><div class="spec-value">28 qubits</div><div class="spec-note">24 position + 4 spinor</div></div>
+          <div class="spec"><div class="spec-label">Orderings</div><div class="spec-value">6 total</div><div class="spec-note">3 palindromic + 3 non-palindromic</div></div>
+          <div class="spec"><div class="spec-label">Time step</div><div class="spec-value">Δt = 0.05</div><div class="spec-note">Atomic units · fixed primary setting</div></div>
+          <div class="spec"><div class="spec-label">Projection</div><div class="spec-value">T = 2000</div><div class="spec-note">Imaginary-time steps · singlet projection</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-section" id="status">
+      <div class="wrap">
+        <div class="status-panel reveal">
+          <div>
+            <p class="section-kicker">Current status · v0.6 frozen reference</p>
+            <h2>The protocol is frozen. The verdict is not in.</h2>
+            <p>N=16 execution is pending; the numerical tables are deliberately empty. No Section 6 results have been produced, so there is no H₁ verdict. Small-scale diagnostics are not protocol results.</p>
+          </div>
+          <div class="status-stamp">Design<br>stage<br>— no verdict —</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="resources">
+      <div class="wrap">
+        <div class="resource-row">
+          <div><p class="section-kicker">Open research artifacts</p><h2>Follow the record.</h2><p class="section-intro">Release, paper materials, configuration, and reproducibility resources.</p></div>
+        </div>
+        <div class="resource-links">
+          <a class="resource-link" href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noopener"><span>↗</span> Zenodo release v0.6</a>
+          <a class="resource-link" href="https://github.com/gitdeeper17/pwd/tree/main/paper/v0.1" target="_blank" rel="noopener"><span>↗</span> Design paper</a>
+          <a class="resource-link" href="https://github.com/gitdeeper17/pwd/tree/main/records" target="_blank" rel="noopener"><span>↗</span> Research records</a>
+          <a class="resource-link" href="https://github.com/gitdeeper17/pwd/blob/main/configs/v0.1.yaml" target="_blank" rel="noopener"><span>↗</span> Frozen configuration</a>
+          <a class="resource-link" href="https://orcid.org/0009-0003-8903-0029" target="_blank" rel="noopener"><span>↗</span> Author · ORCID</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <div class="footer-grid">
+        <div>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="documentation.html">Documentation</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="reports.html">Reports</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Repositories</h3>
+          <ul>
+            <li><a href="https://github.com/gitdeeper17/pwd">GitHub</a></li>
+            <li><a href="https://gitlab.com/gitdeeper17/pwd">GitLab</a></li>
+            <li><a href="https://gitea.com/gitdeeper17/pwd">Gitea</a></li>
+            <li><a href="https://codeberg.org/gitdeeper17/pwd">Codeberg</a></li>
+            <li><a href="https://bitbucket.org/gitdeeper-17/pwd">Bitbucket</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="https://pypi.org/project/pwd-walks/">PyPI Package</a></li>
+            <li><a href="https://doi.org/10.6084/m9.figshare.35488978">Figshare</a></li>
+            <li><a href="https://doi.org/10.5281/zenodo.25630199">Zenodo</a></li>
+            <li><a href="https://doi.org/10.17605/OSF.IO/C36PU">OSF Preregistration</a></li>
+            <li><a href="https://aspredicted.org/kz2xv2.pdf">AsPredicted</a></li>
+            <li><a href="https://gitdeeper17.github.io/pwd/">Website (primary)</a></li>
+            <li><a href="https://pwd-pilot.netlify.app/">Website (backup)</a></li>
+            <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">© 2026 pwd — Palindromic Dirac Walks | Samir Baladi | CC BY 4.0 · MIT</div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#navlinks');
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }));
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        items.forEach(item => observer.observe(item));
+      } else {
+        items.forEach(item => item.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
