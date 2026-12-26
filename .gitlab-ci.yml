@@ -1,0 +1,18 @@
+# Palindromic Dirac Walks (pwd) — CI
+# Runs tests on v0.7c and main. No N=16 production runs.
+
+stages:
+  - test
+
+test:
+  stage: test
+  image: python:3.13-slim
+  script:
+    - pip install --quiet numpy pytest
+    - pytest -v tests/test_palindromic_helium.py
+    - pytest -v tests/test_convergence.py
+    - pytest -v tests/test_chunked_equivalence.py
+    - pytest -v tests/test_oracle_n16.py
+  rules:
+    - if: $CI_COMMIT_BRANCH == "v0.7c"
+    - if: $CI_COMMIT_BRANCH == "main"
