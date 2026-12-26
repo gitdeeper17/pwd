@@ -26,3 +26,7 @@ results/*.npy
 results/*.h5
 *.log
 runs/
+
+# Allow .gitkeep placeholders inside runs/
+!runs/**/.gitkeep
+!runs/**/.gitkeep
