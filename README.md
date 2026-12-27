@@ -243,6 +243,7 @@ Ten figures from the design paper (`docs/figures/`). The figure set is unchanged
 | Bitbucket | <https://bitbucket.org/gitdeeper-17/pwd> |
 | PyPI | — |
 | Zenodo (v0.6) | <https://doi.org/10.5281/zenodo.25630199> |
+| Figshare (v0.7c) | <https://doi.org/10.6084/m9.figshare.35497960> |
 | Website (primary) | <https://gitdeeper17.github.io/pwd/> |
 | Website (backup) | <https://pwd-pilot.netlify.app/> |
 

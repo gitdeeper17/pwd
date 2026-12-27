@@ -7,6 +7,8 @@ Versioning: Semantic Versioning (0.x.y during draft stage).
 ---
 ## [v0.7c] — 2026-12-26 — Verification closed
 
+**Figshare DOI:** [10.6084/m9.figshare.35497960](https://doi.org/10.6084/m9.figshare.35497960)
+
 **Status:** Verification branch CLOSED. P1 full run DEFERRED.
 
 ### Added
