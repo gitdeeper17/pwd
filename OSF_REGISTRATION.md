@@ -16,7 +16,7 @@
 **Public archives:**
 - Zenodo (latest archived release, v0.6): 10.5281/zenodo.25630199
 - Figshare (v0.7c): 10.6084/m9.figshare.35497960
-- AsPredicted (Q-EPISTEMIC, related project): https://aspredicted.org/jd3285.pdf (ID: 333409)
+- AsPredicted (pwd — P1 full run): https://aspredicted.org/en49fc.pdf (ID: 334262)
 - GitHub: https://github.com/gitdeeper17/pwd
 - OSF registration: https://doi.org/10.17605/OSF.IO/TRUWS
 - Design paper: paper/v0.1/PDW_Dirac_Walks_Paper_v0.1.pdf
@@ -431,7 +431,7 @@ Repository and DOI:
 
 Related projects (separate, not part of pwd):
 - OGP — Operational Geometry Preservation (Part 1: v1.3-minimal; Part 2: v2.0.0). DOI 10.5281/zenodo.25594479, 10.5281/zenodo.25605167.
-- Q-EPISTEMIC — Epistemic Limits of LLMs under Quantum Measurement (AsPredicted #333,409). Pre-registration: https://aspredicted.org/jd3285.pdf.
+- pwd — P1 full run (AsPredicted #334,262). Pre-registration: https://aspredicted.org/en49fc.pdf.
 
 Not claimed:
 - Full 2000-step P1 run.
