@@ -8,11 +8,15 @@
 
 [![Version](https://img.shields.io/badge/Version-0.7c%20(verification%20closed)-blue)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/Status-Verification%20closed%3B%20P1%20deferred-lightgrey)](#status)
-[![DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25630199-brightgreen)](https://doi.org/10.5281/zenodo.25630199)
+[![PyPI](https://img.shields.io/badge/PyPI-%E2%80%94-lightgrey)](#repositories)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-MIT%20OR%20CC--BY--4.0-green)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/Code-MIT-green)](LICENSE)
+[![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
+[![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25630199-brightgreen)](https://doi.org/10.5281/zenodo.25630199)
+[![Figshare](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.35497960-blue)](https://doi.org/10.6084/m9.figshare.35497960)
+[![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FTRUWS-orange)](https://doi.org/10.17605/OSF.IO/TRUWS)
+[![AsPredicted](https://img.shields.io/badge/AsPredicted-334262-red)](https://aspredicted.org/en49fc.pdf)
 [![Paper](https://img.shields.io/badge/paper-PDF-blue)](paper/v0.1/PDW_Dirac_Walks_Paper_v0.1.pdf)
-[![Source](https://img.shields.io/badge/source-ZIP-blue)](paper/v0.1/PDW_sources.zip)
 
 </div>
 
