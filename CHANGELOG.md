@@ -9,6 +9,8 @@ Versioning: Semantic Versioning (0.x.y during draft stage).
 
 **Figshare DOI:** [10.6084/m9.figshare.35497960](https://doi.org/10.6084/m9.figshare.35497960)
 
+**AsPredicted #334,262 (P1 full run):** [https://aspredicted.org/en49fc.pdf](https://aspredicted.org/en49fc.pdf)
+
 **Status:** Verification branch CLOSED. P1 full run DEFERRED.
 
 ### Added

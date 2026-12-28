@@ -14,5 +14,8 @@ identifiers:
   - type: doi
     value: "10.6084/m9.figshare.35497960"
     description: "Figshare (v0.7c)"
+  - type: url
+    value: "https://aspredicted.org/en49fc.pdf"
+    description: "AsPredicted #334,262 (P1 full run)"
 url: "https://github.com/gitdeeper17/pwd"
 license: "MIT"
