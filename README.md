@@ -210,16 +210,85 @@ A future full-run decision requires a separate execution plan covering checkpoin
 
 Ten figures from the design paper (`docs/figures/`). The figure set is unchanged from v0.1.
 
-- **Figure 01** — Scope: single-particle theorem vs. interacting extension — `docs/figures/Figure_01_Scope.png`
-- **Figure 02** — Hamiltonian roles: kinetic, nuclear attraction, V_ee — `docs/figures/Figure_02_HamiltonianRoles.png`
-- **Figure 03** — Orderings: six of one walk step — `docs/figures/Figure_03_Orderings.png`
-- **Figure 04** — Outcomes: A, B, C, D — `docs/figures/Figure_04_Outcomes.png`
-- **Figure 05** — Dispersion schematic: mass gap — `docs/figures/Figure_05_DispersionSchematic.png`
-- **Figure 06** — Box check: boundary vs. peak density — `docs/figures/Figure_06_BoxCheck.png`
-- **Figure 07** — Protocol flow: frozen protocol — `docs/figures/Figure_07_ProtocolFlow.png`
-- **Figure 08** — Combinatorics: 630 orderings — `docs/figures/Figure_08_Combinatorics.png`
-- **Figure 09** — Lattice slice: N=16, a=0.25 — `docs/figures/Figure_09_LatticeSlice.png`
-- **Figure 10** — Memory: N=16, complex64 vs complex128 — `docs/figures/Figure_10_Memory.png`
+### Figure 01: Scope
+
+<p align="center">
+  <img src="docs/figures/Figure_01_Scope.png" alt="Figure 01: Scope" width="900">
+</p>
+
+> **Figure 01.** Scope of the design paper: single-particle theorem (Kerstan–Hegemann) vs. the interacting extension (this work).
+
+### Figure 02: Hamiltonian roles
+
+<p align="center">
+  <img src="docs/figures/Figure_02_HamiltonianRoles.png" alt="Figure 02: Hamiltonian roles" width="900">
+</p>
+
+> **Figure 02.** Three terms of the helium Hamiltonian: kinetic, nuclear attraction, electron–electron repulsion.
+
+### Figure 03: Orderings
+
+<p align="center">
+  <img src="docs/figures/Figure_03_Orderings.png" alt="Figure 03: Orderings" width="900">
+</p>
+
+> **Figure 03.** Six orderings of one walk step — three palindromes (P1–P3), three non-palindromes (N1–N3).
+
+### Figure 04: Outcomes
+
+<p align="center">
+  <img src="docs/figures/Figure_04_Outcomes.png" alt="Figure 04: Outcomes" width="900">
+</p>
+
+> **Figure 04.** Four possible outcomes: A (necessity falsified), B (sufficiency falsified), C (both), D (H₁ survives).
+
+### Figure 05: Dispersion schematic
+
+<p align="center">
+  <img src="docs/figures/Figure_05_DispersionSchematic.png" alt="Figure 05: Dispersion schematic" width="900">
+</p>
+
+> **Figure 05.** S1 — mass gap at k=0, with and without m.
+
+### Figure 06: Box check
+
+<p align="center">
+  <img src="docs/figures/Figure_06_BoxCheck.png" alt="Figure 06: Box check" width="900">
+</p>
+
+> **Figure 06.** Box-confinement check: density at the boundary vs. peak.
+
+### Figure 07: Protocol flow
+
+<p align="center">
+  <img src="docs/figures/Figure_07_ProtocolFlow.png" alt="Figure 07: Protocol flow" width="900">
+</p>
+
+> **Figure 07.** Frozen numerical protocol: lattice, ordering, ITP, convergence checks, signature, verdict.
+
+### Figure 08: Combinatorics
+
+<p align="center">
+  <img src="docs/figures/Figure_08_Combinatorics.png" alt="Figure 08: Combinatorics" width="900">
+</p>
+
+> **Figure 08.** Combinatorics: 630 orderings of the multiset, 6 palindromes, test coverage 3/6 and 3/624.
+
+### Figure 09: Lattice slice
+
+<p align="center">
+  <img src="docs/figures/Figure_09_LatticeSlice.png" alt="Figure 09: Lattice slice" width="900">
+</p>
+
+> **Figure 09.** Lattice slice: N=16, a=0.25 a.u.
+
+### Figure 10: Memory
+
+<p align="center">
+  <img src="docs/figures/Figure_10_Memory.png" alt="Figure 10: Memory" width="900">
+</p>
+
+> **Figure 10.** Memory budget: N=16, complex64 vs complex128.
 
 ---
 
