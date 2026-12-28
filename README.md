@@ -44,7 +44,7 @@
 - [Figures](#figures)
 - [Artifacts](#artifacts)
 - [Repositories](#repositories)
-- [Related OGP](#related-ogp)
+- [Related projects](#related-projects)
 - [Installation and reproduction](#installation-and-reproduction)
 - [Repository structure](#repository-structure)
 - [What this project does not claim](#what-this-project-does-not-claim)
@@ -80,7 +80,7 @@ A positive answer to both is required to sustain the "if and only if" claim. A n
 |---|---|---|
 | `main` | `2f021ea` | **v0.7 — closed** |
 | `v0.7b` | `7b88d79` | **execution — closed** |
-| `v0.7c` | `7d2b742` | **verification — closed** |
+| `v0.7c` | `921acb1` | **verification — closed** |
 | **P1 full run** | — | **deferred — not started** |
 
 - **v0.7c — Gate 0–7: PASS.** Gate 0–5: 32/32 tests (N=4,6). Gate 6–7: N=16 (max_abs=0.0, rel_l2=0.0, seeds 600/700).
@@ -91,7 +91,7 @@ A positive answer to both is required to sustain the "if and only if" claim. A n
 
 | Version | Date | Status | DOI |
 |---|---|---|---|
-| **v0.7c** | 2026-12-26 | **Verification closed** — P1 deferred | — |
+| **v0.7c** | 2026-12-26 | **Verification closed** — P1 deferred | [Figshare 10.6084/m9.figshare.35497960](https://doi.org/10.6084/m9.figshare.35497960) |
 | **v0.7b** | 2026-12-26 | Execution closed — chunk=1 default | — |
 | **v0.7** | 2026-12-26 | Energy, analysis, unitary, delta-state test | — |
 | **v0.6** | 2026-12-25 | **Frozen reference** — design stage | [Zenodo 10.5281/zenodo.25630199](https://doi.org/10.5281/zenodo.25630199) |
@@ -162,7 +162,7 @@ Independent memory-bounded oracle (`tests/oracle_n16.py`, chunk=2, mass explicit
 
 **Decision dated 2026-12-26: verification closed (v0.7c). P1 full run deferred.**
 
-- v0.7c verification is closed at commit `7d2b742`.
+- v0.7c verification is closed at commit `921acb1`.
 - No further changes are authorized on `v0.7c`.
 - The original v0.7 (`2f021ea`) and execution branch v0.7b (`7b88d79`) remain unchanged.
 - **P1 full run: DEFERRED — NOT STARTED.**
@@ -222,13 +222,14 @@ Ten figures from the design paper (`docs/figures/`). The figure set is unchanged
 ## Artifacts
 
 - [Zenodo release (v0.6, DOI 10.5281/zenodo.25630199)](https://doi.org/10.5281/zenodo.25630199) — latest archived release.
+- [Figshare (v0.7c, DOI 10.6084/m9.figshare.35497960)](https://doi.org/10.6084/m9.figshare.35497960) — latest verification record.
 - [Records](records/) — `v0.7c_freeze.md`, `n16_equivalence_gate.md`, `v0.7b_execution_gate.md`, `v0.6_audit.md`, amendments A1/A2.
 - [Paper source](paper/v0.1/) — design paper v0.1.
 - [Figures](docs/figures/) — 10 figures.
 - [Frozen configuration](configs/v0.1.yaml).
 - [Frozen seed log](records/seed_log.csv).
 
-**v0.7c has not been published to Zenodo.** The latest archived DOI is v0.6.
+**v0.7c has not been published to Zenodo.** The latest archived Zenodo DOI is v0.6. The Figshare DOI for v0.7c is available.
 
 ---
 
@@ -244,6 +245,8 @@ Ten figures from the design paper (`docs/figures/`). The figure set is unchanged
 | PyPI | — |
 | Zenodo (v0.6) | <https://doi.org/10.5281/zenodo.25630199> |
 | Figshare (v0.7c) | <https://doi.org/10.6084/m9.figshare.35497960> |
+| OSF Preregistration | <https://doi.org/10.17605/OSF.IO/TRUWS> |
+| AsPredicted #334,262 (P1 full run) | <https://aspredicted.org/en49fc.pdf> |
 | Website (primary) | <https://gitdeeper17.github.io/pwd/> |
 | Website (backup) | <https://pwd-pilot.netlify.app/> |
 
@@ -282,7 +285,7 @@ Full N=16 runs are not authorized (P1 deferred). The verification branch v0.7c i
 
 ---
 
-## Repository structure
+Repository structure
 
 ```text
 pwd/
@@ -292,7 +295,6 @@ pwd/
 ├── PROJECT.md · README.md · SECURITY.md
 ├── pyproject.toml · requirements.txt
 ├── .gitignore · .gitlab-ci.yml · .pre-commit-config.yaml
-├── .readthedocs.yaml
 ├── configs/
 │   └── v0.1.yaml
 ├── docs/
@@ -366,7 +368,7 @@ L1 N=16 equivalence demonstrated only for seeds 600/700.
 L2 Full P1 run (2000 steps) not started.
 L3 v0.7c verification is one-step; no long-run stability test.
 L4 Chunk=1 default; chunk=2/4 not evaluated for full runs.
-L5 v0.6 Zenodo is the latest archived release; v0.7c not yet published.
+L5 v0.6 Zenodo is the latest archived release; v0.7c not yet published on Zenodo. Figshare DOI available.
 L6 No post-hoc threshold changes (A2 revoked; frozen 1e-6 stands).
 
 ---
@@ -389,15 +391,28 @@ Baladi, S. (2026). Palindromic Dirac Walks (pwd) — v0.6 frozen reference [Comp
 }
 ```
 
+pwd — verification record (v0.7c, Figshare)
+
+Baladi, S. (2026, December 28). Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction [Computer software]. Figshare. https://doi.org/10.6084/m9.figshare.35497960
+
+pwd — OSF preregistration
+
+Baladi, S. (2026, December 28). Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction. OSF. https://doi.org/10.17605/OSF.IO/TRUWS
+
+pwd — AsPredicted #334,262 (P1 full run)
+
+https://aspredicted.org/en49fc.pdf
+
 ---
 
 Author
 
 <p align="center"><img src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/author.png" alt="Samir Baladi" width="480" /></p>
 
-Samir Baladi, author and coordinating editor
+Samir Baladi, author and coordinating editor — Interdisciplinary AI Researcher
 
  
+Role Interdisciplinary AI Researcher
 Affiliation Ronin Institute / Rite of Renaissance
 ORCID 0009-0003-8903-0029
 GitHub gitdeeper17
