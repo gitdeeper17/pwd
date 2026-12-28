@@ -249,14 +249,14 @@ Ten figures from the design paper (`docs/figures/`). The figure set is unchanged
 
 ---
 
-## Related OGP
+## Related projects
 
-Separate project — Operational Geometry Preservation (OGP).
+Separate projects — related by author and methodology, not part of pwd.
 
-- **OGP Part 1** (v1.3-minimal): closed negative result. DOI [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479). GitHub: [gitdeeper17/ogp](https://github.com/gitdeeper17/ogp). PyPI: [ogp-pilot](https://pypi.org/project/ogp-pilot/).
-- **OGP Part 2** (v2.0.0): research scans and narrowed notes. DOI [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167).
+- **OGP — Operational Geometry Preservation** (Part 1: v1.3-minimal; Part 2: v2.0.0). DOI [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479), [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167). GitHub: [gitdeeper17/ogp](https://github.com/gitdeeper17/ogp).
+- **Q-EPISTEMIC — Epistemic Limits of LLMs under Quantum Measurement** (AsPredicted #333,409). Pre-registration: <https://aspredicted.org/jd3285.pdf>.
 
-OGP is a distinct project with its own README, records, and citations.
+These projects are distinct. Each has its own README, records, and citations.
 
 ---
 
