@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Baladi
+    given-names: Samir
+    orcid: "https://orcid.org/0009-0003-8903-0029"
+    affiliation: "Ronin Institute / Rite of Renaissance"
+    notes: "Interdisciplinary AI Researcher"
+title: "Palindromic Dirac Walks (pwd)"
+version: "0.7c"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25630199"
+identifiers:
+  - type: doi
+    value: "10.6084/m9.figshare.35497960"
+    description: "Figshare (v0.7c)"
+  - type: url
+    value: "https://aspredicted.org/en49fc.pdf"
+    description: "AsPredicted #334,262 (P1 full run)"
+url: "https://github.com/gitdeeper17/pwd"
+license: "MIT"

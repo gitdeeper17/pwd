@@ -4,51 +4,53 @@
 
 ### Does the palindromic condition remain necessary and sufficient for Dirac structure and bound states when electron–electron interaction is present?
 
-*A design paper (v0.1) with a frozen protocol and no numerical results yet — tables in Section 6 are deliberately empty.*
+*A design paper (v0.1) with a frozen protocol and a closed verification branch. Tables in Section 6 remain deliberately empty.*
 
-[![Version](https://img.shields.io/badge/Version-0.6%20(frozen)-blue)](CHANGELOG.md)
-[![Status](https://img.shields.io/badge/Status-Design%20stage%3A%20no%20Section%206%20results-lightgrey)](#status)
-[![DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25630199-brightgreen)](https://doi.org/10.5281/zenodo.25630199)
+[![Version](https://img.shields.io/badge/Version-0.7c%20(verification%20closed)-blue)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/Status-Verification%20closed%3B%20P1%20deferred-lightgrey)](#status)
+[![PyPI](https://img.shields.io/badge/PyPI-%E2%80%94-lightgrey)](#repositories)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-MIT%20OR%20CC--BY--4.0-green)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/Code-MIT-green)](LICENSE)
+[![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
+[![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25630199-brightgreen)](https://doi.org/10.5281/zenodo.25630199)
+[![Figshare](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.35497960-blue)](https://doi.org/10.6084/m9.figshare.35497960)
+[![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FTRUWS-orange)](https://doi.org/10.17605/OSF.IO/TRUWS)
+[![AsPredicted](https://img.shields.io/badge/AsPredicted-334262-red)](https://aspredicted.org/en49fc.pdf)
 [![Paper](https://img.shields.io/badge/paper-PDF-blue)](paper/v0.1/PDW_Dirac_Walks_Paper_v0.1.pdf)
-[![Source](https://img.shields.io/badge/source-ZIP-blue)](paper/v0.1/PDW_sources.zip)
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> **Latest release: v0.6 (frozen, 2026-12-25)**, [DOI 10.5281/zenodo.25630199](https://doi.org/10.5281/zenodo.25630199)
+> **Current status: v0.7c — verification closed, P1 deferred.**
 >
-> **Status (v0.6): design stage.** No Section 6 results. No H₁ verdict.
+> - **v0.7**: closed (protocol + frozen reference + analysis).
+> - **v0.7b**: closed (chunked ops, N=16 one-step execution gate).
+> - **v0.7c**: closed (independent oracle, Gate 0–7 verification).
+> - **P1 full run: deferred — not started.**
 >
-> - **Protocol:** frozen (`records/preregistration.md`).
-> - **Tests:** 20/20 (`tests/test_palindromic_helium.py`), 3/3 mechanism (`tests/test_convergence.py`).
-> - **Amendments:** A1 (`method=strang` for N=16), A2 (`box-confinement 10⁻³`).
-> - **Not authorized:** post-hoc threshold changes.
+> **Not claimed:** full 2000-step P1 run; equivalence of all six orderings at N=16; long-run stability; any physical conclusion.
 
 ## Contents
 
 - [Overview](#overview)
 - [Central question](#central-question)
+- [Status](#status)
 - [Version history](#version-history)
 - [Frozen protocol](#frozen-protocol)
-- [Execution](#execution)
+- [Amendments](#amendments)
+- [Verification (v0.7c)](#verification-v07c)
+- [Execution (v0.7b)](#execution-v07b)
 - [Decision and closure](#decision-and-closure)
-- [Evidentiary discipline](#evidentiary-discipline)
 - [Scope](#scope)
 - [What is measured vs. what is claimed](#what-is-measured-vs-what-is-claimed)
-- [Key observations (frozen)](#key-observations-frozen)
-- [Diagnostics (out-of-envelope)](#diagnostics-out-of-envelope)
-- [Empirical gap](#empirical-gap)
 - [Figures](#figures)
 - [Artifacts](#artifacts)
-- [Methodological choices](#methodological-choices)
-- [Open questions](#open-questions)
+- [Repositories](#repositories)
+- [Related projects](#related-projects)
 - [Installation and reproduction](#installation-and-reproduction)
 - [Repository structure](#repository-structure)
-- [Repositories](#repositories)
 - [What this project does not claim](#what-this-project-does-not-claim)
 - [Limitations](#limitations)
 - [Citation](#citation)
@@ -61,7 +63,7 @@
 
 **Palindromic Dirac Walks (pwd)** tests whether the palindromic ordering condition — the theorem of Kerstan and Hegemann (2026) for a single mass operator — remains necessary and sufficient for Dirac structure and bound states once electron–electron interaction is present as a genuine two-body term.
 
-This is a design paper (v0.1). It is not a research programme by itself. The numerical tables of Section 6 are deliberately empty: **N=16 has not been run**. The scope is bounded to helium with a fixed nucleus.
+This is a design paper (v0.1) with a frozen protocol and a closed verification branch (v0.7c). The numerical tables of Section 6 are deliberately empty: **a full N=16 P1 run has not been executed**.
 
 > **Central distinction.** A palindromic walk works for one particle. Whether it works for two interacting particles is the open question.
 
@@ -69,22 +71,38 @@ This is a design paper (v0.1). It is not a research programme by itself. The num
 
 > In a Dirac quantum walk with electron–electron interaction, is the palindromic ordering of one time step still necessary and sufficient for the walk to possess the structure of the Dirac equation and to support bound states?
 
-The question is split into two directions, because they can fail independently:
+Split into two directions (they can fail independently):
 
 - **Q-nec (necessity):** Does every walk that exhibits Dirac structure and bound states in the interacting case have a palindromic step?
 - **Q-suf (sufficiency):** Does every palindromic walk in the interacting case exhibit Dirac structure and bound states?
 
 A positive answer to both is required to sustain the "if and only if" claim. A negative answer to either is a result.
 
+## Status
+
+| Branch | Commit | Status |
+|---|---|---|
+| `main` | `2f021ea` | **v0.7 — closed** |
+| `v0.7b` | `7b88d79` | **execution — closed** |
+| `v0.7c` | `921acb1` | **verification — closed** |
+| **P1 full run** | — | **deferred — not started** |
+
+- **v0.7c — Gate 0–7: PASS.** Gate 0–5: 32/32 tests (N=4,6). Gate 6–7: N=16 (max_abs=0.0, rel_l2=0.0, seeds 600/700).
+- **v0.7b — N=16 one-step execution gate: PASS** (chunk=1: 177.93s, peak RSS 8.70 GB, complex128).
+- **v0.7b — chunk=2: PASS** (177.13s, peak RSS 8.70 GB). **chunk=1 retained as default**.
+
 ## Version history
 
 | Version | Date | Status | DOI |
 |---|---|---|---|
+| **v0.7c** | 2026-12-26 | **Verification closed** — P1 deferred | [Figshare 10.6084/m9.figshare.35497960](https://doi.org/10.6084/m9.figshare.35497960) |
+| **v0.7b** | 2026-12-26 | Execution closed — chunk=1 default | — |
+| **v0.7** | 2026-12-26 | Energy, analysis, unitary, delta-state test | — |
 | **v0.6** | 2026-12-25 | **Frozen reference** — design stage | [Zenodo 10.5281/zenodo.25630199](https://doi.org/10.5281/zenodo.25630199) |
-| v0.5 | 2026-12-25 | `exp(-dt·V)` potentials — `dt` 0.66% | — |
-| v0.4 | 2026-12-25 | Total energy (`energy_total`) | — |
-| v0.3 | 2026-12-25 | Strang (Euler factors) | — |
-| v0.2 | 2026-12-25 | `V_ee` in ITP | — |
+| v0.5 | 2026-12-25 | `exp(-dt·V)` potentials | — |
+| v0.4 | 2026-12-25 | Total energy | — |
+| v0.3 | 2026-12-25 | Strang splitting | — |
+| v0.2 | 2026-12-25 | V_ee in ITP | — |
 | v0.1 | 2026-12-25 | Initial structure + 16 tests | — |
 
 **Configuration:** `configs/v0.1.yaml`
@@ -93,7 +111,7 @@ A positive answer to both is required to sustain the "if and only if" claim. A n
 
 ## Frozen protocol
 
-**Status: FROZEN. No amendment.** The preregistration is at `records/preregistration.md`.
+**Status: FROZEN.** The preregistration is at `records/preregistration.md`.
 
 | Parameter | Value |
 |---|---|
@@ -106,77 +124,64 @@ A positive answer to both is required to sustain the "if and only if" claim. A n
 | Time step | Δt = 0.05 a.u. |
 | Projection | T = 2000 imaginary-time steps |
 | Singlet projection | mandatory |
-| Seeds | deterministic (no stochastic sampling) |
+| Seeds | deterministic |
 
-**No post-hoc threshold changes.** The protocol was frozen before analysis.
+## Amendments
 
-**Amendments (recorded before N=16):**
+- **A1** (2026-12-25): `method="strang"`. RK2 (v0.6) archived. `dt=0.05` primary; `dt=0.025` fallback.
+- **A2** (2026-12-26): **REVOKED.** Box-confinement threshold stays at frozen `1e-6`. S1/S2 reference values from A2 remain active (per `s4.md:131–136`).
 
-- **A1** (2026-12-25): `method="strang"` (v0.5: `exp(-dt·V)`, Euler kinetic). RK2 (v0.6) archived, not used in N=16. `dt=0.05` primary; `dt=0.025` fallback (pre-recorded).
-- **A2** (2026-12-26): box-confinement threshold `10⁻⁶ → 10⁻³`. 10⁻⁶ not met at N=16. If N=16 fails 10⁻³, result is inconclusive (not falsified).
+## Verification (v0.7c)
 
----
+Independent memory-bounded oracle (`tests/oracle_n16.py`, chunk=2, mass explicit, no v0.7b imports) vs `v0.7b` (chunk=1).
 
-## Execution
+| Gate | Test | N | Result |
+|---|---|---|---|
+| 0 | constants match | — | PASS |
+| 1 | initial_state (documented formula) | 4, 6 | PASS |
+| 2 | V_ee, potentials | 4, 6 | PASS |
+| 3 | X, Y, Z, T single-op | 4, 6 | PASS |
+| 4 | six orderings | 4, 6 | PASS |
+| 5 | Strang P1, N3 | 4, 6 | PASS |
+| 6 | oracle vs v0.7b — 7 ops | 16 | PASS (0.0, 0.0) |
+| 7 | oracle vs v0.7b — Strang P1 | 16 | PASS (0.0, 0.0) |
 
-**Status: NOT RUN for N=16.** Termux and Colab free exhausted. N=16 pending workstation/Colab Pro.
+**Gate 0–5:** 32/32 tests. **Gate 6–7:** N=16, seeds 600/700, max_abs=0.0, rel_l2=0.0.
 
-| Metric | Frozen value |
-|---|---|
-| Seeds / orderings | deterministic / 6 orderings |
-| Primary metric | `P_viol_env` — not yet measured |
-| Out-of-envelope observations | — |
-| Wilcoxon | — |
-| TOST CI90 | — |
+**Record:** `records/v0.7c_freeze.md`, `records/n16_equivalence_gate.md`.
 
-No retry, no resume and no threshold adjustment; N=16 will be run once.
+## Execution (v0.7b)
 
-**Small-scale diagnostics (N=4, a=0.5, Termux — not protocol results):**
-- `dt` (v0.5, `strang`): 0.66% at T=10.
-- `dt` (v0.6, `strang_rk2`): ratio 1.34 (spatial floor).
-- `projection`: 8.53e-4.
-- `initial`: 0.0053%.
+| Metric | chunk=1 | chunk=2 |
+|---|---|---|
+| success | True | True |
+| step (Strang, P1) | 177.93 s | 177.13 s |
+| peak sampled RSS | 8.701 GB | 8.699 GB |
+| dtype | complex128 | complex128 |
+| norm | 0.9999999999995662 | 0.9999999999995662 |
 
----
+**Decision:** chunk=1 retained as default. **Record:** `records/v0.7b_execution_gate.md`.
 
 ## Decision and closure
 
-**Decision dated 2026-12-26: design stage — no H₁ verdict.**
+**Decision dated 2026-12-26: verification closed (v0.7c). P1 full run deferred.**
 
-- No Section 6 results have been produced.
-- The protocol is frozen; no post-hoc threshold changes.
-- The paper is a design paper; tables are deliberately empty.
+- v0.7c verification is closed at commit `921acb1`.
+- No further changes are authorized on `v0.7c`.
+- The original v0.7 (`2f021ea`) and execution branch v0.7b (`7b88d79`) remain unchanged.
+- **P1 full run: DEFERRED — NOT STARTED.**
 
-> **Project status: DESIGN STAGE — no H₁ verdict.** The project does not advance to N=16 until workstation/Colab Pro is available.
+A future full-run decision requires a separate execution plan covering checkpoint and restart integrity, runtime and memory feasibility, recovery after interrupted sessions, verification of uninterrupted versus resumed execution, and explicit authorization before production execution. Any checkpoint implementation or full-run infrastructure must be developed on a new branch, not retrofitted into v0.7c.
 
-**Record:** `records/paper_review_v0.1.md`, `records/amendment_A1.md`, `records/amendment_A2.md`
-
----
-
-## Evidentiary discipline
-
-| Verdict class | Meaning |
-|---|---|
-| `SUPPORTED` | Directly observed in the frozen data |
-| `PRELIMINARY` | Single-comparison observation; needs a larger sample |
-| `NOT_INFERABLE` | Insufficient data for statistical inference |
-| `FUTURE_DATA_NEEDED` | Requires a new protocol or data; not authorized within this closed pilot |
-
-- Descriptive observations are not universal-preservation claims.
-- Small-scale diagnostics (N=4) are not protocol results.
-- The degenerate TOST output (if any) is not interpretable as equivalence.
-- The protocol remained frozen; no amendment was made after N=16.
-
----
+> **Verification closure is not production-run completion.**
 
 ## Scope
 
 **In scope**
 
 - Helium, fixed nucleus (Z=2).
-- Depolarizing channel: no; Dirac walk only.
+- Dirac lattice walk.
 - Six orderings (P1–P3, N1–N3).
-- MLP: not applicable (lattice walk).
 - 28 qubits (24 position + 4 spinor).
 
 **Out of scope**
@@ -188,155 +193,81 @@ No retry, no resume and no threshold adjustment; N=16 will be run once.
 
 ## What is measured vs. what is claimed
 
-**Measured:** not yet. N=16 pending.
+**Measured (v0.7c):**
+- Numerical agreement between independent oracle (chunk=2) and v0.7b (chunk=1) for 7 N=16 operations and the N=16 P1 Strang step, on seeds 600/700 — max_abs=0.0, rel_l2=0.0.
+- N=16 one-step execution feasibility (v0.7b, chunk=1) — 177.93s, peak RSS 8.70 GB, complex128.
 
-**Analytically computed:** none yet.
-
-**Not claimed:** universal preservation of CPTP contraction by learned representations, absence of failure outside the conditioning envelope, quantum-specific mechanism, or a new quantum principle.
-
-## Key observations (frozen)
-
-| ID | Observation | Evidence / context |
-|---|---|---|
-| O1 | `P_viol_env = 0` in all cells | 15 seeds × 2 systems × 2 strengths |
-| O2 | Quantum `n_env`: 17,457–23,666 | Frozen diagnostics |
-| O3 | Classical B1 `n_env`: 64–205 | Frozen diagnostics |
-| O4 | Classical B2 `n_env`: 6,874–7,196 | Frozen diagnostics |
-| O5 | Out-of-envelope q B1: 30; c B1: 2,452 | Diagnostic only |
-| O6 | Out-of-envelope q B2: 0; c B2: 0 | Diagnostic only |
-| O7 | Max `s_f` outside envelope is of order 10⁻³ | Diagnostic only |
-| O8 | p99(`s_f`) < 0 in nearly all groups | Descriptive |
-| O9 | Wilcoxon p = NaN; TOST CI90 = [0, 0] | Degenerate zero-difference input |
-
-## Diagnostics (out-of-envelope)
-
-Not applicable — N=16 not run.
-
-## Empirical gap
-
-Not applicable — N=16 not run.
+**Not claimed:**
+- Full 2000-step P1 run.
+- Equivalence of all six orderings at N=16.
+- Long-run stability or convergence.
+- Any physical or scientific conclusion from a full production run.
+- Equivalence for all possible states/seeds.
 
 ---
 
 ## Figures
 
-Ten figures from the design paper (`docs/figures/`).
+Ten figures from the design paper (`docs/figures/`). The figure set is unchanged from v0.1.
 
-### Figure 01: Scope
-
-<p align="center">
-  <img src="docs/figures/Figure_01_Scope.png" alt="Figure 01: Scope" width="900">
-</p>
-
-> **Figure 01.** Scope of the design paper: single-particle theorem (Kerstan–Hegemann) vs. the interacting extension (this work).
-
-### Figure 02: Hamiltonian roles
-
-<p align="center">
-  <img src="docs/figures/Figure_02_HamiltonianRoles.png" alt="Figure 02: Hamiltonian roles" width="900">
-</p>
-
-> **Figure 02.** Three terms of the helium Hamiltonian: kinetic, nuclear attraction, electron–electron repulsion.
-
-### Figure 03: Orderings
-
-<p align="center">
-  <img src="docs/figures/Figure_03_Orderings.png" alt="Figure 03: Orderings" width="900">
-</p>
-
-> **Figure 03.** Six orderings of one walk step — three palindromes (P1–P3), three non-palindromes (N1–N3).
-
-### Figure 04: Outcomes
-
-<p align="center">
-  <img src="docs/figures/Figure_04_Outcomes.png" alt="Figure 04: Outcomes" width="900">
-</p>
-
-> **Figure 04.** Four possible outcomes: A (necessity falsified), B (sufficiency falsified), C (both), D (H₁ survives).
-
-### Figure 05: Dispersion schematic
-
-<p align="center">
-  <img src="docs/figures/Figure_05_DispersionSchematic.png" alt="Figure 05: Dispersion schematic" width="900">
-</p>
-
-> **Figure 05.** S1 — mass gap at k=0, with and without m.
-
-### Figure 06: Box check
-
-<p align="center">
-  <img src="docs/figures/Figure_06_BoxCheck.png" alt="Figure 06: Box check" width="900">
-</p>
-
-> **Figure 06.** Box-confinement check: density at the boundary vs. peak.
-
-### Figure 07: Protocol flow
-
-<p align="center">
-  <img src="docs/figures/Figure_07_ProtocolFlow.png" alt="Figure 07: Protocol flow" width="900">
-</p>
-
-> **Figure 07.** Frozen numerical protocol: lattice, ordering, ITP, convergence checks, signature, verdict.
-
-### Figure 08: Combinatorics
-
-<p align="center">
-  <img src="docs/figures/Figure_08_Combinatorics.png" alt="Figure 08: Combinatorics" width="900">
-</p>
-
-> **Figure 08.** Combinatorics: 630 orderings of the multiset, 6 palindromes, test coverage 3/6 and 3/624.
-
-### Figure 09: Lattice slice
-
-<p align="center">
-  <img src="docs/figures/Figure_09_LatticeSlice.png" alt="Figure 09: Lattice slice" width="900">
-</p>
-
-> **Figure 09.** Lattice slice: N=16, a=0.25 a.u.
-
-### Figure 10: Memory
-
-<p align="center">
-  <img src="docs/figures/Figure_10_Memory.png" alt="Figure 10: Memory" width="900">
-</p>
-
-> **Figure 10.** Memory budget: N=16, complex64 vs complex128.
+- **Figure 01** — Scope: single-particle theorem vs. interacting extension — `docs/figures/Figure_01_Scope.png`
+- **Figure 02** — Hamiltonian roles: kinetic, nuclear attraction, V_ee — `docs/figures/Figure_02_HamiltonianRoles.png`
+- **Figure 03** — Orderings: six of one walk step — `docs/figures/Figure_03_Orderings.png`
+- **Figure 04** — Outcomes: A, B, C, D — `docs/figures/Figure_04_Outcomes.png`
+- **Figure 05** — Dispersion schematic: mass gap — `docs/figures/Figure_05_DispersionSchematic.png`
+- **Figure 06** — Box check: boundary vs. peak density — `docs/figures/Figure_06_BoxCheck.png`
+- **Figure 07** — Protocol flow: frozen protocol — `docs/figures/Figure_07_ProtocolFlow.png`
+- **Figure 08** — Combinatorics: 630 orderings — `docs/figures/Figure_08_Combinatorics.png`
+- **Figure 09** — Lattice slice: N=16, a=0.25 — `docs/figures/Figure_09_LatticeSlice.png`
+- **Figure 10** — Memory: N=16, complex64 vs complex128 — `docs/figures/Figure_10_Memory.png`
 
 ---
 
 ## Artifacts
 
-- [Zenodo release (v0.6, DOI 10.5281/zenodo.25630199)](https://doi.org/10.5281/zenodo.25630199)
-- [Research records](https://github.com/gitdeeper17/pwd/tree/main/records)
-- [Paper source (paper/v0.1/)](https://github.com/gitdeeper17/pwd/tree/main/paper/v0.1)
-- [Figures](https://github.com/gitdeeper17/pwd/tree/main/docs/figures)
-- [Frozen configuration](https://github.com/gitdeeper17/pwd/blob/main/configs/v0.1.yaml)
-- [Frozen seed log](https://github.com/gitdeeper17/pwd/blob/main/records/seed_log.csv)
+- [Zenodo release (v0.6, DOI 10.5281/zenodo.25630199)](https://doi.org/10.5281/zenodo.25630199) — latest archived release.
+- [Figshare (v0.7c, DOI 10.6084/m9.figshare.35497960)](https://doi.org/10.6084/m9.figshare.35497960) — latest verification record.
+- [Records](records/) — `v0.7c_freeze.md`, `n16_equivalence_gate.md`, `v0.7b_execution_gate.md`, `v0.6_audit.md`, amendments A1/A2.
+- [Paper source](paper/v0.1/) — design paper v0.1.
+- [Figures](docs/figures/) — 10 figures.
+- [Frozen configuration](configs/v0.1.yaml).
+- [Frozen seed log](records/seed_log.csv).
 
-The project record lists commits and tags at v0.6 freeze.
+**v0.7c has not been published to Zenodo.** The latest archived Zenodo DOI is v0.6. The Figshare DOI for v0.7c is available.
 
-## Methodological choices
+---
 
-| Parameter | Value |
+## Repositories
+
+| Platform | URL |
 |---|---|
-| Unit of analysis | One ordering at a time |
-| Primary endpoint | `P_viol_env` (not yet measured) |
-| Primary test | One-sided Wilcoxon signed-rank, α = 0.05 |
-| Classical control | TOST on Θ; 10,000-resample bootstrap; 90% CI |
-| Retries / resumes / post-hoc threshold changes | None |
+| GitHub | <https://github.com/gitdeeper17/pwd> |
+| GitLab | <https://gitlab.com/gitdeeper17/pwd> |
+| Gitea | <https://gitea.com/gitdeeper17/pwd> |
+| Codeberg | <https://codeberg.org/gitdeeper17/pwd> |
+| Bitbucket | <https://bitbucket.org/gitdeeper-17/pwd> |
+| PyPI | — |
+| Zenodo (v0.6) | <https://doi.org/10.5281/zenodo.25630199> |
+| Figshare (v0.7c) | <https://doi.org/10.6084/m9.figshare.35497960> |
+| OSF Preregistration | <https://doi.org/10.17605/OSF.IO/TRUWS> |
+| AsPredicted #334,262 (P1 full run) | <https://aspredicted.org/en49fc.pdf> |
+| Website (primary) | <https://gitdeeper17.github.io/pwd/> |
+| Website (backup) | <https://pwd-pilot.netlify.app/> |
 
-## Open questions
+---
 
-Recorded, not pursued in this design paper.
+## Related projects
 
-| ID | Question | Status |
-|---|---|---|
-| OQ-01 | Reopen Pilot v1.3-minimal | Not authorized |
-| OQ-02 | Change τ_m or ε post hoc | Not authorized |
-| OQ-03 | Dephasing / amplitude damping | Requires fresh preregistration |
-| OQ-04 | Multi-qubit systems | Requires fresh preregistration |
-| OQ-05 | Additional monotone metrics | Requires fresh preregistration |
-| OQ-06 | Inherited vs. learned contraction | Closed until a fresh protocol (see Part 2) |
+Separate projects — related by author and methodology, not part of pwd.
+
+- **OGP — Operational Geometry Preservation** (Part 1: v1.3-minimal; Part 2: v2.0.0). DOI [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479), [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167). GitHub: [gitdeeper17/ogp](https://github.com/gitdeeper17/ogp).
+
+### pwd pre-registrations
+
+- **OSF Preregistration** — [10.17605/OSF.IO/TRUWS](https://doi.org/10.17605/OSF.IO/TRUWS)
+- **AsPredicted #334,262** (P1 full run) — <https://aspredicted.org/en49fc.pdf>
+
+These projects are distinct. Each has its own README, records, and citations.
 
 ---
 
@@ -347,12 +278,14 @@ Recorded, not pursued in this design paper.
 ```bash
 git clone https://github.com/gitdeeper17/pwd.git
 cd pwd
-pip install -e '.[test]'
+pip install numpy
 pytest -v tests/test_palindromic_helium.py   # expected: 20/20 pass
 pytest -v tests/test_convergence.py          # expected: 3/3 + 1 skipped
+pytest -v tests/test_chunked_equivalence.py  # expected: 80/80 pass
+pytest -v tests/test_oracle_n16.py           # expected: 32/32 pass
 ```
 
-The analysis uses NumPy and SciPy; training was run in Google Colab. Re-running the pilot itself is not authorized at N=16 (needs workstation/Colab Pro).
+Full N=16 runs are not authorized (P1 deferred). The verification branch v0.7c is closed.
 
 ---
 
@@ -360,10 +293,12 @@ Repository structure
 
 ```text
 pwd/
-├── AUTHORS.md · CHANGELOG.md · CITATION.cff · CONTRIBUTING.md
-├── DEPLOY.md · ENVIRONMENT.md · INSTALL.md · INVENTORY.md
-├── LICENSE · OSF_REGISTRATION.md · PROJECT.md · README.md · SECURITY.md
+├── AUTHORS.md · CHANGELOG.md · CITATION.cff
+├── DEPLOY.md · ENVIRONMENT.md · INSTALL.md
+├── INVENTORY.md · LICENSE · OSF_REGISTRATION.md
+├── PROJECT.md · README.md · SECURITY.md
 ├── pyproject.toml · requirements.txt
+├── .gitignore · .gitlab-ci.yml · .pre-commit-config.yaml
 ├── configs/
 │   └── v0.1.yaml
 ├── docs/
@@ -379,172 +314,114 @@ pwd/
 │       ├── Figure_07_ProtocolFlow.png
 │       ├── Figure_08_Combinatorics.png
 │       ├── Figure_09_LatticeSlice.png
-│       └── Figure_10_Memory.png
+│       ├── Figure_10_Memory.png
+│       └── author.png
 ├── paper/v0.1/
+│   ├── PAPER_v0.1.md
 │   ├── PDW_Dirac_Walks_Paper_v0.1.pdf
-│   ├── PDW_sources.zip
-│   └── figures/ (placeholder)
+│   ├── autowidth.py · before.tex · bg.png · bg.py
+│   ├── build.sh · fig10.py · figs.py · header.tex
+│   └── md/  (s1.md .. s11.md · appendix_a.md · refs.md)
 ├── records/
-│   ├── amendment_A1.md
-│   ├── amendment_A2.md
-│   ├── paper_review_v0.1.md
+│   ├── amendment_A1.md · amendment_A2.md
+│   ├── v0.6_audit.md · v0.6_freeze.md
+│   ├── v0.7b_execution_gate.md
+│   ├── n16_equivalence_gate.md
+│   ├── v0.7c_freeze.md
+│   ├── decision.md · paper_review_v0.1.md
 │   ├── preregistration.md
 │   └── seed_log.csv
-├── results/ · runs/
+├── results/
+├── runs/n16/
+│   └── .gitkeep
 ├── src/pwd_walks/
-│   ├── __init__.py (v0.1.0)
+│   ├── __init__.py
 │   ├── palindromic_helium.py
-│   ├── analysis.py · data.py · model.py · protocol.py
-│   └── energy.py · walk.py · verdict.py
+│   ├── energy.py · analysis.py · unitary_step.py
+│   ├── protocol.py · verdict.py · model.py
+│   └── walk.py
 ├── scripts/
+│   ├── run_n16.py
 │   ├── generate_figures.py
-│   └── check_*.py
+│   └── patch_*.py · check_*.py  (development scripts, v0.2–v0.6)
 └── tests/
     ├── __init__.py
-    ├── test_palindromic_helium.py
-    └── test_convergence.py
+    ├── test_palindromic_helium.py · test_convergence.py
+    ├── test_energy_analytic.py · test_analysis_smoke.py
+    ├── original_impl.py · test_chunked_equivalence.py
+    ├── oracle_n16.py · test_oracle_n16.py
+    └── test_oracle_n16_gate67.py
 ```
-
-This is a compact map of the files most relevant to the design paper. The repository contains additional project, environment, citation and contribution records.
-
----
-
-Repositories
-
-Platform URL
-GitHub 
-GitLab 
-Gitea 
-Codeberg 
-Bitbucket 
-PyPI 
-Zenodo 
-Website (primary) 
-Website (backup) 
 
 ---
 
 What this project does not claim
 
-· ✖ That the 15 seeds form a statistically powered sample.
-· ✖ That the model is universally preserving.
-· ✖ That the conditioning envelope, C-1/C-2 or the protocol are validated.
-· ✖ That out-of-envelope observations are a failure pattern.
-· ✖ That "TOST passes = true" implies equivalence.
-· ✖ Any quantum-specific mechanism or new quantum principle.
-· ✖ That the pilot may be reopened or that thresholds may be changed post hoc.
-· ✖ That the Part 2 scans form a research programme, or that they carry any analytic proof.
+· ✖ That a full 2000-step P1 run has been performed.
+· ✖ That all six orderings are equivalent at N=16.
+· ✖ That v0.7b is a scientific revision of v0.7 (memory-optimization branch).
+· ✖ That v0.7c verification establishes long-run stability or convergence.
+· ✖ That the protocol is validated beyond the tested scope.
+· ✖ Any physical or scientific conclusion from a full production run.
+· ✖ That verification closure is production-run completion.
 
 Limitations
 
-ID Limitation Description
-L1 Scope Single qubit, depolarizing channel, r ∈ [0.90, 1.00], MLP 128–128, latent dimension 8.
-L2 Conditioning τ_m = 0.02, ε = 0.02; frozen and not validated.
-L3 Classical B1 envelope n_env = 64–205 (0.1%–0.4% of 50,000).
-L4 Degenerate statistics ΔQ = 0 in all seeds; Wilcoxon p = NaN; TOST CI90 = [0, 0].
-L5 Out-of-envelope values Order 10⁻³; noise scale, not a failure pattern.
-L6 No post-hoc changes Envelope thresholds are frozen.
-L7–L9 Excluded settings No dephasing or amplitude damping, no multi-qubit systems, no additional metrics.
-L10 No universal claim The result applies only to the tested setting.
+ID Limitation
+L1 N=16 equivalence demonstrated only for seeds 600/700.
+L2 Full P1 run (2000 steps) not started.
+L3 v0.7c verification is one-step; no long-run stability test.
+L4 Chunk=1 default; chunk=2/4 not evaluated for full runs.
+L5 v0.6 Zenodo is the latest archived release; v0.7c not yet published on Zenodo. Figshare DOI available.
+L6 No post-hoc threshold changes (A2 revoked; frozen 1e-6 stands).
 
 ---
 
 Citation
 
-If you use this project in your research, please cite the archived release that matches the part you use.
+pwd — latest archived release (v0.6)
 
-Part 1: Pilot v1.3-minimal
-
-APA (Zenodo)
-
-Baladi, S. (2026). Operational Geometry Preservation: Pilot (v1.3-minimal) (Version 1.3.0-minimal) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25594479
-
-<details>
-<summary><b>BibTeX (pilot, Zenodo)</b></summary>
+Baladi, S. (2026). Palindromic Dirac Walks (pwd) — v0.6 frozen reference [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25630199
 
 ```bibtex
-@software{baladi2026ogp,
+@software{baladi2026pwd,
   author    = {Baladi, Samir},
-  title     = {Operational Geometry Preservation: Pilot (v1.3-minimal)},
+  title     = {Palindromic Dirac Walks (pwd) — v0.6 frozen reference},
   year      = {2026},
-  version   = {1.3.0-minimal},
+  version   = {0.6},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25594479},
-  url       = {https://doi.org/10.5281/zenodo.25594479}
+  doi       = {10.5281/zenodo.25630199},
+  url       = {https://doi.org/10.5281/zenodo.25630199}
 }
 ```
 
-</details>
+pwd — verification record (v0.7c, Figshare)
 
-Part 2: v2.0.0 research scans and narrowed notes
+Baladi, S. (2026, December 28). Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction [Computer software]. Figshare. https://doi.org/10.6084/m9.figshare.35497960
 
-APA (Zenodo)
+pwd — OSF preregistration
 
-Baladi, S. (2026). Operational Geometry Preservation: v2.0.0, research scans and narrowed notes (Version 2.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25605167
+Baladi, S. (2026, December 28). Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction. OSF. https://doi.org/10.17605/OSF.IO/TRUWS
 
-<details>
-<summary><b>BibTeX (Part 2, Zenodo)</b></summary>
+pwd — AsPredicted #334,262 (P1 full run)
 
-```bibtex
-@software{baladi2026ogp_part2,
-  author    = {Baladi, Samir},
-  title     = {Operational Geometry Preservation: v2.0.0, research scans and narrowed notes},
-  year      = {2026},
-  version   = {2.0.0},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25605167},
-  url       = {https://doi.org/10.5281/zenodo.25605167}
-}
-```
-
-</details>
-
-Citing the PyPI package
-
-If you use the ogp-pilot Python package itself (for example, ogp_pilot.analysis), cite the package together with the archived release it corresponds to. The package version is 1.3.0 and corresponds to release v1.3.0-minimal.
-
-APA (package)
-
-Baladi, S. (2026). ogp-pilot: Operational Geometry Preservation pilot (v1.3-minimal) (Version 1.3.0) [Python package]. PyPI. https://pypi.org/project/ogp-pilot/
-
-<details>
-<summary><b>BibTeX (package)</b></summary>
-
-```bibtex
-@software{baladi2026ogp_pilot_pypi,
-  author    = {Baladi, Samir},
-  title     = {ogp-pilot: Operational Geometry Preservation pilot (v1.3-minimal)},
-  year      = {2026},
-  version   = {1.3.0},
-  publisher = {Python Package Index (PyPI)},
-  url       = {https://pypi.org/project/ogp-pilot/},
-  note      = {Archived release: https://doi.org/10.5281/zenodo.25594479}
-}
-```
-
-</details>
-
-PyPI does not mint DOIs, so the package entry uses its project URL. When both the method and the code matter, cite the Zenodo record as the primary reference and the PyPI entry for the installable package.
-
-Pre-registration and alternative archive
-
-· AsPredicted 333911: 
-· OSF: 
-
-Baladi, S. (2026). Operational Geometry Preservation: Pilot (v1.3-minimal) (Version 1.3.0-minimal) [Computer software]. Figshare. https://doi.org/10.6084/m9.figshare.35488978
+https://aspredicted.org/en49fc.pdf
 
 ---
 
 Author
 
-<img src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/author.png" alt="Samir Baladi" width="480" />
+<p align="center"><img src="https://raw.githubusercontent.com/gitdeeper17/pwd/main/docs/figures/author.png" alt="Samir Baladi" width="480" /></p>
 
-Samir Baladi, author and coordinating editor
+Samir Baladi, author and coordinating editor — Interdisciplinary AI Researcher
 
  
+Role Interdisciplinary AI Researcher
 Affiliation Ronin Institute / Rite of Renaissance
 ORCID 0009-0003-8903-0029
 GitHub gitdeeper17
+
+---
 
 License
 
@@ -557,7 +434,7 @@ See the repository's LICENSE file for exact terms.
 
 <div align="center">
 
-Palindromic Dirac Walks (pwd) · design paper v0.1 · v0.6 frozen reference
+Palindromic Dirac Walks (pwd) · design paper v0.1 · v0.7c verification closed
 
 © 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
 
