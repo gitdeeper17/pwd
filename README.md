@@ -254,7 +254,11 @@ Ten figures from the design paper (`docs/figures/`). The figure set is unchanged
 Separate projects — related by author and methodology, not part of pwd.
 
 - **OGP — Operational Geometry Preservation** (Part 1: v1.3-minimal; Part 2: v2.0.0). DOI [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479), [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167). GitHub: [gitdeeper17/ogp](https://github.com/gitdeeper17/ogp).
-- **Q-EPISTEMIC — Epistemic Limits of LLMs under Quantum Measurement** (AsPredicted #333,409). Pre-registration: <https://aspredicted.org/jd3285.pdf>.
+
+### pwd pre-registrations
+
+- **OSF Preregistration** — [10.17605/OSF.IO/TRUWS](https://doi.org/10.17605/OSF.IO/TRUWS)
+- **AsPredicted #334,262** (P1 full run) — <https://aspredicted.org/en49fc.pdf>
 
 These projects are distinct. Each has its own README, records, and citations.
 
