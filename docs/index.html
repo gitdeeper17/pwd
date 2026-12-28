@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101c27">
-  <meta name="description" content="Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction.">
+  <meta name="description" content="Palindromic Dirac Walks (pwd) — v0.7c verification: independent one-step N=16 equivalence for seven tested operations and the P1 Strang step (seeds 600/700). Full 2000-step P1 run deferred, not started.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Palindromic Dirac Walks (pwd) — v0.7c">
-  <meta property="og:description" content="Design paper v0.1 with a frozen protocol and a closed verification branch. N=16 numerical equivalence demonstrated. P1 full run deferred.">
+  <meta property="og:description" content="v0.7c verification closed: N=16 one-step equivalence for the tested scope. Full 2000-step P1 run deferred — not started.">
   <title>Palindromic Dirac Walks (pwd) — v0.7c</title>
   <style>
     :root{font-family:Arial,Helvetica,sans-serif;color:#172431;background:#f2f0e8;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;--paper:#f2f0e8;--paper-light:#fbfaf6;--ink:#132331;--ink-soft:#263a48;--muted:#66727a;--line:#d7d6cf;--line-dark:rgba(232,237,235,.17);--blue:#5489ad;--blue-bright:#a9d6f1;--coral:#cf6655;--green:#a9c89e;--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{min-width:320px;margin:0;background:var(--paper);color:var(--ink)}button,a{font:inherit}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #e78b72;outline-offset:4px}::selection{color:#101c27;background:#c6dfb7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{min-width:320px;margin:0;background:#e4e1d9;color:var(--ink)}button,a{font:inherit}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #e78b72;outline-offset:4px}::selection{color:#101c27;background:#c6dfb7}
+    .site-frame{width:min(100%,1440px);min-height:100vh;margin-inline:auto;overflow-x:clip;background:var(--paper);box-shadow:0 0 0 1px rgba(19,35,49,.08),0 18px 54px rgba(19,35,49,.09)}.site-frame img{max-width:100%}
     .hero-wrap{color:#eef1eb;background:#101c27;position:relative}
     .site-header{min-height:88px;max-width:1440px;padding:0 6.1vw;margin:0 auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-dark);position:relative;z-index:5}
     .brand{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
@@ -144,6 +145,7 @@
     .boundary-card li{position:relative;padding-left:17px;color:#627074;font-size:11px;line-height:1.65}
     .boundary-card li:before{content:"";width:4px;height:4px;border-radius:50%;background:#7293a1;position:absolute;left:0;top:.65em}
     .not-claimed-card li:before{background:#c27c6e}
+    .boundary-card code{font-size:.9em}
     .diagnostic-table-wrap{margin-top:52px}
     .table-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:13px;border-bottom:1px solid #aeb8b6}
     .table-intro p{margin:0;color:#828d8d;font-size:10px}
@@ -173,7 +175,6 @@
     .citation-copy p{max-width:840px;margin:9px 0 0;color:#bec7c1;font:11px/1.6 var(--serif)}
     .copy-button{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:37px;padding:0 12px;border:1px solid rgba(226,232,224,.3);color:#e7e9e1;background:transparent;font-size:10px;transition:background .18s ease}
     .copy-button:hover{background:rgba(255,255,255,.1)}
-    .copy-button .copy-icon{color:#b2ced1}
     .closure-note{max-width:1440px;margin:0 auto;padding:23px 6.1vw;display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:16px;color:#725c56;background:#e8dfd5}
     .closure-mark{color:#bc6858;font:29px/.8 var(--serif)}
     .closure-note p{margin:0;color:#756b64;font-size:10px;line-height:1.6}
@@ -217,12 +218,12 @@
       <main>
         <section class="hero-section" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span>Design paper v0.1</span><span class="eyebrow-separator">/</span><span>v0.7c · verification closed</span></div>
-            <div class="status-stamp"><span class="status-dot"></span> P1 deferred <i>·</i> no P1 data yet</div>
-            <h1 id="hero-title">Does the palindrome <em>survive</em> interaction?</h1>
-            <p class="hero-deck">A design paper with a frozen protocol and a closed verification branch. N=16 numerical equivalence demonstrated (max_abs=0.0, rel_l2=0.0). A full P1 run has not been executed.</p>
-            <div class="hero-actions"><a class="button button-paper" href="#verification">Read the verification <span aria-hidden="true">↘</span></a><a class="text-link-light" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">Explore the repository <span aria-hidden="true">↗</span></a></div>
-            <p class="release-note"><span>v0.7 · CLOSED</span><span class="release-divider"></span><span>v0.7b · CLOSED</span><span class="release-divider"></span><span>v0.7c · CLOSED</span></p>
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span>Design paper v0.1</span><span class="eyebrow-separator">/</span><span>v0.7c · verification closed</span></div>
+          <div class="status-stamp"><span class="status-dot"></span> P1 deferred <i>·</i> no P1 data yet</div>
+          <h1 id="hero-title">Does the palindrome <em>survive</em> interaction?</h1>
+          <p class="hero-deck">The independent oracle matched v0.7b at N=16 for seven operations and one P1 Strang step (seeds 600/700; max_abs=0.0, rel_l2=0.0). The full 2000-step P1 run is deferred — not started.</p>
+          <div class="hero-actions"><a class="button button-paper" href="#verification">Read the verification <span aria-hidden="true">↘</span></a><a class="text-link-light" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">Explore the repository <span aria-hidden="true">↗</span></a></div>
+          <p class="release-note"><span>v0.7 · CLOSED</span><span class="release-divider"></span><span>v0.7b · CLOSED</span><span class="release-divider"></span><span>v0.7c · CLOSED</span></p>
           </div>
           <div class="hero-visual" aria-label="Dirac lattice walk geometry illustration">
             <div class="visual-grid"></div>
@@ -289,11 +290,11 @@
       <div class="resource-list">
         <a class="resource-row" href="https://doi.org/10.6084/m9.figshare.35497960" target="_blank" rel="noreferrer"><span class="resource-index">00</span><span class="resource-name">Figshare — v0.7c</span><span class="resource-meta">FIGSHARE · 2026-12-28</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
         <a class="resource-row" href="https://doi.org/10.17605/OSF.IO/TRUWS" target="_blank" rel="noreferrer"><span class="resource-index">01</span><span class="resource-name">OSF preregistration</span><span class="resource-meta">OSF · FROZEN PROTOCOL</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
-        <a class="resource-row" href="https://aspredicted.org/en49fc.pdf" target="_blank" rel="noreferrer"><span class="resource-index">02</span><span class="resource-name">AsPredicted #334,262 — P1 full run</span><span class="resource-meta">ASPREDICTED · PRE-REGISTRATION</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
-        <a class="resource-row" href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noreferrer"><span class="resource-index">03</span><span class="resource-name">Zenodo — latest archived release</span><span class="resource-meta">ZENODO · v0.6</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
-        <a class="resource-row" href="https://github.com/gitdeeper17/pwd/blob/v0.7c/paper/v0.1/PDW_Dirac_Walks_Paper_v0.1.pdf" target="_blank" rel="noreferrer"><span class="resource-index">04</span><span class="resource-name">Read the design paper PDF</span><span class="resource-meta">DESIGN PAPER v0.1</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
-        <a class="resource-row" href="https://github.com/gitdeeper17/pwd/tree/v0.7c/records" target="_blank" rel="noreferrer"><span class="resource-index">05</span><span class="resource-name">Records</span><span class="resource-meta">v0.7c · freeze · gates</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
-        <a class="resource-row" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noreferrer"><span class="resource-index">06</span><span class="resource-name">Source repository</span><span class="resource-meta">GIT REPOSITORY · v0.7c</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noreferrer"><span class="resource-index">02</span><span class="resource-name">Zenodo — latest archived release</span><span class="resource-meta">ZENODO · v0.6</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://github.com/gitdeeper17/pwd/blob/v0.7c/paper/v0.1/PDW_Dirac_Walks_Paper_v0.1.pdf" target="_blank" rel="noreferrer"><span class="resource-index">03</span><span class="resource-name">Read the design paper PDF</span><span class="resource-meta">DESIGN PAPER v0.1</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://github.com/gitdeeper17/pwd/tree/v0.7c/records" target="_blank" rel="noreferrer"><span class="resource-index">04</span><span class="resource-name">Records</span><span class="resource-meta">v0.7c · freeze · gates</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noreferrer"><span class="resource-index">05</span><span class="resource-name">Source repository</span><span class="resource-meta">GIT REPOSITORY · v0.7c</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://aspredicted.org/en49fc.pdf" target="_blank" rel="noreferrer"><span class="resource-index">06</span><span class="resource-name">AsPredicted #334,262 — P1 full-run preregistration</span><span class="resource-meta">P1 FULL RUN · PREREGISTRATION</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="citation-block"><div class="citation-copy"><span class="citation-label">CITE THIS RELEASE</span><p id="citation-text">Baladi, S. (2026, December 28). Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction. OSF. https://doi.org/10.17605/OSF.IO/TRUWS</p></div><button class="copy-button" type="button" id="copy-citation"><span class="copy-icon" aria-hidden="true">▢</span><span class="copy-label">Copy citation</span></button></div>
     </section>
@@ -306,7 +307,7 @@
         <div class="footer-grid">
           <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="reports.html">Reports</a></li></ul></div>
           <div class="footer-col"><h4>Repositories</h4><ul><li><a href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="https://gitlab.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">GitLab</a></li><li><a href="https://gitea.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">Gitea</a></li><li><a href="https://codeberg.org/gitdeeper17/pwd" target="_blank" rel="noreferrer">Codeberg</a></li><li><a href="https://bitbucket.org/gitdeeper-17/pwd" target="_blank" rel="noreferrer">Bitbucket</a></li></ul></div>
-          <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://doi.org/10.6084/m9.figshare.35497960" target="_blank" rel="noreferrer">Figshare · v0.7c</a></li><li><a href="https://doi.org/10.17605/OSF.IO/TRUWS" target="_blank" rel="noreferrer">OSF Preregistration</a></li><li><a href="https://aspredicted.org/en49fc.pdf" target="_blank" rel="noreferrer">AsPredicted · P1 full run</a></li><li><a href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noreferrer">Zenodo · v0.6</a></li><li><a href="https://gitdeeper17.github.io/pwd/" target="_blank" rel="noreferrer">Website (primary)</a></li><li><a href="https://pwd-pilot.netlify.app/" target="_blank" rel="noreferrer">Website (backup)</a></li><li><a href="https://orcid.org/0009-0003-8903-0029" target="_blank" rel="noreferrer">ORCID</a></li></ul></div>
+          <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://doi.org/10.6084/m9.figshare.35497960" target="_blank" rel="noreferrer">Figshare</a></li><li><a href="https://doi.org/10.17605/OSF.IO/TRUWS" target="_blank" rel="noreferrer">OSF Preregistration</a></li><li><a href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noreferrer">Zenodo</a></li><li><a href="https://aspredicted.org/en49fc.pdf" target="_blank" rel="noreferrer">AsPredicted</a></li><li><a href="https://gitdeeper17.github.io/pwd/" target="_blank" rel="noreferrer">Website (primary)</a></li><li><a href="https://pwd-pilot.netlify.app/" target="_blank" rel="noreferrer">Website (backup)</a></li><li><a href="https://orcid.org/0009-0003-8903-0029" target="_blank" rel="noreferrer">ORCID</a></li></ul></div>
         </div>
         <div class="footer-base"><span class="copyright">© 2026 pwd — Palindromic Dirac Walks | Samir Baladi | CC BY 4.0 · MIT</span><a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↗</span></a></div>
       </div>
