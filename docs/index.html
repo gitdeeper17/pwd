@@ -1,370 +1,347 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a2b">
-  <meta name="description" content="Palindromic Dirac Walks: a preregistered design study asking whether palindromic ordering remains necessary and sufficient for Dirac structure and bound states with electron–electron interaction.">
-  <title>Palindromic Dirac Walks — A frozen protocol for an open question</title>
+  <meta name="theme-color" content="#101c27">
+  <meta name="description" content="Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Palindromic Dirac Walks (pwd) — v0.7c">
+  <meta property="og:description" content="Design paper v0.1 with a frozen protocol and a closed verification branch. N=16 numerical equivalence demonstrated. P1 full run deferred.">
+  <title>Palindromic Dirac Walks (pwd) — v0.7c</title>
   <style>
-    :root {
-      --ink: #172235;
-      --muted: #637087;
-      --paper: #f7f8f5;
-      --white: #fff;
-      --navy: #101a2b;
-      --navy-2: #17263d;
-      --line: #dfe4e8;
-      --teal: #68d5c2;
-      --blue: #88b8ff;
-      --amber: #f4c878;
-      --coral: #ff947d;
-      --green-bg: #e7f5ef;
-      --green: #166b50;
-      --shadow: 0 24px 70px rgba(20, 34, 55, .10);
-      --radius: 22px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-    .topbar { position: absolute; inset: 0 0 auto; z-index: 5; color: #eef5ff; }
-    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(255,255,255,.12); }
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; letter-spacing: -.025em; }
-    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(104,213,194,.65); border-radius: 12px; color: var(--teal); font-family: Georgia, serif; font-size: 23px; }
-    .navlinks { display: flex; align-items: center; gap: 27px; font-size: 13px; color: #c0cada; }
-    .navlinks a { text-decoration: none; transition: color .2s ease; }
-    .navlinks a:hover { color: white; }
-    .nav-cta { padding: 10px 15px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; color: white !important; }
-    .menu-toggle { display: none; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; color: white; padding: 8px 11px; font: inherit; }
-    .hero { position: relative; overflow: hidden; min-height: 720px; padding: 152px 0 96px; color: #f4f7fb; background: radial-gradient(ellipse at 76% 42%, rgba(39,82,106,.4), transparent 36%), linear-gradient(125deg, #101a2b 0%, #14223a 55%, #111c2f 100%); }
-    .hero::before { content: ""; position: absolute; inset: 0; opacity: .16; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 54px 54px; mask-image: linear-gradient(to right, transparent 28%, #000 100%); }
-    .hero::after { content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(104,213,194,.08); right: -200px; top: 170px; box-shadow: 0 0 0 58px rgba(104,213,194,.025), 0 0 0 116px rgba(104,213,194,.02); }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 56px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
-    h1 { max-width: 670px; margin: 23px 0 20px; font-size: clamp(43px, 6vw, 74px); line-height: 1.03; letter-spacing: -.065em; font-weight: 720; }
-    h1 span { color: var(--teal); }
-    .hero-copy { max-width: 600px; margin: 0; color: #bdc8d8; font-size: 17px; line-height: 1.8; }
-    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
-    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 48px; padding: 0 19px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 750; transition: transform .2s, background .2s; }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { background: var(--teal); color: #09251f; }
-    .button-secondary { color: #edf4fc; border-color: rgba(255,255,255,.24); }
-    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 25px; color: #a8b5c7; font-size: 12px; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(244,200,120,.12); }
-    .visual { position: relative; min-height: 410px; display: grid; place-items: center; }
-    .visual-orbit { position: absolute; width: min(100%, 430px); aspect-ratio: 1; border: 1px solid rgba(104,213,194,.22); border-radius: 50%; transform: rotate(-17deg) scaleY(.78); }
-    .visual-orbit::before, .visual-orbit::after { content: ""; position: absolute; border: 1px solid rgba(136,184,255,.17); border-radius: 50%; inset: 34px -23px; transform: rotate(52deg); }
-    .visual-orbit::after { inset: 72px -10px; transform: rotate(-43deg); border-color: rgba(244,200,120,.15); }
-    .walk-card { position: relative; width: min(100%, 400px); padding: 24px; border: 1px solid rgba(255,255,255,.15); border-radius: 20px; background: linear-gradient(145deg, rgba(29,45,68,.92), rgba(17,30,49,.95)); box-shadow: 0 30px 80px rgba(0,0,0,.28); backdrop-filter: blur(14px); }
-    .walk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-    .walk-label { color: #aab7c8; font-size: 10px; text-transform: uppercase; letter-spacing: .13em; }
-    .walk-badge { padding: 5px 9px; border-radius: 99px; color: var(--teal); background: rgba(104,213,194,.10); font-size: 10px; font-weight: 750; }
-    .operator-row { display: flex; align-items: center; justify-content: center; gap: 9px; }
-    .operator { display: grid; place-items: center; min-width: 75px; height: 65px; padding: 4px; border: 1px solid rgba(255,255,255,.15); border-radius: 13px; font-family: Georgia, serif; font-size: 25px; color: white; }
-    .operator small { display: block; margin-top: -8px; color: #b9c6d8; font: 9px ui-sans-serif, system-ui; letter-spacing: .07em; }
-    .operator.k { border-color: rgba(136,184,255,.4); background: rgba(136,184,255,.10); }
-    .operator.m { border-color: rgba(104,213,194,.4); background: rgba(104,213,194,.10); }
-    .operator.v { border-color: rgba(244,200,120,.4); background: rgba(244,200,120,.10); }
-    .multiply { color: #75869d; font-size: 15px; }
-    .mirror { display: flex; align-items: center; gap: 12px; margin: 20px 0 15px; color: #8391a6; font-size: 10px; }
-    .mirror::before, .mirror::after { content: ""; height: 1px; flex: 1; background: rgba(255,255,255,.12); }
-    .walk-caption { display: flex; justify-content: space-between; gap: 15px; color: #8f9db1; font-size: 10px; }
-    .walk-caption strong { color: #d9e2ed; font-weight: 600; }
-    .floating-label { position: absolute; padding: 9px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; color: #c5d0df; background: rgba(15,27,45,.8); font-size: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
-    .label-a { left: -3%; top: 19%; }.label-b { right: -2%; bottom: 17%; }
-    .floating-label b { color: var(--teal); font-weight: 700; }
-    .section { padding: 100px 0; }
-    .section-kicker { margin: 0 0 12px; color: #238b7a; font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-    h2 { margin: 0; max-width: 750px; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; letter-spacing: -.05em; }
-    .section-intro { max-width: 650px; margin: 19px 0 0; color: var(--muted); font-size: 16px; }
-    .question-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 58px; align-items: start; }
-    .question-quote { margin: 0; padding: 28px 30px; border-left: 3px solid #37a995; border-radius: 0 16px 16px 0; background: #eef3f0; color: #253a42; font-family: Georgia, "Times New Roman", serif; font-size: clamp(21px, 2.5vw, 29px); line-height: 1.45; }
-    .directions { display: grid; gap: 14px; }
-    .direction { display: grid; grid-template-columns: 46px 1fr; gap: 15px; padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.72); }
-    .direction-num { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #e8f4f1; color: #207f70; font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .direction h3 { margin: 0 0 5px; font-size: 15px; letter-spacing: -.02em; }
-    .direction p { margin: 0; color: var(--muted); font-size: 13px; }
-    .callout { margin-top: 22px; padding: 15px 17px; border: 1px solid #eeddb7; border-radius: 14px; color: #70572b; background: #fff8e8; font-size: 12px; }
-    .dark-section { color: #edf3fa; background: var(--navy); }
-    .dark-section .section-kicker { color: var(--teal); }
-    .dark-section .section-intro { color: #acb9ca; }
-    .protocol-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; align-items: start; }
-    .protocol-copy { position: sticky; top: 30px; }
-    .protocol-copy h2 { max-width: 450px; }
-    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .spec { min-height: 126px; padding: 20px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: rgba(255,255,255,.045); }
-    .spec-label { color: #98a9be; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
-    .spec-value { margin-top: 13px; color: white; font-size: 23px; line-height: 1.1; letter-spacing: -.04em; font-weight: 700; }
-    .spec-note { margin-top: 7px; color: #aab8c9; font-size: 11px; }
-    .status-section { padding: 80px 0; }
-    .status-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding: 32px 35px; border: 1px solid #cce6dc; border-radius: var(--radius); background: var(--green-bg); }
-    .status-panel .section-kicker { color: var(--green); }
-    .status-panel h2 { max-width: 720px; font-size: clamp(27px, 3.5vw, 38px); }
-    .status-panel p { max-width: 670px; margin: 11px 0 0; color: #47685d; font-size: 14px; }
-    .status-stamp { display: grid; place-items: center; width: 118px; height: 118px; padding: 12px; border: 1px solid #8fc7b1; border-radius: 50%; color: #277a5d; text-align: center; font-size: 10px; line-height: 1.3; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transform: rotate(8deg); }
-    .resources { padding: 55px 0 92px; }
-    .resource-row { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-    .resource-row h2 { font-size: 34px; }
-    .resource-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .resource-link { display: inline-flex; align-items: center; gap: 8px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 999px; background: white; text-decoration: none; font-size: 12px; font-weight: 700; transition: border-color .2s, transform .2s; }
-    .resource-link:hover { border-color: #6ab9aa; transform: translateY(-2px); }
-    .resource-link span { color: #288c7b; font-size: 15px; }
-    .footer { color: #c2ccda; background: #0b1422; }
-    .foot-inner { width: min(1160px, calc(100% - 48px)); margin-inline: auto; padding: 58px 0 25px; }
-    .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 42px; }
-    .footer h3 { margin: 0 0 16px; color: #f1f5fa; font-size: 13px; letter-spacing: .02em; }
-    .footer ul { margin: 0; padding: 0; list-style: none; }
-    .footer li { margin: 0 0 9px; font-size: 12px; }
-    .footer a { color: #9facbf; text-decoration: none; }
-    .footer a:hover { color: var(--teal); }
-    .copyright { margin-top: 38px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); color: #7f8da2; font-size: 11px; }
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
-    @media (max-width: 850px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
-      .hero { padding-top: 135px; }
-      .visual { min-height: 370px; }
-      .question-grid, .protocol-grid { grid-template-columns: 1fr; gap: 32px; }
-      .protocol-copy { position: static; }
-      .status-panel { grid-template-columns: 1fr; }
-      .status-stamp { width: 92px; height: 92px; }
-    }
-    @media (max-width: 640px) {
-      .wrap, .foot-inner { width: min(100% - 34px, 1160px); }
-      .nav { min-height: 70px; }
-      .menu-toggle { display: inline-flex; }
-      .navlinks { display: none; position: absolute; top: 62px; left: 17px; right: 17px; padding: 18px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: #17263d; flex-direction: column; align-items: stretch; gap: 17px; box-shadow: var(--shadow); }
-      .navlinks.open { display: flex; }
-      .nav-cta { text-align: center; }
-      .hero { min-height: auto; padding: 122px 0 65px; }
-      .hero-grid { gap: 14px; }
-      h1 { font-size: clamp(42px, 13vw, 60px); }
-      .hero-copy { font-size: 15px; }
-      .visual { min-height: 340px; margin-inline: -8px; }
-      .walk-card { width: 100%; max-width: 400px; padding: 18px 10px; }
-      .operator-row { width: 100%; gap: 3px; }
-      .operator { flex: 1 1 0; min-width: 0; height: 58px; padding: 3px 1px; font-size: 20px; }
-      .operator small { font-size: 7px; letter-spacing: .035em; white-space: nowrap; }
-      .multiply { flex: 0 0 auto; font-size: 12px; }
-      .walk-caption { font-size: 9px; }
-      .walk-caption span:last-child { display: none; }
-      .label-a { left: -1%; top: 10%; }.label-b { right: -1%; bottom: 7%; }
-      .section { padding: 72px 0; }
-      .spec-grid { gap: 9px; }
-      .spec { min-height: 112px; padding: 15px; }
-      .spec-value { font-size: 20px; }
-      .status-section { padding: 55px 0; }
-      .status-panel { padding: 25px 22px; }
-      .resources { padding: 35px 0 65px; }
-      .resource-row { align-items: start; flex-direction: column; }
-      .resource-row h2 { font-size: 30px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
-      .footer-grid > div:last-child { grid-column: 1 / -1; }
-      .copyright { line-height: 1.7; }
-    }
+    :root{font-family:Arial,Helvetica,sans-serif;color:#172431;background:#f2f0e8;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;--paper:#f2f0e8;--paper-light:#fbfaf6;--ink:#132331;--ink-soft:#263a48;--muted:#66727a;--line:#d7d6cf;--line-dark:rgba(232,237,235,.17);--blue:#5489ad;--blue-bright:#a9d6f1;--coral:#cf6655;--green:#a9c89e;--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{min-width:320px;margin:0;background:var(--paper);color:var(--ink)}button,a{font:inherit}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #e78b72;outline-offset:4px}::selection{color:#101c27;background:#c6dfb7}
+    .hero-wrap{color:#eef1eb;background:#101c27;position:relative}
+    .site-header{min-height:88px;max-width:1440px;padding:0 6.1vw;margin:0 auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-dark);position:relative;z-index:5}
+    .brand{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+    .brand-mark{display:grid;width:37px;height:37px;place-items:center;flex:0 0 auto}
+    .brand-mark svg{width:100%;height:100%;stroke:#a7d0e4;stroke-width:.85;fill:none}
+    .brand-mark .brand-dot{fill:#d67766;stroke:none}
+    .brand-copy{display:flex;flex-direction:column;gap:2px}
+    .brand-copy strong{font:600 17px/1 var(--mono);letter-spacing:.13em}
+    .brand-copy small{color:#98a6aa;font:10px/1.3 var(--mono);letter-spacing:.015em}
+    .main-nav{display:flex;gap:clamp(19px,3vw,43px);align-items:center}
+    .main-nav>a{color:#b8c1c0;font-size:12px;text-decoration:none;transition:color .18s ease}
+    .main-nav>a:hover{color:#fff}
+    .main-nav .nav-paper{color:#f1f0e8;display:inline-flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid rgba(233,239,234,.35)}
+    .menu-toggle{display:none;background:none;border:0;color:#f1f0e8;padding:9px}
+    .hero-section{min-height:650px;max-width:1440px;margin:0 auto;padding:74px 6.1vw 62px;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(390px,.97fr);align-items:center;gap:2vw;position:relative}
+    .hero-copy{position:relative;z-index:2;max-width:690px}
+    .eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;font:10px/1.4 var(--mono);letter-spacing:.1em}
+    .eyebrow-light{color:#9dacac}
+    .eyebrow-line{display:inline-block;width:28px;height:1px;background:#d17764}
+    .eyebrow b{color:#e6e8e0;font-weight:500}
+    .eyebrow-separator{color:#58656c}
+    .status-stamp{display:inline-flex;align-items:center;gap:8px;margin-top:39px;padding:7px 10px;border:1px solid rgba(207,102,85,.55);color:#e4a091;text-transform:uppercase;font:9px/1 var(--mono);letter-spacing:.12em}
+    .status-dot{width:7px;height:7px;border-radius:100%;background:#d77665;box-shadow:0 0 0 3px rgba(207,102,85,.13)}
+    .status-stamp i{color:#9d716a;font-style:normal}
+    .hero-copy h1{max-width:730px;margin:23px 0 22px;color:#f3f1e9;font:400 clamp(48px,5.8vw,82px)/.99 var(--serif);letter-spacing:-.055em}
+    .hero-copy h1 em{color:#9ec4d7;font-weight:400}
+    .hero-deck{max-width:530px;margin:0;color:#b1bbba;font-size:15px;line-height:1.75}
+    .hero-actions{display:flex;gap:24px;align-items:center;margin-top:31px}
+    .button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:0 16px;text-decoration:none;font-size:12px;transition:transform .18s ease,background .18s ease}
+    .button:hover{transform:translateY(-2px)}
+    .button-paper{color:#172431;background:#e9e7dc}
+    .button-paper:hover{background:#fffdf4}
+    .text-link-light{color:#d6dfdc;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+    .text-link-light:hover{color:#fff}
+    .release-note{margin:43px 0 0;display:flex;align-items:center;gap:11px;color:#869397;font:9px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .release-note span:first-child{color:#c2cdc8}
+    .release-divider{height:12px;width:1px;background:#54616a}
+    .hero-visual{min-height:490px;width:100%;position:relative;display:grid;place-items:center;isolation:isolate}
+    .visual-grid{position:absolute;inset:3% 2%;opacity:.24;background-image:linear-gradient(rgba(151,184,187,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(151,184,187,.1) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse,#000 25%,transparent 73%);z-index:-2}
+    .visual-caption{position:absolute;display:flex;flex-direction:column;gap:6px;color:#8b9a9e;font:9px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+    .visual-caption-top{top:12%;right:2%;text-align:right}
+    .visual-caption-bottom{bottom:7%;left:1%}
+    .caption-index{color:#dae1dc}
+    .caption-axis{color:#b4d7e6;text-transform:none;font-size:11px}
+    .proof-strip{max-width:1440px;margin:0 auto;padding:0 6.1vw 34px;display:grid;grid-template-columns:1.45fr repeat(3,.8fr) 1.18fr;align-items:center}
+    .proof-intro,.proof-item,.proof-result{min-height:70px;display:flex;justify-content:center;flex-direction:column;border-top:1px solid var(--line-dark);padding:13px 20px 0}
+    .proof-intro{padding-left:0;color:#aeb8b6;font-size:11px;line-height:1.5}
+    .proof-kicker{margin-bottom:6px;color:#738389;font:9px/1 var(--mono);letter-spacing:.12em}
+    .proof-item{border-left:1px solid var(--line-dark)}
+    .proof-item strong{color:#f0eee5;font:34px/.96 var(--serif);letter-spacing:-.04em}
+    .proof-item span{margin-top:7px;color:#89979a;font:9px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+    .proof-result{position:relative;border-left:1px solid var(--line-dark);flex-direction:row;align-items:center;justify-content:flex-start;gap:13px;color:#bbc4bc;font-size:10px;line-height:1.5}
+    .proof-result-mark{color:#9cc5d9;font:41px/.8 var(--serif)}
+    .section-pad{padding-left:max(6.1vw,calc((100vw - 1265px)/2));padding-right:max(6.1vw,calc((100vw - 1265px)/2))}
+    .question-section{display:grid;grid-template-columns:190px 1fr;gap:5.4vw;padding-top:110px;padding-bottom:112px;background:var(--paper)}
+    .section-aside{display:flex;flex-direction:column;align-items:flex-start;padding-top:9px}
+    .section-number{color:#778087;font:9px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase}
+    .aside-rule{display:block;width:44px;height:1px;margin-top:24px;background:var(--coral)}
+    .aside-note{margin-top:14px;color:#8e9697;font:italic 11px/1.55 var(--serif)}
+    .question-content{max-width:960px}
+    .overline{margin:0 0 17px;color:#62829a;font:9px/1.4 var(--mono);letter-spacing:.12em}
+    .question-content h2,.protocol-heading h2,.boundary-heading h2,.resources-intro h2{margin:0;color:var(--ink);font:400 clamp(36px,4.2vw,57px)/1.05 var(--serif);letter-spacing:-.045em}
+    .question-content h2 span{color:#7b8a8d;font-style:italic}
+    .question-lower{display:grid;grid-template-columns:1.3fr .9fr;align-items:start;gap:8%;margin-top:32px}
+    .question-lower>p{max-width:600px;margin:0;color:#52616a;font-size:14px;line-height:1.8}
+    code{padding:.12em .35em;background:rgba(24,47,61,.07);color:#284d63;font:.88em var(--mono);white-space:nowrap}
+    .math-note{padding:16px 18px;border-left:2px solid var(--blue);background:rgba(255,255,255,.4);display:flex;flex-direction:column;gap:11px}
+    .math-label{color:#839093;font:8px/1 var(--mono);letter-spacing:.1em}
+    .math-equation{color:#263c4a;font:17px/1.3 var(--serif)}
+    .math-explainer{color:#7b878a;font-size:10px;line-height:1.5}
+    .finding-section{padding-top:65px;padding-bottom:72px;color:#f3f0e6;background:#19303d;position:relative}
+    .finding-topline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(238,240,232,.17);padding-bottom:18px}
+    .section-number-light{color:#a7b4b4}
+    .finding-status{display:inline-flex;align-items:center;gap:8px;color:#dc9787;font:9px/1.2 var(--mono);letter-spacing:.1em}
+    .finding-status span{height:6px;width:6px;border-radius:50%;background:#d77766}
+    .finding-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:10%;align-items:center;padding:54px 0 40px}
+    .overline-light{color:#a6c5ce}
+    .finding-statement h2{margin:0;color:#f2efe5;font:400 clamp(43px,5.3vw,72px)/.99 var(--serif);letter-spacing:-.05em}
+    .finding-statement h2 em{color:#b6d0dc;font-weight:400}
+    .finding-description{max-width:630px;margin:22px 0 0;color:#bdc8c5;font-size:13px;line-height:1.75}
+    .finding-description code{color:#d1e0df;background:rgba(255,255,255,.1)}
+    .finding-anchor{margin-top:23px;color:#e5d4bd;font-size:11px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+    .finding-anchor:hover{color:#fff}
+    .finding-readout{padding:21px 23px 20px;color:#172b37;background:#e9e6db;box-shadow:0 13px 38px rgba(7,16,23,.15)}
+    .readout-heading{display:flex;justify-content:space-between;color:#748084;font:8px/1.4 var(--mono);letter-spacing:.1em}
+    .readout-value{margin-top:26px;color:#244456;font:400 108px/.8 var(--serif);letter-spacing:-.08em}
+    .readout-unit{font:22px var(--serif);letter-spacing:0}
+    .readout-label{margin-top:12px;color:#445964;font:12px/1.5 var(--mono)}
+    .readout-label sub{font-size:8px}
+    .readout-rule{height:1px;margin:22px 0 16px;background:#c7c9c1}
+    .readout-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#68777a;font:9px/1.6 var(--mono)}
+    .readout-foot b{color:#304956;font-size:11px;font-weight:500}
+    .diagnostics-note{display:grid;grid-template-columns:27px 1fr 24px;align-items:center;gap:14px;padding:15px 17px;border:1px solid rgba(221,227,218,.17);color:#c3cdca}
+    .diagnostics-icon{display:grid;place-items:center;width:21px;height:21px;border:1px solid #a4bdba;border-radius:50%;color:#bbd3d0;font:italic 13px var(--serif)}
+    .diagnostics-note p{max-width:900px;margin:0;font-size:10px;line-height:1.7}
+    .diagnostics-note strong{color:#f0e7d7;font-weight:600}
+    .diagnostics-note a{color:#bdc9c5}
+    .protocol-section{padding-top:104px;padding-bottom:101px;background:#f8f7f1}
+    .protocol-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+    .protocol-heading h2{margin-top:16px}
+    .protocol-heading>p{max-width:340px;margin:0 0 4px;color:#657278;font-size:12px;line-height:1.8}
+    .protocol-flow{display:grid;grid-template-columns:1fr 42px 1fr 42px 1fr;align-items:stretch;gap:14px;margin-top:58px}
+    .protocol-step{min-height:225px;padding:19px 18px 17px;border:1px solid #d8d9d2;display:flex;flex-direction:column;align-items:flex-start;position:relative;background:#f8f7f1}
+    .step-marker{color:#597d91;font:11px/1 var(--mono)}
+    .step-label{position:absolute;top:20px;right:18px;color:#8a9695;font:8px/1 var(--mono);letter-spacing:.1em}
+    .protocol-step h3{max-width:225px;margin:27px 0 10px;color:#203747;font:400 23px/1.08 var(--serif);letter-spacing:-.025em}
+    .protocol-step p{margin:0;color:#6b777b;font-size:11px;line-height:1.65}
+    .step-foot{margin-top:auto;padding-top:20px;color:#647a82;font:9px/1.4 var(--mono)}
+    .flow-arrow{display:grid;place-items:center;color:#92a2a1}
+    .protocol-bottomline{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:24px;color:#7c8786;font-size:10px}
+    .protocol-bottomline b{color:#c28a77;font-weight:500;padding:0 3px}
+    .frozen-tag{display:inline-flex;align-items:center;gap:8px;color:#55785c;font:9px/1 var(--mono);letter-spacing:.09em;white-space:nowrap}
+    .frozen-tag span{width:6px;height:6px;background:#6e9b72;box-shadow:0 0 0 3px rgba(110,155,114,.12)}
+    .protocol-bottomline>a{display:inline-flex;align-items:center;gap:7px;color:#375e76;text-decoration:none;white-space:nowrap}
+    .protocol-bottomline>a:hover{text-decoration:underline}
+    .boundary-section{padding-top:102px;padding-bottom:106px;background:var(--paper)}
+    .boundary-heading{display:grid;grid-template-columns:1fr auto;align-items:end}
+    .boundary-heading .section-number{grid-column:1/-1;margin-bottom:17px}
+    .boundary-heading h2 span{color:#77898c;font-style:italic}
+    .boundary-heading>p{max-width:165px;margin:0 0 3px 24px;color:#818b8b;font:italic 12px/1.6 var(--serif)}
+    .boundary-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:37px}
+    .boundary-card{padding:23px 24px 22px;border:1px solid #d9d9d1;min-height:260px}
+    .measured-card{background:#f8f7f1}
+    .not-claimed-card{background:#ecebe3}
+    .boundary-card-title{display:flex;align-items:center;gap:11px;padding-bottom:16px;border-bottom:1px solid #d9dad2}
+    .boundary-symbol{color:#5d879c;font:21px/1 var(--serif)}
+    .not-claimed-card .boundary-symbol{color:#ba695b}
+    .boundary-card h3{margin:0;color:#314752;font:400 21px/1.2 var(--serif)}
+    .boundary-card ul{margin:17px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+    .boundary-card li{position:relative;padding-left:17px;color:#627074;font-size:11px;line-height:1.65}
+    .boundary-card li:before{content:"";width:4px;height:4px;border-radius:50%;background:#7293a1;position:absolute;left:0;top:.65em}
+    .not-claimed-card li:before{background:#c27c6e}
+    .diagnostic-table-wrap{margin-top:52px}
+    .table-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:13px;border-bottom:1px solid #aeb8b6}
+    .table-intro p{margin:0;color:#828d8d;font-size:10px}
+    .diagnostic-table{width:100%}
+    .diagnostic-row{display:grid;grid-template-columns:1.05fr 1fr .95fr 1.25fr;align-items:center;min-height:42px;border-bottom:1px solid #dadbd3;color:#596a70;font-size:10px}
+    .diagnostic-row>span{padding:9px 10px}
+    .diagnostic-row>span:first-child{padding-left:0}
+    .diagnostic-head{min-height:36px;color:#87918f;font:8px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+    .diagnostic-number{color:#35586a;font:17px/1 var(--serif)}
+    .table-footnote{max-width:890px;margin:12px 0 0;color:#8b9490;font-size:9px;line-height:1.6}
+    .resources-section{padding-top:91px;padding-bottom:74px;color:#f1eee4;background:#101c27}
+    .resources-intro{display:grid;grid-template-columns:1fr auto;align-items:end}
+    .resources-intro .section-number{grid-column:1/-1;margin-bottom:16px}
+    .resources-intro h2{color:#f0eee5}
+    .resources-intro>p{max-width:260px;margin:0 0 4px 24px;color:#9ca9aa;font-size:11px;line-height:1.7}
+    .resource-list{margin-top:43px;border-top:1px solid var(--line-dark)}
+    .resource-row{display:grid;grid-template-columns:43px minmax(190px,1fr) minmax(120px,.6fr) 20px;gap:15px;min-height:58px;border-bottom:1px solid var(--line-dark);color:#dfe4dc;align-items:center;text-decoration:none}
+    .resource-row:hover{color:#fff;background:rgba(255,255,255,.025)}
+    .resource-index{color:#829395;font:9px var(--mono)}
+    .resource-name{font:400 17px/1.3 var(--serif)}
+    .resource-meta{color:#879596;font:8px/1.4 var(--mono);letter-spacing:.08em}
+    .resource-arrow{color:#a5c1c9;font-size:18px;transition:transform .2s ease}
+    .resource-row:hover .resource-arrow{transform:translate(2px,-2px)}
+    .citation-block{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:37px;padding:18px 20px;border:1px solid rgba(229,235,226,.19);background:rgba(255,255,255,.035)}
+    .citation-copy{min-width:0}
+    .citation-label{color:#9bb9bf;font:8px/1 var(--mono);letter-spacing:.12em}
+    .citation-copy p{max-width:840px;margin:9px 0 0;color:#bec7c1;font:11px/1.6 var(--serif)}
+    .copy-button{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:37px;padding:0 12px;border:1px solid rgba(226,232,224,.3);color:#e7e9e1;background:transparent;font-size:10px;transition:background .18s ease}
+    .copy-button:hover{background:rgba(255,255,255,.1)}
+    .copy-button .copy-icon{color:#b2ced1}
+    .closure-note{max-width:1440px;margin:0 auto;padding:23px 6.1vw;display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:16px;color:#725c56;background:#e8dfd5}
+    .closure-mark{color:#bc6858;font:29px/.8 var(--serif)}
+    .closure-note p{margin:0;color:#756b64;font-size:10px;line-height:1.6}
+    .closure-note p strong{color:#503f3b}
+    .closure-note a{display:inline-flex;align-items:center;gap:6px;color:#694e45;font-size:10px;text-decoration:none}
+    .closure-note a:hover{text-decoration:underline}
+    .site-footer{color:#ecede6;background:#0b151e}
+    .footer-inner{max-width:1440px;margin:0 auto;padding:54px 6.1vw 23px}
+    .footer-inner .brand-mark{width:34px;height:34px}
+    .footer-brand-block{display:flex;align-items:center;justify-content:space-between;padding-bottom:32px;border-bottom:1px solid rgba(230,235,229,.14)}
+    .footer-brand .brand-copy small{color:#818f93}
+    .footer-brand-block>p{margin:0;color:#879397;font:italic 12px/1.55 var(--serif);text-align:right}
+    .footer-grid{display:grid;grid-template-columns:.86fr .86fr 1.25fr;gap:7vw;padding:30px 0}
+    .footer-col h4{margin:0 0 16px;color:#9cb5bc;font:9px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+    .footer-col ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .footer-col a{color:#a7b1b0;font-size:10px;line-height:1.4;text-decoration:none;transition:color .16s ease}
+    .footer-col a:hover{color:#f4f2e9;text-decoration:underline;text-underline-offset:3px}
+    .footer-base{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(230,235,229,.14);padding-top:16px}
+    .copyright{color:#78868a;font:8px/1.5 var(--mono)}
+    .back-to-top{display:inline-flex;align-items:center;gap:6px;color:#98acb0;font-size:9px;text-decoration:none;white-space:nowrap}
+    .back-to-top:hover{color:#fff}
+    @media(max-width:1000px){.site-header{padding-left:4vw;padding-right:4vw}.hero-section{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);padding-left:4vw;padding-right:4vw}.hero-visual{min-height:410px}.hero-copy h1{font-size:clamp(48px,6vw,67px)}.proof-strip{padding-left:4vw;padding-right:4vw}.section-pad{padding-left:5vw;padding-right:5vw}.question-section{grid-template-columns:145px 1fr;gap:4vw}.protocol-flow{grid-template-columns:1fr 27px 1fr 27px 1fr;gap:8px}.protocol-step{padding-left:14px;padding-right:14px}.footer-inner{padding-left:5vw;padding-right:5vw}}
+    @media(max-width:740px){html{scroll-padding-top:15px}.site-header{min-height:72px;padding:0 22px}.brand-mark{width:33px;height:33px}.brand-copy strong{font-size:15px}.brand-copy small{font-size:8px}.menu-toggle{display:inline-flex;align-items:center;justify-content:center}.main-nav{display:none;position:absolute;top:71px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px 18px;background:#101c27;border-bottom:1px solid var(--line-dark)}.main-nav.is-open{display:flex}.main-nav>a{padding:13px 0;border-bottom:1px solid rgba(232,237,235,.1)}.main-nav .nav-paper{justify-content:space-between;padding:12px;margin-top:12px;border:1px solid rgba(233,239,234,.35)}.hero-section{min-height:0;grid-template-columns:1fr;gap:0;padding:52px 23px 29px}.hero-copy{max-width:620px}.eyebrow{flex-wrap:wrap;font-size:8px}.status-stamp{margin-top:27px}.hero-copy h1{max-width:570px;margin-top:20px;font-size:clamp(47px,12.8vw,68px)}.hero-deck{font-size:13px;line-height:1.7}.hero-actions{gap:17px;flex-wrap:wrap;margin-top:24px}.button{min-height:43px}.release-note{margin-top:29px;font-size:8px}.hero-visual{min-height:min(92vw,390px);margin-top:7px}.proof-strip{grid-template-columns:1fr 1fr;padding:0 23px 26px}.proof-intro{grid-column:1/-1;min-height:64px;padding-left:0}.proof-item{min-height:75px;padding-left:12px}.proof-item:nth-child(2){border-left:0;padding-left:0}.proof-result{min-height:75px;padding-left:12px}.section-pad{padding-left:23px;padding-right:23px}.question-section{grid-template-columns:1fr;gap:25px;padding-top:68px;padding-bottom:70px}.section-aside{flex-direction:row;align-items:center;gap:15px;padding-top:0}.aside-rule{width:28px;margin:0}.aside-note{display:none}.question-content h2,.protocol-heading h2,.boundary-heading h2,.resources-intro h2{font-size:clamp(37px,9vw,49px)}.question-lower{grid-template-columns:1fr;gap:21px;margin-top:25px}.question-lower>p{font-size:13px}.finding-section{padding-top:39px;padding-bottom:42px}.finding-topline{align-items:flex-start;gap:15px}.finding-status{text-align:right;font-size:8px}.finding-layout{grid-template-columns:1fr;gap:29px;padding:37px 0 28px}.finding-statement h2{font-size:clamp(46px,12vw,64px)}.finding-description{font-size:12px}.finding-readout{max-width:420px}.readout-value{font-size:92px}.diagnostics-note{grid-template-columns:24px 1fr;gap:10px;padding:12px}.diagnostics-note p{font-size:9px}.diagnostics-note a{display:none}.protocol-section{padding-top:69px;padding-bottom:70px}.protocol-heading{display:block}.protocol-heading>p{max-width:500px;margin-top:17px}.protocol-flow{grid-template-columns:1fr;gap:0;margin-top:33px}.protocol-step{min-height:183px;padding:17px}.protocol-step h3{margin-top:23px}.flow-arrow{height:34px;transform:rotate(90deg)}.protocol-bottomline{align-items:flex-start;flex-direction:column;gap:12px;margin-top:19px}.protocol-bottomline>span:nth-child(2){font-size:9px;line-height:1.7}.boundary-section{padding-top:68px;padding-bottom:71px}.boundary-heading{display:block}.boundary-heading h2{margin-top:17px}.boundary-heading>p{max-width:none;margin:13px 0 0}.boundary-columns{grid-template-columns:1fr;gap:11px;margin-top:25px}.boundary-card{min-height:0;padding:18px}.boundary-card ul{gap:10px}.diagnostic-table-wrap{margin-top:39px}.table-intro{align-items:flex-start;flex-direction:column;gap:6px}.diagnostic-row{grid-template-columns:.9fr .9fr .8fr;font-size:9px}.diagnostic-row>span{padding:9px 5px}.diagnostic-row>span:first-child{padding-left:0}.diagnostic-row>span:last-child{display:none}.diagnostic-head{font-size:7px}.table-footnote{font-size:8px}.resources-section{padding-top:65px;padding-bottom:48px}.resources-intro{display:block}.resources-intro h2{margin-top:16px}.resources-intro>p{margin:14px 0 0}.resource-list{margin-top:31px}.resource-row{grid-template-columns:27px 1fr 19px;gap:9px;min-height:57px}.resource-name{font-size:15px}.resource-meta{grid-column:2;grid-row:2;align-self:start;margin-top:-14px;font-size:7px}.resource-arrow{grid-column:3;grid-row:1/span 2}.citation-block{align-items:flex-start;flex-direction:column;gap:15px;margin-top:24px;padding:15px}.citation-copy p{font-size:10px;overflow-wrap:anywhere}.copy-button{min-height:35px}.closure-note{grid-template-columns:22px 1fr;gap:10px;padding:17px 23px}.closure-note p{font-size:9px}.closure-note a{grid-column:2}.footer-inner{padding:37px 23px 18px}.footer-brand-block{align-items:flex-start;flex-direction:column;gap:15px;padding-bottom:23px}.footer-brand-block>p{text-align:left}.footer-grid{grid-template-columns:1fr 1fr;gap:28px 20px;padding:24px 0}.footer-col:last-child{grid-column:1/-1}.footer-col ul{gap:9px}.footer-base{align-items:flex-start;flex-direction:column;gap:11px}.copyright{font-size:7px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Palindromic Dirac Walks home">
-        <span class="brand-mark" aria-hidden="true">ψ</span><span>Palindromic Dirac Walks</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
-      <div class="navlinks" id="navlinks">
-        <a href="#question">The question</a>
-        <a href="#protocol">Protocol</a>
-        <a href="#status">Status</a>
-        <a class="nav-cta" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noopener">Explore the project ↗</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">A frozen design study · v0.6</div>
-          <h1>When does a walk become <span>Dirac?</span></h1>
-          <p class="hero-copy">Palindromic Dirac Walks asks whether a symmetric ordering rule that works for one particle still holds when two electrons interact. A tightly scoped helium study. A preregistered protocol. An open question.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#question">Explore the question <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noopener">View frozen release ↗</a>
+  <div class="site-frame">
+    <div class="hero-wrap" id="top">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="pwd home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14.25"/><ellipse cx="20" cy="20" rx="14.25" ry="5.2"/><path d="M20 5.75v28.5M5.75 20h28.5M10 10l20 20"/><circle class="brand-dot" cx="30" cy="10" r="2.2"/></svg></span>
+          <span class="brand-copy"><strong>pwd</strong><small>Palindromic Dirac Walks</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span class="menu-glyph" aria-hidden="true">☰</span></button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="#question">Question</a><a href="#verification">Verification</a><a href="#execution">Execution</a><a href="#closure">Closure</a><a href="#scope">Scope</a>
+          <a class="nav-paper" href="https://doi.org/10.6084/m9.figshare.35497960" target="_blank" rel="noreferrer">Read the record <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero-section" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span>Design paper v0.1</span><span class="eyebrow-separator">/</span><span>v0.7c · verification closed</span></div>
+            <div class="status-stamp"><span class="status-dot"></span> P1 deferred <i>·</i> no P1 data yet</div>
+            <h1 id="hero-title">Does the palindrome <em>survive</em> interaction?</h1>
+            <p class="hero-deck">A design paper with a frozen protocol and a closed verification branch. N=16 numerical equivalence demonstrated (max_abs=0.0, rel_l2=0.0). A full P1 run has not been executed.</p>
+            <div class="hero-actions"><a class="button button-paper" href="#verification">Read the verification <span aria-hidden="true">↘</span></a><a class="text-link-light" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">Explore the repository <span aria-hidden="true">↗</span></a></div>
+            <p class="release-note"><span>v0.7 · CLOSED</span><span class="release-divider"></span><span>v0.7b · CLOSED</span><span class="release-divider"></span><span>v0.7c · CLOSED</span></p>
           </div>
-          <div class="hero-note"><span class="status-dot" aria-hidden="true"></span><span>Design stage — N=16 has not been run; no H₁ verdict.</span></div>
-        </div>
-        <div class="visual" aria-label="Illustration of a palindromic operator sequence">
-          <div class="visual-orbit" aria-hidden="true"></div>
-          <div class="floating-label label-a"><b>3D lattice</b> · fixed nucleus</div>
-          <div class="floating-label label-b"><b>28 qubits</b> · two-electron helium</div>
-          <div class="walk-card">
-            <div class="walk-head"><span class="walk-label">One walk step · palindrome</span><span class="walk-badge">P1–P3</span></div>
-            <div class="operator-row" aria-label="Kinetic, mass, potential, mass, kinetic operator sequence">
-              <div class="operator k">K<small>KINETIC</small></div><span class="multiply">×</span>
-              <div class="operator m">M<small>MASS</small></div><span class="multiply">×</span>
-              <div class="operator v">V<small>INTERACTION</small></div><span class="multiply">×</span>
-              <div class="operator m">M<small>MASS</small></div><span class="multiply">×</span>
-              <div class="operator k">K<small>KINETIC</small></div>
-            </div>
-            <div class="mirror">mirror symmetry</div>
-            <div class="walk-caption"><span><strong>Forward</strong> → interaction → <strong>reverse</strong></span><span>schematic</span></div>
+          <div class="hero-visual" aria-label="Dirac lattice walk geometry illustration">
+            <div class="visual-grid"></div>
+            <img class="sphere-art" src="figures/Figure_09_LatticeSlice.png" alt="Lattice slice: N=16, a=0.25 a.u.">
+            <div class="visual-caption visual-caption-top"><span class="caption-index">FIG. 09</span><span>Lattice slice<br>N=16 · a=0.25</span></div>
+            <div class="visual-caption visual-caption-bottom"><span class="caption-axis">28 qubits</span><span>24 position + 4 spinor</span></div>
           </div>
+        </section>
+        <div class="proof-strip" aria-label="Status at a glance">
+          <div class="proof-intro"><span class="proof-kicker">AT A GLANCE</span><span>Design paper.<br>Frozen protocol. Closed verification.</span></div>
+          <div class="proof-item"><strong>16</strong><span>N per dimension</span></div><div class="proof-item"><strong>06</strong><span>orderings (P1–P3, N1–N3)</span></div><div class="proof-item"><strong>28</strong><span>qubits</span></div>
+          <div class="proof-result"><span class="proof-result-mark">0.0</span><span>max_abs_diff<br>N=16 equivalence</span></div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="question">
-      <div class="wrap question-grid">
-        <div class="reveal">
-          <p class="section-kicker">The central question</p>
-          <h2>A one-particle theorem meets a genuine two-body interaction.</h2>
-          <p class="section-intro">Kerstan and Hegemann (2026) established a palindromic condition for a single mass operator. This study asks whether that condition survives electron–electron interaction.</p>
-          <blockquote class="question-quote">In an interacting Dirac quantum walk, is palindromic ordering still necessary and sufficient for Dirac structure and bound states?</blockquote>
-          <div class="callout"><strong>Why two directions?</strong> Necessity and sufficiency can fail independently. Both must hold to sustain an “if and only if” claim.</div>
-        </div>
-        <div class="directions reveal">
-          <article class="direction">
-            <div class="direction-num">Q-nec</div>
-            <div><h3>Is the palindrome necessary?</h3><p>Does every interacting walk with Dirac structure and bound states require a palindromic step?</p></div>
-          </article>
-          <article class="direction">
-            <div class="direction-num">Q-suf</div>
-            <div><h3>Is the palindrome sufficient?</h3><p>Does every palindromic walk in the interacting case retain Dirac structure and support bound states?</p></div>
-          </article>
-          <article class="direction">
-            <div class="direction-num">H₁</div>
-            <div><h3>The joint claim</h3><p>A positive answer to both directions is needed. A negative answer to either is informative.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark-section" id="protocol">
-      <div class="wrap protocol-grid">
-        <div class="protocol-copy reveal">
-          <p class="section-kicker">Designed before analysis</p>
-          <h2>A bounded system. A frozen protocol.</h2>
-          <p class="section-intro">The preregistered design fixes the model, numerical settings, and decision rules in advance. No post-hoc threshold changes are authorized.</p>
-          <div class="hero-actions"><a class="button button-secondary" href="https://github.com/gitdeeper17/pwd/blob/main/records/preregistration.md" target="_blank" rel="noopener">Read preregistration ↗</a></div>
-        </div>
-        <div class="spec-grid reveal">
-          <div class="spec"><div class="spec-label">System</div><div class="spec-value">Helium · Z=2</div><div class="spec-note">Fixed nucleus; electron–electron interaction</div></div>
-          <div class="spec"><div class="spec-label">Lattice</div><div class="spec-value">16³ / electron</div><div class="spec-note">3D cubic · a = 0.25 a.u.</div></div>
-          <div class="spec"><div class="spec-label">Register</div><div class="spec-value">28 qubits</div><div class="spec-note">24 position + 4 spinor</div></div>
-          <div class="spec"><div class="spec-label">Orderings</div><div class="spec-value">6 total</div><div class="spec-note">3 palindromic + 3 non-palindromic</div></div>
-          <div class="spec"><div class="spec-label">Time step</div><div class="spec-value">Δt = 0.05</div><div class="spec-note">Atomic units · fixed primary setting</div></div>
-          <div class="spec"><div class="spec-label">Projection</div><div class="spec-value">T = 2000</div><div class="spec-note">Imaginary-time steps · singlet projection</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="status-section" id="status">
-      <div class="wrap">
-        <div class="status-panel reveal">
-          <div>
-            <p class="section-kicker">Current status · v0.6 frozen reference</p>
-            <h2>The protocol is frozen. The verdict is not in.</h2>
-            <p>N=16 execution is pending; the numerical tables are deliberately empty. No Section 6 results have been produced, so there is no H₁ verdict. Small-scale diagnostics are not protocol results.</p>
-          </div>
-          <div class="status-stamp">Design<br>stage<br>— no verdict —</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="resources">
-      <div class="wrap">
-        <div class="resource-row">
-          <div><p class="section-kicker">Open research artifacts</p><h2>Follow the record.</h2><p class="section-intro">Release, paper materials, configuration, and reproducibility resources.</p></div>
-        </div>
-        <div class="resource-links">
-          <a class="resource-link" href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noopener"><span>↗</span> Zenodo release v0.6</a>
-          <a class="resource-link" href="https://github.com/gitdeeper17/pwd/tree/main/paper/v0.1" target="_blank" rel="noopener"><span>↗</span> Design paper</a>
-          <a class="resource-link" href="https://github.com/gitdeeper17/pwd/tree/main/records" target="_blank" rel="noopener"><span>↗</span> Research records</a>
-          <a class="resource-link" href="https://github.com/gitdeeper17/pwd/blob/main/configs/v0.1.yaml" target="_blank" rel="noopener"><span>↗</span> Frozen configuration</a>
-          <a class="resource-link" href="https://orcid.org/0009-0003-8903-0029" target="_blank" rel="noopener"><span>↗</span> Author · ORCID</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="foot-inner">
-      <div class="footer-grid">
-        <div>
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="documentation.html">Documentation</a></li>
-            <li><a href="dashboard.html">Dashboard</a></li>
-            <li><a href="reports.html">Reports</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Repositories</h3>
-          <ul>
-            <li><a href="https://github.com/gitdeeper17/pwd">GitHub</a></li>
-            <li><a href="https://gitlab.com/gitdeeper17/pwd">GitLab</a></li>
-            <li><a href="https://gitea.com/gitdeeper17/pwd">Gitea</a></li>
-            <li><a href="https://codeberg.org/gitdeeper17/pwd">Codeberg</a></li>
-            <li><a href="https://bitbucket.org/gitdeeper-17/pwd">Bitbucket</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Resources</h3>
-          <ul>
-            <li><a href="https://pypi.org/project/pwd-walks/">PyPI Package</a></li>
-            <li><a href="https://doi.org/10.6084/m9.figshare.35488978">Figshare</a></li>
-            <li><a href="https://doi.org/10.5281/zenodo.25630199">Zenodo</a></li>
-            <li><a href="https://doi.org/10.17605/OSF.IO/C36PU">OSF Preregistration</a></li>
-            <li><a href="https://aspredicted.org/kz2xv2.pdf">AsPredicted</a></li>
-            <li><a href="https://gitdeeper17.github.io/pwd/">Website (primary)</a></li>
-            <li><a href="https://pwd-pilot.netlify.app/">Website (backup)</a></li>
-            <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="copyright">© 2026 pwd — Palindromic Dirac Walks | Samir Baladi | CC BY 4.0 · MIT</div>
+      </main>
     </div>
-  </footer>
 
+    <section class="question-section section-pad" id="question" aria-labelledby="question-title">
+      <div class="section-aside"><span class="section-number">01 — THE QUESTION</span><span class="aside-rule"></span><span class="aside-note">Palindromic ordering<br>under interaction</span></div>
+      <div class="question-content"><p class="overline">FROM ONE PARTICLE TO TWO INTERACTING PARTICLES</p>
+        <h2 id="question-title">A palindromic walk works.<br><span>Does it work with interaction?</span></h2>
+        <div class="question-lower"><p>The theorem of Kerstan and Hegemann (2026) holds for a single mass operator. Whether the palindromic ordering condition remains necessary and sufficient for Dirac structure and bound states once electron–electron interaction is present is the open question.</p>
+          <div class="math-note"><span class="math-label">CENTRAL DISTINCTION</span><span class="math-equation">H₁ : palindrome necessary and sufficient</span><span class="math-explainer">H₀ : at least one direction fails (F-nec, F-suf, or both).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finding-section section-pad" id="verification" aria-labelledby="verification-title">
+      <div class="finding-topline"><span class="section-number section-number-light">02 — THE VERIFICATION</span><span class="finding-status"><span></span> GATE 0–7 · PASS</span></div>
+      <div class="finding-layout"><div class="finding-statement"><p class="overline overline-light">v0.7c · INDEPENDENT ORACLE</p><h2 id="verification-title">Zero difference.<br><em>At N=16.</em></h2><p class="finding-description">Gate 0–5: 32/32 tests at N=4, 6. Gate 6–7: N=16 equivalence, max_abs = 0.0, rel_l2 = 0.0 (seeds 600/700). Oracle chunk=2 vs v0.7b chunk=1.</p><a class="finding-anchor" href="#scope">Read the limits before the claim <span aria-hidden="true">→</span></a></div>
+        <div class="finding-readout"><div class="readout-heading"><span>N=16 EQUIVALENCE</span><span>GATE 6–7</span></div><div class="readout-value">0.0<span class="readout-unit"></span></div><div class="readout-label">max_abs_diff · rel_l2_diff</div><div class="readout-rule"></div><div class="readout-foot"><span><b>seeds 600 / 700</b><br>oracle vs v0.7b</span><span>verified</span></div></div>
+      </div>
+      <div class="diagnostics-note"><div class="diagnostics-icon">i</div><p><strong>What this does not claim.</strong> One-step verification only. No full 2000-step P1 run, no equivalence of all six orderings at N=16, no long-run stability, no physical conclusion.</p><a href="#scope" aria-label="More about the result's scope">↗</a></div>
+    </section>
+
+    <section class="protocol-section section-pad" id="execution" aria-labelledby="execution-title">
+      <div class="protocol-heading"><div><span class="section-number">03 — THE EXECUTION</span><h2 id="execution-title">One step at N=16.<br>Frozen protocol.</h2></div><p>v0.7b — chunked ops, N=16 one-step execution gate. chunk=1 retained as default (no material advantage for chunk=2).</p></div>
+      <div class="protocol-flow">
+        <article class="protocol-step"><span class="step-marker">01</span><span class="step-label">LATTICE</span><h3>N=16 · a=0.25</h3><p>3D cubic, open boundary. 28 qubits: 24 position + 4 spinor.</p><span class="step-foot">complex128</span></article><div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="protocol-step"><span class="step-marker">02</span><span class="step-label">STEP</span><h3>Strang P1</h3><p>half-V, kinetic(ordering), half-V. dt=0.05, T=2000. Singlet projection.</p><span class="step-foot">method="strang"</span></article><div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="protocol-step"><span class="step-marker">03</span><span class="step-label">GATE</span><h3>One complete step</h3><p>chunk=1: 177.93s, peak RSS 8.70 GB. chunk=2: 177.13s, 8.70 GB.</p><span class="step-foot">norm=0.9999999999995662</span></article>
+      </div>
+      <div class="protocol-bottomline"><span class="frozen-tag"><span></span> PROTOCOL FROZEN</span><span>N=16 <b>·</b> dt=0.05 <b>·</b> T=2000 <b>·</b> 6 orderings <b>·</b> no retry</span><a href="https://doi.org/10.17605/OSF.IO/TRUWS" target="_blank" rel="noreferrer">Read preregistration ↗</a></div>
+    </section>
+
+    <section class="boundary-section section-pad" id="closure" aria-labelledby="closure-title">
+      <div class="boundary-heading"><span class="section-number">04 — THE CLOSURE</span><h2 id="closure-title">Verification closed.<br><span>P1 deferred.</span></h2><p>Verification closure is not production-run completion.</p></div>
+      <div class="boundary-columns">
+        <article class="boundary-card measured-card"><div class="boundary-card-title"><span class="boundary-symbol">+</span><h3>What was done</h3></div><ul><li>v0.7: energy_total, analysis, unitary_step, delta-state test.</li><li>v0.7b: chunked _apply_vee, _kinetic_block, _apply_potentials, _itp_step_strang; 80/80 equivalence tests; N=16 execution gate.</li><li>v0.7c: independent oracle (chunk=2); 32/32 Gate 0–5; Gate 6–7 N=16 equivalence; closure at commit 921acb1.</li><li>Amendments: A1 (strang), A2 (revoked — box threshold 1e-6 stands).</li></ul></article>
+        <article class="boundary-card not-claimed-card"><div class="boundary-card-title"><span class="boundary-symbol">—</span><h3>Not established here</h3></div><ul><li>Full 2000-step P1 run (deferred — not started).</li><li>Equivalence of all six orderings at N=16.</li><li>Long-run stability or convergence.</li><li>Any physical or scientific conclusion from a full production run.</li></ul></article>
+      </div>
+      <div class="diagnostic-table-wrap"><div class="table-intro"><span class="section-number">SCOPE OF THE RESULT</span><p>N=16 equivalence demonstrated only for seeds 600/700, one-step verification.</p></div>
+        <div class="diagnostic-table" role="table" aria-label="Scope of the result">
+          <div class="diagnostic-row diagnostic-head" role="row"><span role="columnheader">Branch</span><span role="columnheader">Commit</span><span role="columnheader">Status</span><span role="columnheader">Scope</span></div>
+          <div class="diagnostic-row" role="row"><span role="cell">main</span><span role="cell">2f021ea</span><span class="diagnostic-number" role="cell">CLOSED</span><span role="cell">v0.7</span></div>
+          <div class="diagnostic-row" role="row"><span role="cell">v0.7b</span><span role="cell">7b88d79</span><span class="diagnostic-number" role="cell">CLOSED</span><span role="cell">execution</span></div>
+          <div class="diagnostic-row" role="row"><span role="cell">v0.7c</span><span role="cell">921acb1</span><span class="diagnostic-number" role="cell">CLOSED</span><span role="cell">verification</span></div>
+          <div class="diagnostic-row" role="row"><span role="cell">P1 full run</span><span role="cell">—</span><span class="diagnostic-number" role="cell">DEFERRED</span><span role="cell">not started</span></div>
+        </div><p class="table-footnote">This is a verification closure, not a production-run completion. P1 full run remains deferred.</p>
+      </div>
+    </section>
+
+    <section class="resources-section section-pad" id="scope" aria-labelledby="resources-title">
+      <div class="resources-intro"><span class="section-number section-number-light">05 — THE RECORD</span><h2 id="resources-title">Follow the record<br>to its source.</h2><p>Protocol, paper, code, and archived records remain available for independent inspection.</p></div>
+      <div class="resource-list">
+        <a class="resource-row" href="https://doi.org/10.6084/m9.figshare.35497960" target="_blank" rel="noreferrer"><span class="resource-index">00</span><span class="resource-name">Figshare — v0.7c</span><span class="resource-meta">FIGSHARE · 2026-12-28</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://doi.org/10.17605/OSF.IO/TRUWS" target="_blank" rel="noreferrer"><span class="resource-index">01</span><span class="resource-name">OSF preregistration</span><span class="resource-meta">OSF · FROZEN PROTOCOL</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://aspredicted.org/en49fc.pdf" target="_blank" rel="noreferrer"><span class="resource-index">02</span><span class="resource-name">AsPredicted #334,262 — P1 full run</span><span class="resource-meta">ASPREDICTED · PRE-REGISTRATION</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noreferrer"><span class="resource-index">03</span><span class="resource-name">Zenodo — latest archived release</span><span class="resource-meta">ZENODO · v0.6</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://github.com/gitdeeper17/pwd/blob/v0.7c/paper/v0.1/PDW_Dirac_Walks_Paper_v0.1.pdf" target="_blank" rel="noreferrer"><span class="resource-index">04</span><span class="resource-name">Read the design paper PDF</span><span class="resource-meta">DESIGN PAPER v0.1</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://github.com/gitdeeper17/pwd/tree/v0.7c/records" target="_blank" rel="noreferrer"><span class="resource-index">05</span><span class="resource-name">Records</span><span class="resource-meta">v0.7c · freeze · gates</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-row" href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noreferrer"><span class="resource-index">06</span><span class="resource-name">Source repository</span><span class="resource-meta">GIT REPOSITORY · v0.7c</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="citation-block"><div class="citation-copy"><span class="citation-label">CITE THIS RELEASE</span><p id="citation-text">Baladi, S. (2026, December 28). Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction. OSF. https://doi.org/10.17605/OSF.IO/TRUWS</p></div><button class="copy-button" type="button" id="copy-citation"><span class="copy-icon" aria-hidden="true">▢</span><span class="copy-label">Copy citation</span></button></div>
+    </section>
+
+    <section class="closure-note" aria-label="Project status"><span class="closure-mark" aria-hidden="true">×</span><p><strong>v0.7c verification is closed.</strong> P1 full run is deferred — not started. No P1 data exists.</p><a href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">View the record ↗</a></section>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand-block"><a class="brand footer-brand" href="index.html" aria-label="pwd home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14.25"/><ellipse cx="20" cy="20" rx="14.25" ry="5.2"/><path d="M20 5.75v28.5M5.75 20h28.5M10 10l20 20"/><circle class="brand-dot" cx="30" cy="10" r="2.2"/></svg></span><span class="brand-copy"><strong>pwd</strong><small>Palindromic Dirac Walks</small></span></a><p>A design paper. A frozen protocol.<br>A verification closure without overreach.</p></div>
+        <div class="footer-grid">
+          <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="reports.html">Reports</a></li></ul></div>
+          <div class="footer-col"><h4>Repositories</h4><ul><li><a href="https://github.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="https://gitlab.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">GitLab</a></li><li><a href="https://gitea.com/gitdeeper17/pwd" target="_blank" rel="noreferrer">Gitea</a></li><li><a href="https://codeberg.org/gitdeeper17/pwd" target="_blank" rel="noreferrer">Codeberg</a></li><li><a href="https://bitbucket.org/gitdeeper-17/pwd" target="_blank" rel="noreferrer">Bitbucket</a></li></ul></div>
+          <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://doi.org/10.6084/m9.figshare.35497960" target="_blank" rel="noreferrer">Figshare · v0.7c</a></li><li><a href="https://doi.org/10.17605/OSF.IO/TRUWS" target="_blank" rel="noreferrer">OSF Preregistration</a></li><li><a href="https://aspredicted.org/en49fc.pdf" target="_blank" rel="noreferrer">AsPredicted · P1 full run</a></li><li><a href="https://doi.org/10.5281/zenodo.25630199" target="_blank" rel="noreferrer">Zenodo · v0.6</a></li><li><a href="https://gitdeeper17.github.io/pwd/" target="_blank" rel="noreferrer">Website (primary)</a></li><li><a href="https://pwd-pilot.netlify.app/" target="_blank" rel="noreferrer">Website (backup)</a></li><li><a href="https://orcid.org/0009-0003-8903-0029" target="_blank" rel="noreferrer">ORCID</a></li></ul></div>
+        </div>
+        <div class="footer-base"><span class="copyright">© 2026 pwd — Palindromic Dirac Walks | Samir Baladi | CC BY 4.0 · MIT</span><a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </footer>
+  </div>
   <script>
-    (() => {
-      const toggle = document.querySelector('.menu-toggle');
-      const nav = document.querySelector('#navlinks');
-      toggle.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', String(isOpen));
-      });
-      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }));
-      const items = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        items.forEach(item => observer.observe(item));
-      } else {
-        items.forEach(item => item.classList.add('visible'));
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#main-nav');
+    const menuGlyph = document.querySelector('.menu-glyph');
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!open));
+      menuButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+      nav.classList.toggle('is-open', !open);
+      menuGlyph.textContent = open ? '☰' : '×';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+      menuGlyph.textContent = '☰';
+    }));
+    const copyButton = document.querySelector('#copy-citation');
+    copyButton.addEventListener('click', async () => {
+      const label = copyButton.querySelector('.copy-label');
+      try {
+        await navigator.clipboard.writeText(document.querySelector('#citation-text').textContent.trim());
+        label.textContent = 'Copied';
+        copyButton.querySelector('.copy-icon').textContent = '✓';
+        window.setTimeout(() => { label.textContent = 'Copy citation'; copyButton.querySelector('.copy-icon').textContent = '▢'; }, 2200);
+      } catch {
+        label.textContent = 'Copy unavailable';
+        window.setTimeout(() => { label.textContent = 'Copy citation'; }, 2200);
       }
-    })();
+    });
   </script>
 </body>
 </html>

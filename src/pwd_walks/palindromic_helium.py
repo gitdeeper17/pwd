@@ -146,6 +146,29 @@ class HeliumWalk:
         psi *= np.exp(-dt * V[None, None, :, :, :, :, :, :])
         return psi
 
+    def _apply_vee_chunked(self, psi, dt, chunk=1):
+        """v0.7b — chunked V_ee on x1. Same math as _apply_vee.
+        Memory: (chunk, N^5) instead of (N^6)."""
+        N = self.N
+        C = self.c
+        eps = 0.5 * self.a
+        X1, Y1, Z1 = np.meshgrid(C, C, C, indexing="ij")
+        X2, Y2, Z2 = X1, Y1, Z1
+        for i in range(0, N, chunk):
+            i_end = min(i + chunk, N)
+            X1_s = X1[i:i_end, :, :]
+            Y1_s = Y1[i:i_end, :, :]
+            Z1_s = Z1[i:i_end, :, :]
+            dx = X1_s[:, :, :, None, None, None] - X2[None, None, None, :, :, :]
+            dy = Y1_s[:, :, :, None, None, None] - Y2[None, None, None, :, :, :]
+            dz = Z1_s[:, :, :, None, None, None] - Z2[None, None, None, :, :, :]
+            R = np.sqrt(dx**2 + dy**2 + dz**2 + eps**2)
+            V = 1.0 / np.maximum(R, eps)
+            psi[:, :, i:i_end, :, :, :, :, :] *= np.exp(
+                -dt * V[None, None, :, :, :, :, :, :]
+            )
+        return psi
+
     def _apply_potentials(self, psi, dt):
         """One potential factor: psi <- psi - dt*(V_nuc + V_ee)*psi."""
         Vnuc = self._nuc_grid()
@@ -200,6 +223,55 @@ class HeliumWalk:
         psi = self._apply_potentials(psi, dt / 2.0)
         psi = self._kinetic_block_rk2(psi, dt, ordering)
         psi = self._apply_potentials(psi, dt / 2.0)
+        n = np.linalg.norm(psi)
+        return psi / n if n > 0 else psi
+
+    def _apply_potentials_chunked(self, psi, dt, chunk=1):
+        """v0.7b — in-place V_nuc + chunked V_ee."""
+        Vnuc = self._nuc_grid()
+        psi *= np.exp(-dt * Vnuc[:, :, :, None, None, None])
+        psi *= np.exp(-dt * Vnuc[None, None, None, :, :, :])
+        psi = self._apply_vee_chunked(psi, dt, chunk=chunk)
+        return psi
+
+    def _kinetic_block_chunked(self, psi, dt, ordering, chunk=1):
+        """v0.7b — chunked kinetic block (CHUNK_AXIS per op, no halo)."""
+        N = self.N
+        CHUNK_AXIS = {"X": 3, "Y": 4, "Z": 2, "T": 3}
+        for op in ordering:
+            if op in ("X", "Y", "Z"):
+                axis = "XYZ".index(op)
+                A = ALPHA[axis]
+                ca = CHUNK_AXIS[op]
+                for j in range(0, N, chunk):
+                    j_end = min(j + chunk, N)
+                    sl = [slice(None)] * 8
+                    sl[ca] = slice(j, j_end)
+                    chunk_psi = psi[tuple(sl)]
+                    g1 = (np.roll(chunk_psi, -1, axis=2 + axis)
+                          - np.roll(chunk_psi, 1, axis=2 + axis)) / (2 * self.a)
+                    chunk_psi -= dt * self._coin_axis(g1, -1j * A, axis_idx=0)
+                    g2 = (np.roll(chunk_psi, -1, axis=5 + axis)
+                          - np.roll(chunk_psi, 1, axis=5 + axis)) / (2 * self.a)
+                    chunk_psi -= dt * self._coin_axis(g2, -1j * A, axis_idx=1)
+            elif op == "T":
+                ca = CHUNK_AXIS["T"]
+                for j in range(0, N, chunk):
+                    j_end = min(j + chunk, N)
+                    sl = [slice(None)] * 8
+                    sl[ca] = slice(j, j_end)
+                    chunk_psi = psi[tuple(sl)]
+                    chunk_psi -= dt * self._coin_axis(chunk_psi, BETA * self.mass, axis_idx=0)
+                    chunk_psi -= dt * self._coin_axis(chunk_psi, BETA * self.mass, axis_idx=1)
+            else:
+                raise ValueError(op)
+        return psi
+
+    def _itp_step_strang_chunked(self, psi, dt, ordering, chunk=1):
+        """v0.7b — Strang step with chunked ops."""
+        psi = self._apply_potentials_chunked(psi, dt / 2.0, chunk=chunk)
+        psi = self._kinetic_block_chunked(psi, dt, ordering, chunk=chunk)
+        psi = self._apply_potentials_chunked(psi, dt / 2.0, chunk=chunk)
         n = np.linalg.norm(psi)
         return psi / n if n > 0 else psi
 
