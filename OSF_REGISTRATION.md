@@ -491,3 +491,32 @@ Chunked Computation, Dirac quantum walks, electron-electron interaction, helium,
 **Center for Open Science**
 Terms of Use | Privacy Policy | Status | API | TOP Guidelines
 Copyright © 2011-2026
+
+---
+
+## Post-registration note (documentation only)
+
+**Added:** 2026-12-29 — no change to the frozen registration text above.
+
+After this OSF registration was published (2026-12-28), the following
+publication metadata updates apply:
+
+- **Zenodo v0.7c publication:** 2026-12-25
+  - Version DOI: `10.5281/zenodo.25630199`
+  - Concept DOI (all versions): `10.5281/zenodo.25630198`
+- **Figshare v0.7c:** `10.6084/m9.figshare.35497960`
+- **Scientific verification commit:** `f633046` (Gate 6–7 PASS recorded)
+- **Published closure reference:** `5ed6dbd` (in the published `v0.7c_freeze.md`, following documentation update `921acb1`)
+
+The original text of this registration referenced:
+- Zenodo latest archived release as v0.6 (now superseded by v0.7c)
+- `main (2f021ea)`, `v0.7c (921acb1)` as branch pointers at registration time
+
+These references reflect the state at registration time and are preserved
+unchanged. See `records/v0.7c_publication.md` for the full publication record.
+
+**No change** is made to:
+- The frozen OSF registration content.
+- The DOI `10.17605/OSF.IO/TRUWS`.
+- The scientific verification results (Gate 0–7 unchanged).
+- P1 deferred status.

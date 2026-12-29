@@ -5,6 +5,36 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning: Semantic Versioning (0.x.y during draft stage).
 
 ---
+## [v0.7c] — Publication (2026-12-25)
+
+**Zenodo version DOI:** [10.5281/zenodo.25630199](https://doi.org/10.5281/zenodo.25630199)
+**Zenodo concept DOI:** [10.5281/zenodo.25630198](https://doi.org/10.5281/zenodo.25630198)
+**Figshare DOI:** [10.6084/m9.figshare.35497960](https://doi.org/10.6084/m9.figshare.35497960)
+
+**Status:** PUBLISHED on Zenodo and Figshare.
+
+### Publication provenance
+
+| Commit | Role |
+|---|---|
+| `f633046` | Scientific verification / closure basis — Gate 6–7 PASS recorded |
+| `8d232b5` | Creation of `records/v0.7c_freeze.md` (initially referencing `f633046`) |
+| `5ed6dbd` | CI updates — became the closure reference in `v0.7c_freeze.md` after `921acb1` |
+| `921acb1` | Documentation: Figshare DOI; updated closure reference in `v0.7c_freeze.md` to `5ed6dbd` |
+| `3a3f78a` | HEAD of `refs/heads/v0.7c` |
+| `d1bb23a` | Merge → `main`, tagged `v0.7c` |
+
+**Note:** The scientific verification is at `f633046`.
+The reference `5ed6dbd` in the published `v0.7c_freeze.md` reflects a
+later documentation update; it is not the scientific verification commit.
+
+**P1 full run:** DEFERRED — NOT STARTED. Publication does not imply
+P1 completion.
+
+See `records/v0.7c_publication.md` for the full record.
+
+---
+
 ## [v0.7c] — 2026-12-26 — Verification closed
 
 **Figshare DOI:** [10.6084/m9.figshare.35497960](https://doi.org/10.6084/m9.figshare.35497960)
@@ -49,7 +79,16 @@ Numerical agreement for the explicitly tested operations and the tested N=16 P1 
 
 ### Closure decision
 
-- `v0.7c` CLOSED at commit `8d232b5`.
+- `v0.7c` scientific verification closed at commit `f633046`
+  (Gate 6–7 PASS recorded).
+
+  The closure record was created at `8d232b5`.
+  The published `records/v0.7c_freeze.md` subsequently references
+  `5ed6dbd`, following the documentation update in `921acb1`.
+  That later reference is a repository/CI commit, not the
+  scientific verification commit.
+
+  See `records/v0.7c_publication.md` for the provenance.
 - No further changes authorized on `v0.7c`.
 - `v0.7` and `v0.7b` remain unchanged.
 

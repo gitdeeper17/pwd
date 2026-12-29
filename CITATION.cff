@@ -7,10 +7,16 @@ authors:
     affiliation: "Ronin Institute / Rite of Renaissance"
     notes: "Interdisciplinary AI Researcher"
 title: "Palindromic Dirac Walks (pwd)"
-version: "0.7c"
+version: "0.7c.1"
 date-released: "2026-12-26"
-doi: "10.5281/zenodo.25630199"
+doi: "10.5281/zenodo.25630198"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25734891"
+    description: "Zenodo version DOI (v0.7c.1)"
+  - type: doi
+    value: "10.5281/zenodo.25630199"
+    description: "Zenodo version DOI (v0.7c)"
   - type: doi
     value: "10.6084/m9.figshare.35497960"
     description: "Figshare (v0.7c)"
