@@ -84,7 +84,8 @@ A positive answer to both is required to sustain the "if and only if" claim. A n
 |---|---|---|
 | `main` | `d1bb23a` | **v0.7c merged** |
 | `v0.7b` | `7b88d79` | **execution — closed** |
-| `v0.7c` | `3a3f78a` | **verification — closed** |
+| `v0.7c` | `3a3f78a` | **verification — closed** (tag `v0.7c` → `d1bb23a`) |
+| `v0.7d-docs` | `a0d74eb` | **documentation correction (v0.7c.1)** |
 | **P1 full run** | — | **deferred — not started** |
 
 - **v0.7c — Gate 0–7: PASS.** Gate 0–5: 32/32 tests (N=4,6). Gate 6–7: N=16 (max_abs=0.0, rel_l2=0.0, seeds 600/700).
@@ -95,6 +96,7 @@ A positive answer to both is required to sustain the "if and only if" claim. A n
 
 | Version | Date | Status | DOI |
 |---|---|---|---|
+| **v0.7c.1** | 2026-12-29 | **Documentation correction release** | Zenodo [10.5281/zenodo.25734891](https://doi.org/10.5281/zenodo.25734891) |
 | **v0.7c** | 2026-12-26 | **Verification closed** — P1 deferred | Zenodo [10.5281/zenodo.25630199](https://doi.org/10.5281/zenodo.25630199) (concept: [10.5281/zenodo.25630198](https://doi.org/10.5281/zenodo.25630198)) · Figshare [10.6084/m9.figshare.35497960](https://doi.org/10.6084/m9.figshare.35497960) |
 | **v0.7b** | 2026-12-26 | Execution closed — chunk=1 default | — |
 | **v0.7** | 2026-12-26 | Energy, analysis, unitary, delta-state test | — |
@@ -296,7 +298,8 @@ Ten figures from the design paper (`docs/figures/`). The figure set is unchanged
 
 ## Artifacts
 
-- [Zenodo release (v0.7c, version DOI 10.5281/zenodo.25630199, concept DOI 10.5281/zenodo.25630198)](https://doi.org/10.5281/zenodo.25630199) — latest archived release.
+- [Zenodo release (v0.7c.1, version DOI 10.5281/zenodo.25734891)](https://doi.org/10.5281/zenodo.25734891) — latest documentation correction release.
+- [Zenodo release (v0.7c, version DOI 10.5281/zenodo.25630199, concept DOI 10.5281/zenodo.25630198)](https://doi.org/10.5281/zenodo.25630199) — v0.7c verification release.
 - [Figshare (v0.7c, DOI 10.6084/m9.figshare.35497960)](https://doi.org/10.6084/m9.figshare.35497960) — latest verification record.
 - [Records](records/) — `v0.7c_freeze.md`, `v0.7c_publication.md`, `n16_equivalence_gate.md`, `v0.7b_execution_gate.md`, `v0.6_audit.md`, amendments A1/A2.
 - [Paper source](paper/v0.1/) — design paper v0.1.
@@ -318,6 +321,7 @@ Ten figures from the design paper (`docs/figures/`). The figure set is unchanged
 | Codeberg | <https://codeberg.org/gitdeeper17/pwd> |
 | Bitbucket | <https://bitbucket.org/gitdeeper-17/pwd> |
 | PyPI | — |
+| Zenodo (v0.7c.1 version DOI) | <https://doi.org/10.5281/zenodo.25734891> |
 | Zenodo (v0.7c version DOI) | <https://doi.org/10.5281/zenodo.25630199> |
 | Zenodo (concept DOI, all versions) | <https://doi.org/10.5281/zenodo.25630198> |
 | Figshare (v0.7c) | <https://doi.org/10.6084/m9.figshare.35497960> |
@@ -452,7 +456,23 @@ L6 No post-hoc threshold changes (A2 revoked; frozen 1e-6 stands).
 
 Citation
 
-pwd — latest archived release (v0.7c, Zenodo)
+pwd — latest release (v0.7c.1, Zenodo)
+
+Baladi, S. (2026). Palindromic Dirac Walks (pwd) — v0.7c.1: documentation correction release for v0.7c [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25734891
+
+```bibtex
+@software{baladi2026pwd_v0c1,
+  author    = {Baladi, Samir},
+  title     = {Palindromic Dirac Walks (pwd) — v0.7c.1: documentation correction release for v0.7c},
+  year      = {2026},
+  version   = {0.7c.1},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25734891},
+  url       = {https://doi.org/10.5281/zenodo.25734891}
+}
+```
+
+pwd — v0.7c release (Zenodo)
 
 Baladi, S. (2026). Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction (Version 0.7c) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25630199
 
