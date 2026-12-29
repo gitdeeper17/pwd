@@ -6,7 +6,7 @@
 
 *A design paper (v0.1) with a frozen protocol and a closed verification branch. Tables in Section 6 remain deliberately empty.*
 
-[![Version](https://img.shields.io/badge/Version-0.7c%20(verification%20closed)-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.7c.1%20(docs%20correction)-blue)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/Status-Verification%20closed%3B%20P1%20deferred-lightgrey)](#status)
 [![PyPI](https://img.shields.io/badge/PyPI-%E2%80%94-lightgrey)](#repositories)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
@@ -23,7 +23,7 @@
 ---
 
 > [!IMPORTANT]
-> **Current status: v0.7c — verification closed, P1 deferred.**
+> **Current status: v0.7c.1 — v0.7c verification closed; documentation correction release. P1 deferred.**
 >
 > - **v0.7**: closed (protocol + frozen reference + analysis).
 > - **v0.7b**: closed (chunked ops, N=16 one-step execution gate).
@@ -82,9 +82,9 @@ A positive answer to both is required to sustain the "if and only if" claim. A n
 
 | Branch | Commit | Status |
 |---|---|---|
-| `main` | `2f021ea` | **v0.7 — closed** |
+| `main` | `d1bb23a` | **v0.7c merged** |
 | `v0.7b` | `7b88d79` | **execution — closed** |
-| `v0.7c` | `921acb1` | **verification — closed** |
+| `v0.7c` | `3a3f78a` | **verification — closed** |
 | **P1 full run** | — | **deferred — not started** |
 
 - **v0.7c — Gate 0–7: PASS.** Gate 0–5: 32/32 tests (N=4,6). Gate 6–7: N=16 (max_abs=0.0, rel_l2=0.0, seeds 600/700).
@@ -95,10 +95,10 @@ A positive answer to both is required to sustain the "if and only if" claim. A n
 
 | Version | Date | Status | DOI |
 |---|---|---|---|
-| **v0.7c** | 2026-12-26 | **Verification closed** — P1 deferred | [Figshare 10.6084/m9.figshare.35497960](https://doi.org/10.6084/m9.figshare.35497960) |
+| **v0.7c** | 2026-12-26 | **Verification closed** — P1 deferred | Zenodo [10.5281/zenodo.25630199](https://doi.org/10.5281/zenodo.25630199) (concept: [10.5281/zenodo.25630198](https://doi.org/10.5281/zenodo.25630198)) · Figshare [10.6084/m9.figshare.35497960](https://doi.org/10.6084/m9.figshare.35497960) |
 | **v0.7b** | 2026-12-26 | Execution closed — chunk=1 default | — |
 | **v0.7** | 2026-12-26 | Energy, analysis, unitary, delta-state test | — |
-| **v0.6** | 2026-12-25 | **Frozen reference** — design stage | [Zenodo 10.5281/zenodo.25630199](https://doi.org/10.5281/zenodo.25630199) |
+| **v0.6** | 2026-12-25 | **Frozen reference** — design stage | Zenodo (superseded by v0.7c; concept [10.5281/zenodo.25630198](https://doi.org/10.5281/zenodo.25630198)) |
 | v0.5 | 2026-12-25 | `exp(-dt·V)` potentials | — |
 | v0.4 | 2026-12-25 | Total energy | — |
 | v0.3 | 2026-12-25 | Strang splitting | — |
@@ -106,6 +106,8 @@ A positive answer to both is required to sustain the "if and only if" claim. A n
 | v0.1 | 2026-12-25 | Initial structure + 16 tests | — |
 
 **Configuration:** `configs/v0.1.yaml`
+
+**Publication note:** The scientific closure of v0.7c is dated `2026-12-26` (per `CITATION.cff` and the closure record). The Zenodo publication date is `2026-12-25`. See `records/v0.7c_publication.md` for details.
 
 ---
 
@@ -148,7 +150,7 @@ Independent memory-bounded oracle (`tests/oracle_n16.py`, chunk=2, mass explicit
 
 **Gate 0–5:** 32/32 tests. **Gate 6–7:** N=16, seeds 600/700, max_abs=0.0, rel_l2=0.0.
 
-**Record:** `records/v0.7c_freeze.md`, `records/n16_equivalence_gate.md`.
+**Record:** `records/v0.7c_freeze.md`, `records/v0.7c_publication.md`, `records/n16_equivalence_gate.md`.
 
 ## Execution (v0.7b)
 
@@ -166,7 +168,7 @@ Independent memory-bounded oracle (`tests/oracle_n16.py`, chunk=2, mass explicit
 
 **Decision dated 2026-12-26: verification closed (v0.7c). P1 full run deferred.**
 
-- v0.7c verification is closed at commit `921acb1`.
+- v0.7c scientific verification is at commit `f633046` (Gate 6–7 PASS recorded). The closure record was created at `8d232b5`. The published `records/v0.7c_freeze.md` references `5ed6dbd` (following `921acb1`); that later reference is a repository/CI commit, not the scientific verification commit. The Zenodo-described commit is `921acb1`.
 - No further changes are authorized on `v0.7c`.
 - The original v0.7 (`2f021ea`) and execution branch v0.7b (`7b88d79`) remain unchanged.
 - **P1 full run: DEFERRED — NOT STARTED.**
@@ -294,15 +296,15 @@ Ten figures from the design paper (`docs/figures/`). The figure set is unchanged
 
 ## Artifacts
 
-- [Zenodo release (v0.6, DOI 10.5281/zenodo.25630199)](https://doi.org/10.5281/zenodo.25630199) — latest archived release.
+- [Zenodo release (v0.7c, version DOI 10.5281/zenodo.25630199, concept DOI 10.5281/zenodo.25630198)](https://doi.org/10.5281/zenodo.25630199) — latest archived release.
 - [Figshare (v0.7c, DOI 10.6084/m9.figshare.35497960)](https://doi.org/10.6084/m9.figshare.35497960) — latest verification record.
-- [Records](records/) — `v0.7c_freeze.md`, `n16_equivalence_gate.md`, `v0.7b_execution_gate.md`, `v0.6_audit.md`, amendments A1/A2.
+- [Records](records/) — `v0.7c_freeze.md`, `v0.7c_publication.md`, `n16_equivalence_gate.md`, `v0.7b_execution_gate.md`, `v0.6_audit.md`, amendments A1/A2.
 - [Paper source](paper/v0.1/) — design paper v0.1.
 - [Figures](docs/figures/) — 10 figures.
 - [Frozen configuration](configs/v0.1.yaml).
 - [Frozen seed log](records/seed_log.csv).
 
-**v0.7c has not been published to Zenodo.** The latest archived Zenodo DOI is v0.6. The Figshare DOI for v0.7c is available.
+**v0.7c is published on Zenodo** (version DOI 10.5281/zenodo.25630199; concept DOI 10.5281/zenodo.25630198) and on Figshare (10.6084/m9.figshare.35497960). See `records/v0.7c_publication.md`.
 
 ---
 
@@ -316,7 +318,8 @@ Ten figures from the design paper (`docs/figures/`). The figure set is unchanged
 | Codeberg | <https://codeberg.org/gitdeeper17/pwd> |
 | Bitbucket | <https://bitbucket.org/gitdeeper-17/pwd> |
 | PyPI | — |
-| Zenodo (v0.6) | <https://doi.org/10.5281/zenodo.25630199> |
+| Zenodo (v0.7c version DOI) | <https://doi.org/10.5281/zenodo.25630199> |
+| Zenodo (concept DOI, all versions) | <https://doi.org/10.5281/zenodo.25630198> |
 | Figshare (v0.7c) | <https://doi.org/10.6084/m9.figshare.35497960> |
 | OSF Preregistration | <https://doi.org/10.17605/OSF.IO/TRUWS> |
 | AsPredicted #334,262 (P1 full run) | <https://aspredicted.org/en49fc.pdf> |
@@ -397,6 +400,7 @@ pwd/
 │   ├── v0.7b_execution_gate.md
 │   ├── n16_equivalence_gate.md
 │   ├── v0.7c_freeze.md
+│   ├── v0.7c_publication.md
 │   ├── decision.md · paper_review_v0.1.md
 │   ├── preregistration.md
 │   └── seed_log.csv
@@ -441,23 +445,23 @@ L1 N=16 equivalence demonstrated only for seeds 600/700.
 L2 Full P1 run (2000 steps) not started.
 L3 v0.7c verification is one-step; no long-run stability test.
 L4 Chunk=1 default; chunk=2/4 not evaluated for full runs.
-L5 v0.6 Zenodo is the latest archived release; v0.7c not yet published on Zenodo. Figshare DOI available.
+L5 v0.7c is published on Zenodo (version DOI 10.5281/zenodo.25630199; concept DOI 10.5281/zenodo.25630198). v0.6 is superseded by v0.7c.
 L6 No post-hoc threshold changes (A2 revoked; frozen 1e-6 stands).
 
 ---
 
 Citation
 
-pwd — latest archived release (v0.6)
+pwd — latest archived release (v0.7c, Zenodo)
 
-Baladi, S. (2026). Palindromic Dirac Walks (pwd) — v0.6 frozen reference [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25630199
+Baladi, S. (2026). Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction (Version 0.7c) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25630199
 
 ```bibtex
 @software{baladi2026pwd,
   author    = {Baladi, Samir},
-  title     = {Palindromic Dirac Walks (pwd) — v0.6 frozen reference},
+  title     = {Palindromic Dirac Walks (pwd) — v0.7c: numerical verification of the palindromic ordering condition for Dirac structure and bound states in helium with electron–electron interaction},
   year      = {2026},
-  version   = {0.6},
+  version   = {0.7c},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25630199},
   url       = {https://doi.org/10.5281/zenodo.25630199}
@@ -484,7 +488,6 @@ Author
 
 Samir Baladi, author and coordinating editor — Interdisciplinary AI Researcher
 
- 
 Role Interdisciplinary AI Researcher
 Affiliation Ronin Institute / Rite of Renaissance
 ORCID 0009-0003-8903-0029
